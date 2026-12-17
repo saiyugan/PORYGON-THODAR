@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>THODAR Field</title>
+  <link rel="stylesheet" href="styles/field.css">
+</head>
+<body>
+  <header class="f-top">
+    <div class="f-brand">
+      <svg class="f-logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M6 17h5l2.5-6 4 11 3-8 1.5 3H26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><b>THODAR Field</b><span>Care that follows the mother</span></div>
+    </div>
+    <div class="f-who" id="who" aria-live="polite"></div>
+  </header>
+  <div class="f-demo" id="demo-banner" hidden>DEMO MODE · SYNTHETIC DATA — NOT CLINICALLY VALIDATED · Not a medical device</div>
+  <div class="f-shell">
+    <nav class="f-nav" id="nav" aria-label="Main" hidden></nav>
+    <main class="f-main" id="main" tabindex="-1"><p class="f-muted">Starting…</p></main>
+  </div>
+  <div class="f-toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="js/core/icons.js"></script>
+  <script src="js/core/dom.js"></script>
+  <script src="js/field/field.js"></script>
+</body>
+</html>

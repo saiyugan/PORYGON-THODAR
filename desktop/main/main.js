@@ -26,6 +26,22 @@ const { ImagingModels, defaultModelsDir } = require("./imaging");
 const { ThodarClient } = require("./thodar");
 
 const APP_ORIGIN = "app://khacks";
+
+// THODAR Field mode: the ASHA worker / nurse application in its own window.
+//   electron <desktop> --thodar-field [--thodar-url=http://127.0.0.1:8772] [--demo-dir=E:\THODAR_demo]
+// --demo-dir enables LOCAL DEMO MODE: role quick-select (still a real backend
+// sign-in; passwords are read here from the demo folder and never sent to the
+// page) and "open the QR record in the browser" for the synthetic demo patient.
+function argValue(name) {
+  const hit = process.argv.find((a) => a.startsWith(`--${name}=`));
+  return hit ? hit.slice(name.length + 3) : null;
+}
+const FIELD_MODE = process.argv.includes("--thodar-field") || process.env.THODAR_APP === "field";
+const FIELD_URL = argValue("thodar-url");
+const DEMO_DIR = (() => {
+  const d = argValue("demo-dir");
+  return d && path.isAbsolute(d) && fs.existsSync(path.join(d, "demo_credentials.txt")) ? d : null;
+})();
 const RENDERER = path.join(__dirname, "..", "renderer");
 const ICON = path.join(__dirname, "..", "build", "icon.png");
 
@@ -33,7 +49,7 @@ const ICON = path.join(__dirname, "..", "build", "icon.png");
 if (process.env.KHACKS_USER_DATA && path.isAbsolute(process.env.KHACKS_USER_DATA)) {
   app.setPath("userData", process.env.KHACKS_USER_DATA);
 }
-app.setAppUserModelId("org.khacks.monitor");
+app.setAppUserModelId(FIELD_MODE ? "org.thodar.field" : "org.khacks.monitor");
 
 // ---- no unrequested network traffic from Chromium itself ------------------
 for (const sw of ["disable-background-networking", "disable-component-update", "disable-domain-reliability",
@@ -64,6 +80,7 @@ const CSP = [
 let prefs;
 let thodar; // THODAR record backend client; holds the login token in memory only
 let mainWin = null;
+let fieldWin = null;
 let labWin = null;
 let unityWin = null;
 const ourWebContents = new Set();
@@ -146,6 +163,25 @@ function createMainWindow() {
   mainWin.loadURL(`${APP_ORIGIN}/index.html`);
 }
 
+function createFieldWindow() {
+  fieldWin = new BrowserWindow({
+    title: "THODAR Field — ASHA worker & nurse" + (DEMO_DIR ? " (demo, synthetic data)" : ""),
+    width: 1366, height: 880, minWidth: 900, minHeight: 640, show: false,
+    backgroundColor: "#f4f6f8", icon: ICON, webPreferences: secureWebPreferences(),
+  });
+  track(fieldWin);
+  fieldWin.once("ready-to-show", () => fieldWin.show());
+  fieldWin.on("closed", () => { fieldWin = null; });
+  fieldWin.loadURL(`${APP_ORIGIN}/field.html`);
+}
+
+function demoAccounts() {
+  if (!DEMO_DIR) return [];
+  return fs.readFileSync(path.join(DEMO_DIR, "demo_credentials.txt"), "utf8").split(/\r?\n/)
+    .filter((l) => l && !l.startsWith("#")).map((l) => l.split(", "))
+    .filter((p) => p.length >= 4).map(([login, password, role, ...name]) => ({ login, password, role, name: name.join(", ") }));
+}
+
 function createChildWindow(kind) {
   const spec = kind === "lab"
     ? { title: "Simulation Lab — K! Hacks Monitor", width: 1040, height: 760, minWidth: 880, minHeight: 600, page: "lab.html" }
@@ -188,13 +224,13 @@ function registerIpc() {
   handle("prefs:get", () => prefs.get());
   handle("prefs:set", (_e, patch) => {
     const next = prefs.update(patch);
-    thodar.setBaseUrl(next.endpoints.thodar);
+    if (!FIELD_MODE) thodar.setBaseUrl(next.endpoints.thodar);
     broadcast("prefs:changed", next);
     return next;
   });
   handle("prefs:reset", () => {
     const next = prefs.reset();
-    thodar.setBaseUrl(next.endpoints.thodar);
+    if (!FIELD_MODE) thodar.setBaseUrl(next.endpoints.thodar);
     broadcast("prefs:changed", next);
     return next;
   });
@@ -240,6 +276,21 @@ function registerIpc() {
     fs.writeFileSync(file, r.data);
     const err = await shell.openPath(file);
     return err ? { ok: false, status: 0, kind: "server", message: "No program could open the document." } : { ok: true, status: 200 };
+  });
+  handle("thodar:mode", () => ({ field: FIELD_MODE, demo: !!DEMO_DIR, server: thodar.session().server }));
+  handle("thodar:demoAccounts", () => demoAccounts().filter((a) => a.role !== "patient")
+    .map(({ login, role, name }) => ({ login, role, name })));
+  handle("thodar:demoLogin", (_e, login) => {
+    const acc = demoAccounts().find((a) => a.login === login && a.role !== "patient");
+    return acc ? thodar.login(acc.login, acc.password)
+      : { ok: false, status: 0, kind: "validation", message: "Demo mode is off or the account is unknown." };
+  });
+  handle("thodar:openQrDemo", async () => {
+    if (!DEMO_DIR) return { ok: false, message: "Demo mode is off." };
+    const url = fs.readFileSync(path.join(DEMO_DIR, "demo_qr_link.txt"), "utf8").trim();
+    if (!/^http:\/\/127\.0\.0\.1:\d{4,5}\/r\/[A-Za-z0-9_-]{20,64}$/.test(url)) return { ok: false, message: "The demo QR link is not a local link." };
+    await shell.openExternal(url);  // the ordinary browser, as a phone camera would open it
+    return { ok: true };
   });
   handle("imaging:list", () => imaging.list());
   handle("imaging:load", (_e, name) => imaging.load(name));
@@ -311,7 +362,7 @@ function hardenSession(ses) {
 
 app.whenReady().then(() => {
   prefs = new PrefsStore(app.getPath("userData"));
-  thodar = new ThodarClient({ baseUrl: prefs.get().endpoints.thodar });
+  thodar = new ThodarClient({ baseUrl: (FIELD_MODE && FIELD_URL) || prefs.get().endpoints.thodar });
   Menu.setApplicationMenu(null);
   hardenSession(session.defaultSession);
   protocol.handle("app", async (request) => {
@@ -326,10 +377,14 @@ app.whenReady().then(() => {
   });
   registerIpc();
   nativeTheme.on("updated", () => broadcast("theme:system", nativeTheme.shouldUseDarkColors));
-  createMainWindow();
+  if (FIELD_MODE) createFieldWindow(); else createMainWindow();
 });
 
 app.on("second-instance", () => {
+  if (fieldWin) {
+    if (fieldWin.isMinimized()) fieldWin.restore();
+    fieldWin.focus();
+  }
   if (mainWin) {
     if (mainWin.isMinimized()) mainWin.restore();
     mainWin.focus();

@@ -66,7 +66,81 @@ const OPS = Object.freeze({
     path: (p) => `/patients/${p.patientId}/ver/findings/${p.findingId}/dismiss`, body: noteBody(true),
   },
   "ver.draft": { method: "POST", ids: ["patientId"], path: (p) => `/patients/${p.patientId}/ver/review-draft`, body: draftBody },
+  // THODAR Field (ASHA worker / nurse); the backend enforces what each role may do
+  "worklist.get": { method: "GET", path: () => "/worklist" },
+  "facilities.list": { method: "GET", path: () => "/facilities" },
+  "referrals.list": { method: "GET", ids: ["patientId"], path: (p) => `/patients/${p.patientId}/referrals` },
+  "referral.create": { method: "POST", ids: ["patientId"], path: (p) => `/patients/${p.patientId}/referrals`, body: referralBody },
+  "referral.update": {
+    method: "PATCH", ids: ["patientId", "referralId"],
+    path: (p) => `/patients/${p.patientId}/referrals/${p.referralId}`, body: referralUpdateBody,
+  },
+  "encounter.create": { method: "POST", ids: ["patientId"], path: (p) => `/patients/${p.patientId}/encounters`, body: encounterBody },
+  "observation.create": { method: "POST", ids: ["patientId"], path: (p) => `/patients/${p.patientId}/observations`, body: observationBody },
+  "followup.create": { method: "POST", ids: ["patientId"], path: (p) => `/patients/${p.patientId}/follow-ups`, body: followUpCreateBody },
+  "medication.event": {
+    method: "POST", ids: ["patientId", "medicationId"],
+    path: (p) => `/patients/${p.patientId}/medications/${p.medicationId}/events`, body: doseBody,
+  },
 });
+
+const ISO_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/;
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const OBS_CODES = { symptom: null, clinical_observation: null, bp_systolic: "mmHg", bp_diastolic: "mmHg", body_weight: "kg",
+  temperature: "degC", heart_rate: "bpm", spo2: "%" };
+function optId(out, b, k) {
+  if (b[k] === undefined || b[k] === null || b[k] === "") return true;
+  if (!ID_RE.test(b[k])) return false;
+  out[k] = b[k];
+  return true;
+}
+function referralBody(b) {
+  const reason = b && shortText(b.reason, 1000);
+  if (!reason || !b.to_hospital_id || !ID_RE.test(b.to_hospital_id)) return null;
+  const out = { to_hospital_id: b.to_hospital_id, reason };
+  return optId(out, b, "encounter_id") ? out : null;
+}
+function referralUpdateBody(b) {
+  if (!b || !["received", "seen", "closed", "cancelled"].includes(b.status)) return null;
+  const out = { status: b.status };
+  if (b.outcome_note) { const t = shortText(b.outcome_note, 1000); if (!t) return null; out.outcome_note = t; }
+  return optId(out, b, "outcome_encounter_id") ? out : null;
+}
+function encounterBody(b) {
+  if (!b || !["community_visit", "outpatient"].includes(b.encounter_type) || typeof b.started_at !== "string" || !ISO_RE.test(b.started_at)) return null;
+  const out = { encounter_type: b.encounter_type, status: "finished", started_at: b.started_at };
+  if (b.reason) { const t = shortText(b.reason, 500); if (!t) return null; out.reason = t; }
+  if (b.clinical_notes) { const t = shortText(b.clinical_notes, 5000); if (!t) return null; out.clinical_notes = t; }
+  return out;
+}
+function observationBody(b) {
+  if (!b || !Object.prototype.hasOwnProperty.call(OBS_CODES, b.code) || typeof b.observed_at !== "string" || !ISO_RE.test(b.observed_at)) return null;
+  const out = { code: b.code, observed_at: b.observed_at };
+  if (OBS_CODES[b.code] === null) {
+    const t = shortText(b.value_text, 1000);
+    if (!t) return null;
+    out.value_text = t;
+  } else {
+    if (typeof b.value_number !== "number" || !isFinite(b.value_number)) return null;
+    out.value_number = b.value_number;
+    out.unit = OBS_CODES[b.code];
+  }
+  return optId(out, b, "encounter_id") ? out : null;
+}
+function followUpCreateBody(b) {
+  const d = b && shortText(b.description, 1000);
+  if (!d) return null;
+  const out = { description: d };
+  if (b.due_date) { if (!DATE_RE.test(b.due_date)) return null; out.due_date = b.due_date; }
+  return optId(out, b, "encounter_id") ? out : null;
+}
+function doseBody(b) {
+  if (!b || !["patient_reported_taken", "patient_reported_missed", "administered"].includes(b.event_type)
+      || typeof b.occurred_at !== "string" || !ISO_RE.test(b.occurred_at)) return null;
+  const out = { event_type: b.event_type, occurred_at: b.occurred_at };
+  if (b.note) { const t = shortText(b.note, 500); if (!t) return null; out.note = t; }
+  return out;
+}
 
 const RELATIONS = ["treats", "triggered_by", "stopped_because", "changed_because", "restarted_after", "reason_unknown"];
 const CATEGORIES = ["adverse_effect", "ineffective", "condition_resolved", "patient_preference", "other", "unknown"];

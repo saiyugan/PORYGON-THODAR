@@ -15,7 +15,7 @@ from sqlalchemy.orm import Session, selectinload
 from .models import (AccessGrant, Allergy, Device, Document, Encounter, FollowUp, Hospital, HourlyReport,
                      MedicalCondition, Medication, Observation, Patient, User)
 from .reports import WEARABLE_SOURCES
-from .models import MedicationReason, ReasonOrigin
+from .models import MedicationReason, ReasonOrigin, Referral
 from .ver import service as ver_service
 
 MAX_READINGS = 500   # newest wearable readings shown inline; older ones stay in hourly reports
@@ -80,6 +80,11 @@ def build(db: Session, patient: Patient) -> dict:
                        for e in sorted(m.events, key=lambda e: e.occurred_at)],
             "reasons": reasons_by_med.get(m.id, []),
         } for m in meds],
+        "referrals": [{
+            "from": hospitals.get(r.from_hospital_id), "to": hospitals.get(r.to_hospital_id), "reason": r.reason,
+            "status": ver_service._v(r.status), "created_at": r.created_at, "created_by": who(r.created_by_user_id),
+            "updated_at": r.updated_at, "outcome_note": r.outcome_note,
+        } for r in db.scalars(select(Referral).where(Referral.patient_id == pid).order_by(Referral.created_at.desc()))],
         "ver_findings": [{k: f[k] for k in ("detector", "title", "explanation", "status", "review_note", "rule_version",
                                               "first_generated_at")} | {"chain": f["evidence"]["chain"],
                                                                        "unverified": f["evidence"]["unverified"]}

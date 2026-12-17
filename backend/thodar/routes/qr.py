@@ -259,6 +259,13 @@ def public_record(token: str, db: Session = Depends(get_db)):
         for x in rec["follow_ups"]) or '<p class="empty">No follow-ups recorded.</p>'
     sec.append(f'<section id="followups"><h2>Follow-ups</h2>{fus}</section>')
 
+    refs = "".join(
+        f'<div class="item"><b>{e(x["from"])} → {e(x["to"])}</b>{_badge(x["status"], "ok" if x["status"] in ("seen", "closed") else "warn")}'
+        f'<div>Reason recorded: {e(x["reason"])}</div><div class="muted">Sent {f.dt(x["created_at"])} by {e(x["created_by"])} · updated {f.dt(x["updated_at"])}</div>'
+        f'{"<div>Outcome: " + e(x["outcome_note"]) + "</div>" if x["outcome_note"] else ""}</div>'
+        for x in rec["referrals"]) or '<p class="empty">No referrals recorded.</p>'
+    sec.append(f'<section id="referrals"><h2>Referrals</h2>{refs}</section>')
+
     encs = "".join(
         f'<div class="item"><b>{e(x["hospital"])}</b>{_badge(x["encounter_type"])}{_badge(x["status"])}'
         f'<div>{e(x["reason"])}</div><div class="muted">{f.dt(x["started_at"])} – {f.dt(x["ended_at"])} · {e(x["responsible_clinician"])}'
@@ -306,7 +313,7 @@ def public_record(token: str, db: Session = Depends(get_db)):
             f'born {f.d(p["date_of_birth"])} · {e(p["sex"])} · THODAR ID {escape(p["id"][:8])}</p>'
             f'<p>Record last updated {f.dt(rec["last_updated"])} ({f.label})</p></header>'
             '<nav><a href="#allergies">Allergies</a><a href="#medications">Medications</a><a href="#ver">Vēr review</a><a href="#history">History</a>'
-            '<a href="#followups">Follow-ups</a><a href="#visits">Visits</a><a href="#documents">Documents</a>'
+            '<a href="#followups">Follow-ups</a><a href="#referrals">Referrals</a><a href="#visits">Visits</a><a href="#documents">Documents</a>'
             '<a href="#observations">Observations</a><a href="#wearable">Wearable</a><a href="#reports">Hourly reports</a></nav>'
             f'<main>{"".join(sec)}</main><footer>Shown through the patient\'s THODAR QR link. Clinician-only notes are not included. '
             f'Times in {f.label}. THODAR is a prototype, not a certified medical device.</footer>')

@@ -1,0 +1,2 @@
+# Windows batch launchers need CRLF in the working copy (cmd label/goto parsing); stored as LF.
+tools/demo/*.cmd text eol=crlf
