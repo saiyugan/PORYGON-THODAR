@@ -1,0 +1,7 @@
+# THODAR backend (Phase 1). Installed into the shared venv
+# C:\Users\9a34s\khacks-data\venv on 2026-12-17; the install only added
+# packages and left the Engine's websockets==15.0.1 unchanged.
+fastapi==0.168.1        # pulls starlette 1.10.0, pydantic 2.14.4
+uvicorn==0.58.0         # plain (not [standard]): no extra websockets/uvloop dependency
+SQLAlchemy==2.1.10
+httpx==0.29.0           # test-only: required by FastAPI's TestClient
