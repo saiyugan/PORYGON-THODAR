@@ -1,0 +1,26 @@
+{
+    "name": "Thodar.Tests.EditMode",
+    "rootNamespace": "Thodar.Tests",
+    "references": [
+        "Thodar.Core",
+        "Thodar.Ver",
+        "Thodar.Records",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

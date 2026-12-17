@@ -1,0 +1,27 @@
+{
+    "name": "Thodar.Runtime",
+    "rootNamespace": "Thodar.Unity",
+    "references": [
+        "Thodar.Core",
+        "Thodar.Ver",
+        "Thodar.Records",
+        "Neram.Runtime",
+        "Neram.Core",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [
+        {
+            "name": "com.unity.inputsystem",
+            "expression": "1.0.0",
+            "define": "THODAR_INPUT_SYSTEM"
+        }
+    ],
+    "noEngineReferences": false
+}

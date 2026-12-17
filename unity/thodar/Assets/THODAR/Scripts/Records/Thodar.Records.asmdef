@@ -1,0 +1,17 @@
+{
+    "name": "Thodar.Records",
+    "rootNamespace": "Thodar.Records",
+    "references": [
+        "Thodar.Core",
+        "Thodar.Ver"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}
