@@ -21,7 +21,7 @@ const http = require("node:http");
 const { normaliseServiceUrl } = require("./validate");
 
 const ID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-const CODE_RE = /^[a-z_]{1,40}$/;
+const CODE_RE = /^[a-z0-9_]{1,40}$/;
 const MAX_RESPONSE_BYTES = 2 * 1024 * 1024;
 const DEFAULT_TIMEOUT_MS = 10000;
 const FOLLOW_UP_STATUSES = ["requested", "scheduled", "completed", "cancelled", "insufficient_information"];
@@ -45,7 +45,62 @@ const OPS = Object.freeze({
   "grants.list": { method: "GET", ids: ["patientId"], path: (p) => `/patients/${p.patientId}/access-grants` },
   "accessLog.list": { method: "GET", ids: ["patientId"], path: (p) => `/patients/${p.patientId}/access-log` },
   "admin.users.list": { method: "GET", path: () => "/admin/users" },
+  "conditions.list": { method: "GET", ids: ["patientId"], path: (p) => `/patients/${p.patientId}/conditions` },
+  "allergies.list": { method: "GET", ids: ["patientId"], path: (p) => `/patients/${p.patientId}/allergies` },
+  "documents.list": { method: "GET", ids: ["patientId"], path: (p) => `/patients/${p.patientId}/documents` },
+  "devices.list": { method: "GET", ids: ["patientId"], path: (p) => `/patients/${p.patientId}/devices` },
+  "reports.list": { method: "GET", ids: ["patientId"], path: (p) => `/patients/${p.patientId}/hourly-reports?limit=168` },
+  "report.get": { method: "GET", ids: ["patientId", "reportId"], path: (p) => `/patients/${p.patientId}/hourly-reports/${p.reportId}` },
+  // Vēr (clinician review; the backend enforces roles and access grants)
+  "ver.get": { method: "GET", ids: ["patientId"], path: (p) => `/patients/${p.patientId}/ver` },
+  "ver.reason.add": {
+    method: "POST", ids: ["patientId", "medicationId"],
+    path: (p) => `/patients/${p.patientId}/medications/${p.medicationId}/reasons`, body: reasonBody,
+  },
+  "ver.finding.acknowledge": {
+    method: "POST", ids: ["patientId", "findingId"],
+    path: (p) => `/patients/${p.patientId}/ver/findings/${p.findingId}/acknowledge`, body: noteBody(false),
+  },
+  "ver.finding.dismiss": {
+    method: "POST", ids: ["patientId", "findingId"],
+    path: (p) => `/patients/${p.patientId}/ver/findings/${p.findingId}/dismiss`, body: noteBody(true),
+  },
+  "ver.draft": { method: "POST", ids: ["patientId"], path: (p) => `/patients/${p.patientId}/ver/review-draft`, body: draftBody },
 });
+
+const RELATIONS = ["treats", "triggered_by", "stopped_because", "changed_because", "restarted_after", "reason_unknown"];
+const CATEGORIES = ["adverse_effect", "ineffective", "condition_resolved", "patient_preference", "other", "unknown"];
+function shortText(v, max) { return typeof v === "string" && v.trim() && v.length <= max ? v.trim() : null; }
+function reasonBody(b) {
+  if (!b || !RELATIONS.includes(b.relation)) return null;
+  const out = { relation: b.relation };
+  if (b.category !== undefined && b.category !== null && b.category !== "") {
+    if (!CATEGORIES.includes(b.category)) return null;
+    out.category = b.category;
+  }
+  for (const k of ["condition_id", "observation_id", "medication_event_id", "related_medication_id"]) {
+    if (b[k]) { if (!ID_RE.test(b[k])) return null; out[k] = b[k]; }
+  }
+  if (b.reason_text) { const t = shortText(b.reason_text, 500); if (!t) return null; out.reason_text = t; }
+  return out;
+}
+function noteBody(required) {
+  return (b) => {
+    const t = b && b.note ? shortText(b.note, 500) : null;
+    if (required && !t) return null;
+    return t ? { note: t } : {};
+  };
+}
+function draftBody(b) {
+  const name = b && shortText(b.medication_name, 200);
+  if (!name || !["new", "increase_dose", "add_on"].includes(b.intent || "new")) return null;
+  const out = { medication_name: name, intent: b.intent || "new" };
+  if (b.for_medication_id) { if (!ID_RE.test(b.for_medication_id)) return null; out.for_medication_id = b.for_medication_id; }
+  return out;
+}
+
+/** Document types the app will hand to the operating system to open. */
+const OPENABLE = { "application/pdf": ".pdf", "image/png": ".png", "image/jpeg": ".jpg", "text/plain": ".txt" };
 
 function followUpBody(b) {
   if (!b || typeof b !== "object" || !FOLLOW_UP_STATUSES.includes(b.status)) return null;
@@ -189,6 +244,31 @@ class ThodarClient {
     return { ok: true, status: 200, data: { signedIn: false, serverConfirmed: !!(r && r.ok) } };
   }
 
+  /** Download one document's bytes (for opening it with the system viewer). */
+  async fetchDocument(params) {
+    const p = params && typeof params === "object" ? params : {};
+    if (![p.patientId, p.documentId].every((x) => typeof x === "string" && ID_RE.test(x))) return failure(0, "bad_request", "Invalid record identifier.");
+    if (!this.session().signedIn) return failure(401, "unauthenticated", "Please sign in.");
+    return new Promise((resolve) => {
+      const target = new URL(`/patients/${p.patientId}/documents/${p.documentId}/content`, this.baseUrl + "/");
+      const req = http.request({ hostname: target.hostname, port: target.port, path: target.pathname, method: "GET",
+        headers: { Authorization: `Bearer ${this.token}` } }, (res) => {
+        const chunks = [];
+        let size = 0;
+        res.on("data", (c) => { size += c.length; if (size > 6 * 1024 * 1024) req.destroy(); else chunks.push(c); });
+        res.on("end", () => {
+          const type = String(res.headers["content-type"] || "").split(";")[0].trim();
+          if (res.statusCode !== 200) return resolve(failure(res.statusCode, KIND_BY_STATUS[res.statusCode] || "server", "The document could not be downloaded."));
+          if (!OPENABLE[type]) return resolve(failure(200, "malformed", "This document type cannot be opened."));
+          resolve({ ok: true, status: 200, contentType: type, extension: OPENABLE[type], data: Buffer.concat(chunks) });
+        });
+      });
+      req.setTimeout(this.timeoutMs, () => { req.destroy(); resolve(failure(0, "timeout", "The THODAR server did not answer in time.")); });
+      req.on("error", () => resolve(failure(0, "unavailable", "Could not reach the THODAR server.")));
+      req.end();
+    });
+  }
+
   async call(op, params) {
     const spec = Object.prototype.hasOwnProperty.call(OPS, op) ? OPS[op] : null;
     if (!spec) return failure(0, "bad_request", "Unknown operation.");
@@ -213,4 +293,4 @@ class ThodarClient {
   }
 }
 
-module.exports = { ThodarClient, OPS, ID_RE, FOLLOW_UP_STATUSES };
+module.exports = { ThodarClient, OPS, ID_RE, FOLLOW_UP_STATUSES, OPENABLE };

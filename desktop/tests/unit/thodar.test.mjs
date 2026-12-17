@@ -228,3 +228,51 @@ test("records model: audit categories and error wording", () => {
   assert.match(M.errorText({ ok: false, kind: "unavailable" }), /not reachable/);
   assert.equal(M.errorText({ ok: true }), "");
 });
+
+test("thodar client: revised-brief read operations and document download", async () => {
+  const DOC = "77777777-8888-4999-aaaa-bbbbbbbbbbbb";
+  const RID = "12345678-1234-4123-8123-123456789abc";
+  const s = await stubServer(authRoutes({
+    [`GET /patients/${PID}/hourly-reports?limit=168`]: () => [200, { items: [], count: 0 }],
+    [`GET /patients/${PID}/hourly-reports/${RID}`]: () => [200, { id: RID }],
+    [`GET /patients/${PID}/allergies`]: () => [200, { items: [], count: 0 }],
+    [`GET /patients/${PID}/documents/${DOC}/content`]: () => [200, null, "plain text body"],
+  }));
+  const c = new ThodarClient({ baseUrl: s.url });
+  await c.login("dr.test", "right-password");
+  assert.equal((await c.call("reports.list", { patientId: PID })).ok, true);
+  assert.equal((await c.call("report.get", { patientId: PID, reportId: RID })).data.id, RID);
+  assert.equal((await c.call("report.get", { patientId: PID, reportId: "x" })).kind, "bad_request");
+  assert.equal((await c.call("allergies.list", { patientId: PID })).ok, true);
+  assert.equal((await c.call("observations.list", { patientId: PID, code: "spo2" })).kind, "not_found"); // digits allowed, reaches server
+  // the stub sends JSON content-type, which is not an openable document type
+  assert.equal((await c.fetchDocument({ patientId: PID, documentId: DOC })).kind, "malformed");
+  assert.equal((await c.fetchDocument({ patientId: PID, documentId: "../x" })).kind, "bad_request");
+  await s.close();
+});
+
+test("thodar client: Vēr write operations send only validated fields", async () => {
+  const MID = "99999999-8888-4777-8666-555555555555";
+  const FIND = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
+  const echo = (_q, b) => [200, JSON.parse(b)];
+  const s = await stubServer(authRoutes({
+    [`POST /patients/${PID}/medications/${MID}/reasons`]: echo,
+    [`POST /patients/${PID}/ver/findings/${FIND}/dismiss`]: echo,
+    [`POST /patients/${PID}/ver/findings/${FIND}/acknowledge`]: echo,
+    [`POST /patients/${PID}/ver/review-draft`]: echo,
+  }));
+  const c = new ThodarClient({ baseUrl: s.url });
+  await c.login("dr.test", "right-password");
+  const r = await c.call("ver.reason.add", { patientId: PID, medicationId: MID,
+    body: { relation: "treats", category: "", condition_id: "", reason_text: " Hypertension ", source: "clinician_entered", verification: "verified" } });
+  assert.deepEqual(r.data, { relation: "treats", reason_text: "Hypertension" }); // provenance fields never sent from the client
+  assert.equal((await c.call("ver.reason.add", { patientId: PID, medicationId: MID, body: { relation: "causes" } })).kind, "validation");
+  assert.equal((await c.call("ver.reason.add", { patientId: PID, medicationId: MID, body: { relation: "treats", condition_id: "../x" } })).kind, "validation");
+  assert.equal((await c.call("ver.finding.dismiss", { patientId: PID, findingId: FIND, body: { note: "  " } })).kind, "validation");
+  assert.deepEqual((await c.call("ver.finding.dismiss", { patientId: PID, findingId: FIND, body: { note: "Explained" } })).data, { note: "Explained" });
+  assert.deepEqual((await c.call("ver.finding.acknowledge", { patientId: PID, findingId: FIND, body: {} })).data, {});
+  assert.deepEqual((await c.call("ver.draft", { patientId: PID, body: { medication_name: "Zocor", intent: "new", for_medication_id: "" } })).data,
+    { medication_name: "Zocor", intent: "new" });
+  assert.equal((await c.call("ver.draft", { patientId: PID, body: { medication_name: "Zocor", intent: "prescribe_now" } })).kind, "validation");
+  await s.close();
+});

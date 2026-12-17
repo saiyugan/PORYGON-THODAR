@@ -13,9 +13,10 @@ from typing import Annotated, Generic, TypeVar
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StringConstraints, field_validator
 
-from .models import (DataQuality, DataSource, EncounterStatus, EncounterType, FollowUpStatus,
+from .models import (AllergySeverity, ConditionStatus, DataQuality, DataSource, DeviceKind, DeviceStatus,
+                     DocumentCategory, EncounterStatus, EncounterType, FollowUpStatus,
                      GrantBasis, GrantRelationship, GrantStatus, MedicationEventType,
-                     MedicationStatus, RecordStatus, Role, Verification)
+                     MedicationStatus, QrStatus, RecordStatus, Role, Verification)
 from .security import MIN_PASSWORD_LENGTH
 
 Str = lambda n: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=n)]
@@ -72,8 +73,8 @@ class UserCreateIn(In):
     @field_validator("role")
     @classmethod
     def hospital_roles_only(cls, v: Role) -> Role:
-        if v not in (Role.CLINICIAN, Role.HOSPITAL_ADMIN):
-            raise ValueError("hospital admins can create clinician or hospital_admin accounts only")
+        if v not in (Role.CLINICIAN, Role.HOSPITAL_ADMIN, Role.COMMUNITY_HEALTH_WORKER):
+            raise ValueError("hospital admins can create clinician, community_health_worker or hospital_admin accounts only")
         return v
 
 
@@ -305,3 +306,137 @@ class AccessLogOut(Out):
     actor_role: str | None
     action: str
     outcome: str
+
+
+# ------------------------------------------------- medical history, allergies, documents
+
+class ConditionCreateIn(In):
+    name: Str(200)
+    status: ConditionStatus = ConditionStatus.UNKNOWN
+    onset_date: date | None = None
+    notes: Str(1000) | None = None
+    encounter_id: str | None = None
+
+
+class ConditionOut(Out):
+    id: str
+    patient_id: str
+    encounter_id: str | None
+    name: str
+    status: ConditionStatus
+    onset_date: date | None
+    notes: str | None
+    source: DataSource
+    verification: Verification
+    recorded_by_user_id: str
+    recorded_at: datetime
+
+
+class AllergyCreateIn(In):
+    substance: Str(200)
+    reaction: Str(300) | None = None
+    severity: AllergySeverity = AllergySeverity.UNKNOWN
+    notes: Str(1000) | None = None
+
+
+class AllergyOut(Out):
+    id: str
+    patient_id: str
+    substance: str
+    reaction: str | None
+    severity: AllergySeverity
+    notes: str | None
+    source: DataSource
+    verification: Verification
+    recorded_by_user_id: str
+    recorded_at: datetime
+
+
+class DocumentCreateIn(In):
+    title: Str(200)
+    category: DocumentCategory
+    document_date: date | None = None
+    content_type: Annotated[str, StringConstraints(pattern=r"^(application/pdf|image/png|image/jpeg|text/plain)$")]
+    content_base64: Annotated[str, Field(min_length=4, max_length=7_000_000)]  # ~5 MB file
+
+
+class DocumentOut(Out):
+    id: str
+    patient_id: str
+    title: str
+    category: DocumentCategory
+    document_date: date | None
+    content_type: str
+    size_bytes: int
+    source: DataSource
+    verification: Verification
+    uploaded_by_user_id: str
+    uploaded_at: datetime
+
+
+# ----------------------------------------------------------------- wearable devices
+
+class DeviceRegisterIn(In):
+    serial: Annotated[str, StringConstraints(strip_whitespace=True, min_length=3, max_length=64, pattern=r"^[A-Za-z0-9._-]+$")]
+    kind: DeviceKind = DeviceKind.WEARABLE
+    label: Str(100) | None = None
+    replaces_device_id: str | None = None   # deregister this device in the same step
+
+
+class DeviceOut(Out):
+    id: str
+    serial: str
+    kind: DeviceKind
+    label: str | None
+    patient_id: str
+    status: DeviceStatus
+    registered_at: datetime
+    deregistered_at: datetime | None
+    replaced_by_device_id: str | None
+    last_seen_at: datetime | None
+    last_status: str | None
+
+
+class DeviceRegisteredOut(DeviceOut):
+    device_key: str  # shown once; the wrist unit sends it with every message
+
+
+class IngestMeasurementIn(In):
+    type: Annotated[str, StringConstraints(pattern=r"^[a-z0-9_]{1,40}$")]
+    value: float | None
+    unit: Str(20) | None = None
+    observed_at: AwareDatetime
+    quality: DataQuality = DataQuality.UNKNOWN
+
+
+class IngestStatusIn(In):
+    event: Annotated[str, StringConstraints(pattern=r"^(connected|disconnected|transmission_error|battery_low|sensor_fault)$")]
+    occurred_at: AwareDatetime
+    detail: Str(200) | None = None
+
+
+class IngestIn(In):
+    serial: Annotated[str, StringConstraints(min_length=3, max_length=64)]
+    sent_at: AwareDatetime | None = None
+    measurements: Annotated[list[IngestMeasurementIn], Field(max_length=2000)] = []
+    status_events: Annotated[list[IngestStatusIn], Field(max_length=100)] = []
+
+
+class IngestResultOut(BaseModel):
+    accepted: int
+    duplicates: int
+    rejected: list[dict]
+    status_events_accepted: int
+    patient_record: str = "linked to the device's registered patient"
+
+
+# ------------------------------------------------------------------------ QR link
+
+class QrOut(BaseModel):
+    status: QrStatus
+    url: str
+    svg: str
+    created_at: datetime
+    last_used_at: datetime | None
+    warning: str = ("Anyone who scans this code or has this link can read your complete medical record "
+                    "without signing in. Revoke it if your wearable is lost.")

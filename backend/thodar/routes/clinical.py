@@ -29,6 +29,7 @@ from ..schemas import (EncounterCreateIn, EncounterOut, FollowUpCreateIn, Follow
 router = APIRouter(tags=["clinical record"])
 
 CLINICIAN_ONLY = (Access.CLINICIAN,)
+CARE_TEAM = (Access.CLINICIAN, Access.HEALTH_WORKER)
 CLINICIAN_SOURCES = {DataSource.CLINICIAN_ENTERED, DataSource.DEVICE_MEASURED, DataSource.SIMULATED,
                      DataSource.RECORDED_REPLAY, DataSource.IMPORTED_DOCUMENT}
 REPORTED_EVENTS = {MedicationEventType.PATIENT_REPORTED_TAKEN, MedicationEventType.PATIENT_REPORTED_MISSED}
@@ -43,9 +44,9 @@ def _encounter_for(db: Session, user: User, level: Access, patient_id: str, enco
     enc = db.get(Encounter, encounter_id)
     if enc is None or enc.patient_id != patient_id:
         raise HTTPException(422, "encounter_id does not refer to an encounter of this patient.")
-    if level == Access.CLINICIAN and enc.hospital_id != user.hospital_id:
+    if level in CARE_TEAM and enc.hospital_id != user.hospital_id:
         raise HTTPException(403, "You can only add data to encounters at your own hospital.")
-    if level != Access.CLINICIAN:
+    if level not in CARE_TEAM:
         raise HTTPException(422, "Patient- or caregiver-reported data cannot be attached to a hospital encounter.")
     return enc
 
@@ -66,7 +67,9 @@ def _encounter_out(enc: Encounter, level: Access) -> EncounterOut:
 @router.post("/patients/{patient_id}/encounters", response_model=EncounterOut, status_code=201)
 def create_encounter(patient_id: str, body: EncounterCreateIn, user: User = Depends(current_user),
                      db: Session = Depends(get_db)):
-    level = require_access(db, user, patient_id, "encounter.create", CLINICIAN_ONLY)
+    level = require_access(db, user, patient_id, "encounter.create", CARE_TEAM)
+    if level == Access.HEALTH_WORKER and (body.encounter_type != "community_visit" or body.clinical_notes):
+        raise HTTPException(403, "Health workers record community visits (reason/notes in 'reason'); clinical notes are for clinicians.")
     enc = Encounter(patient_id=patient_id, hospital_id=user.hospital_id, responsible_user_id=user.id,
                     **body.model_dump())
     db.add(enc)
@@ -225,7 +228,7 @@ def _follow_up_out(f: FollowUp, today: date) -> FollowUpOut:
 @router.post("/patients/{patient_id}/follow-ups", response_model=FollowUpOut, status_code=201)
 def create_follow_up(patient_id: str, body: FollowUpCreateIn, user: User = Depends(current_user),
                      db: Session = Depends(get_db)):
-    level = require_access(db, user, patient_id, "follow_up.create", CLINICIAN_ONLY)
+    level = require_access(db, user, patient_id, "follow_up.create", CARE_TEAM)
     _encounter_for(db, user, level, patient_id, body.encounter_id)
     f = FollowUp(patient_id=patient_id, responsible_hospital_id=user.hospital_id, responsible_user_id=user.id,
                  created_by_user_id=user.id, **body.model_dump())
@@ -251,7 +254,7 @@ def list_follow_ups(patient_id: str, user: User = Depends(current_user), db: Ses
 @router.patch("/patients/{patient_id}/follow-ups/{follow_up_id}", response_model=FollowUpOut)
 def update_follow_up(patient_id: str, follow_up_id: str, body: FollowUpUpdateIn,
                      user: User = Depends(current_user), db: Session = Depends(get_db)):
-    require_access(db, user, patient_id, "follow_up.update", CLINICIAN_ONLY)
+    require_access(db, user, patient_id, "follow_up.update", CARE_TEAM)
     f = db.get(FollowUp, follow_up_id)
     if f is None or f.patient_id != patient_id:
         raise HTTPException(404, "Follow-up not found for this patient.")

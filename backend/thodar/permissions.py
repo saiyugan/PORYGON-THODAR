@@ -31,6 +31,7 @@ class Access(StrEnum):
     SELF = "self"
     CAREGIVER = "caregiver"
     CLINICIAN = "clinician"
+    HEALTH_WORKER = "health_worker"   # ASHA / community health worker
 
 
 NOT_FOUND = "Patient record not found."
@@ -53,12 +54,14 @@ def access_level(db: Session, user: User, patient_id: str) -> Access | None:
             AccessGrant.relationship_type == GrantRelationship.CAREGIVER,
             AccessGrant.grantee_user_id == user.id)
         return Access.CAREGIVER if db.scalar(q.limit(1)) else None
-    if user.role == Role.CLINICIAN and user.hospital_id:
+    if user.role in (Role.CLINICIAN, Role.COMMUNITY_HEALTH_WORKER) and user.hospital_id:
         q = select(AccessGrant.id).where(
             AccessGrant.patient_id == patient_id, _active_grants(now),
             AccessGrant.relationship_type == GrantRelationship.TREATING_HOSPITAL,
             AccessGrant.grantee_hospital_id == user.hospital_id)
-        return Access.CLINICIAN if db.scalar(q.limit(1)) else None
+        if not db.scalar(q.limit(1)):
+            return None
+        return Access.CLINICIAN if user.role == Role.CLINICIAN else Access.HEALTH_WORKER
     return None  # hospital_admin and anything else: no record access
 
 
@@ -72,7 +75,7 @@ def visible_patient_ids(db: Session, user: User) -> list[str]:
     if user.role == Role.CAREGIVER:
         cond = (AccessGrant.relationship_type == GrantRelationship.CAREGIVER) & (
             AccessGrant.grantee_user_id == user.id)
-    elif user.role == Role.CLINICIAN and user.hospital_id:
+    elif user.role in (Role.CLINICIAN, Role.COMMUNITY_HEALTH_WORKER) and user.hospital_id:
         cond = (AccessGrant.relationship_type == GrantRelationship.TREATING_HOSPITAL) & (
             AccessGrant.grantee_hospital_id == user.hospital_id)
     else:
@@ -95,4 +98,6 @@ def require_access(db: Session, user: User, patient_id: str, action: str,
 
 def reporter_source(level: Access) -> DataSource:
     """Source label forced on data entered by non-clinicians."""
+    if level == Access.HEALTH_WORKER:
+        return DataSource.HEALTH_WORKER_RECORDED
     return DataSource.PATIENT_REPORTED if level == Access.SELF else DataSource.CAREGIVER_REPORTED

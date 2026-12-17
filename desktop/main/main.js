@@ -230,6 +230,17 @@ function registerIpc() {
     ? thodar.login(creds.login, creds.password) : { ok: false, status: 0, kind: "validation", message: "Enter a login name and password." }));
   handle("thodar:logout", () => thodar.logout());
   handle("thodar:call", (_e, op, params) => thodar.call(op, params));
+  // Open a record document with the system viewer: bytes go to a fresh temp
+  // file (random name, fixed extension for the allowed type), never to the page.
+  handle("thodar:openDocument", async (_e, params) => {
+    const r = await thodar.fetchDocument(params);
+    if (!r.ok) return r;
+    const dir = fs.mkdtempSync(path.join(app.getPath("temp"), "thodar-doc-"));
+    const file = path.join(dir, "document" + r.extension);
+    fs.writeFileSync(file, r.data);
+    const err = await shell.openPath(file);
+    return err ? { ok: false, status: 0, kind: "server", message: "No program could open the document." } : { ok: true, status: 200 };
+  });
   handle("imaging:list", () => imaging.list());
   handle("imaging:load", (_e, name) => imaging.load(name));
   handle("imaging:chooseFolder", async (event) => {

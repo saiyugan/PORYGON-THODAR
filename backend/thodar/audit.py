@@ -13,10 +13,11 @@ from .models import AuditEvent, AuditOutcome, User
 
 def record(db: Session, actor: User | None, action: str, *, patient_id: str | None = None,
            target_type: str | None = None, target_id: str | None = None,
-           outcome: AuditOutcome = AuditOutcome.ALLOWED) -> None:
+           outcome: AuditOutcome = AuditOutcome.ALLOWED, actor_role: str | None = None) -> None:
+    """actor_role labels actions without a signed-in user (e.g. "qr_link")."""
     db.add(AuditEvent(
         actor_user_id=actor.id if actor else None,
-        actor_role=actor.role.value if actor else None,
+        actor_role=actor.role.value if actor else actor_role,
         action=action, outcome=outcome, patient_id=patient_id,
         target_type=target_type, target_id=target_id,
     ))

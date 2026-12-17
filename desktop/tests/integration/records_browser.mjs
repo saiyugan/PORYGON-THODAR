@@ -16,7 +16,7 @@
 //   node tests/integration/records_browser.mjs
 // Optional env: THODAR_PYTHON, PLAYWRIGHT_CORE (path to playwright-core), SHOTS_DIR.
 import { spawn } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -74,10 +74,12 @@ const MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css
 async function main() {
   const tmp = mkdtempSync(join(tmpdir(), "thodar-e2e-"));
   copyFileSync(join(BACKEND, "var", "thodar.db"), join(tmp, "thodar.db"));
+  if (existsSync(join(BACKEND, "var", "documents"))) cpSync(join(BACKEND, "var", "documents"), join(tmp, "documents"), { recursive: true });
   const creds = credentials();
   const backend = spawn(PY, ["-B", "-m", "uvicorn", "thodar.main:app", "--host", "127.0.0.1", "--port", String(PORT)], {
     cwd: BACKEND, stdio: "ignore",
-    env: { ...process.env, THODAR_ENV: "development", THODAR_DB_URL: `sqlite:///${join(tmp, "thodar.db").replace(/\\/g, "/")}`, PYTHONDONTWRITEBYTECODE: "1" },
+    env: { ...process.env, THODAR_ENV: "development", THODAR_DB_URL: `sqlite:///${join(tmp, "thodar.db").replace(/\\/g, "/")}`,
+      THODAR_DOCS_DIR: join(tmp, "documents"), PYTHONDONTWRITEBYTECODE: "1" },
   });
   let browser;
   try {
@@ -94,7 +96,8 @@ async function main() {
       return route.fulfill({ status: 200, contentType: MIME[extname(file)] || "application/octet-stream", body: readFileSync(file) });
     });
     await context.exposeBinding("__thodar", async (_src, method, args) => {
-      if (!["health", "session", "login", "logout", "call"].includes(method)) throw new Error("not allowed");
+      if (!["health", "session", "login", "logout", "call", "fetchDocument"].includes(method)) throw new Error("not allowed");
+      if (method === "fetchDocument") { const d = await client.fetchDocument(args[0]); return d.ok ? { ok: true, status: 200, bytes: d.data.length } : d; }
       return client[method](...(args || []));
     });
     const prefs = { ...JSON.parse(JSON.stringify(DEFAULT_PREFS)), lastPage: "records" };
@@ -111,7 +114,8 @@ async function main() {
         unity: { status: async () => ({ build: { state: "missing" }, process: { process: "idle" } }), launch: async () => ({ ok: false }), stop: async () => ({ ok: false }), chooseFolder: async () => ({ changed: false }), onChange: noop },
         imaging: { list: async () => ({ models: [] }), load: async () => null, chooseFolder: async () => ({ changed: false }) },
         system: { info: async () => ({}), diagnostics: async () => ({}), onThemeChange: noop },
-        thodar: { health: t("health"), session: t("session"), login: t("login"), logout: t("logout"), call: t("call") },
+        thodar: { health: t("health"), session: t("session"), login: t("login"), logout: t("logout"), call: t("call"),
+          openDocument: (patientId, documentId) => window.__thodar("fetchDocument", [{ patientId, documentId }]) },
       });
     }, prefs);
     const page = await context.newPage();
@@ -139,12 +143,13 @@ async function main() {
     await signIn("dr.vikram", creds["dr.vikram"]);
     check("Hospital B clinician signed in; name and role shown", await visible("Dr Vikram (synthetic)") && await visible("Clinician"));
     const statText = await content.locator(".rec-stat").first().innerText();
-    check("overview counts 1 accessible record (from the API)", /^1\b/.test(statText.trim()), statText);
+    const apiCount = (await client.call("patients.list")).data.count;  // same session the page uses
+    check("overview count equals the API's accessible-record count", statText.trim().startsWith(String(apiCount) + "\n") || statText.trim().startsWith(String(apiCount) + " "), statText);
     check("Hospital A's overdue follow-up is listed with its source hospital",
       await visible("Repeat blood pressure measurement") && await visible("Overdue") && await visible("Riverside Demo Hospital (synthetic)"));
     await shot("01_overview_hospital_b");
 
-    await content.locator('button:has-text("Open record")').first().click();
+    await content.locator('tr:has-text("Repeat blood pressure measurement") button:has-text("Open record")').first().click();
     check("open record goes to the patient's record", await visible("Meera Demo"));
     const listText = await content.locator(".rec-patients").innerText();
     check("patient list holds only shared records (no Ravi)", listText.includes("Meera") && !listText.includes("Ravi"), listText);
@@ -163,6 +168,58 @@ async function main() {
     check("journey states what is not recorded", medText.includes("No dispensing recorded.") && medText.includes("No staff administration recorded."));
     check("prescriber resolved from the record", medText.includes("Dr Asha (synthetic)"));
     await shot("03_medication_journey");
+
+    // ---- Revised brief: allergies, medical history, hourly reports, documents
+    await tab("Summary");
+    check("allergy shown first on the summary", await visible("Sulfonamide antibiotics (synthetic)"));
+    await tab("Medical history");
+    check("diagnoses with provenance (clinician + self-reported)",
+      await visible("Hypertension (synthetic)") && await visible("Seasonal allergic rhinitis (self-reported, synthetic)"));
+    await tab("Hourly reports");
+    check("hourly reports listed with simulator device labelled", await visible("Simulator: data is simulated") && await visible("readings ·"));
+    const repText = await content.locator(".rec-reports").innerText();
+    check("both complete and partial hours are shown", repText.includes("complete") && repText.includes("partial"), repText.slice(0, 200));
+    // newest hours may be no-data (the live scheduler keeps reporting after the demo readings stop)
+    await content.locator(".rec-report").filter({ hasText: /[1-9][0-9]* readings/ }).first().click();
+    check("report detail shows individual readings", await visible("All readings (") && await visible("Includes simulated data"));
+    check("report detail shows data quality", await visible("Data quality and device status"));
+    await shot("03b_hourly_report");
+    await content.locator(".rec-back").click();
+    await tab("Documents");
+    await content.locator('button:has-text("Open")').first().click();
+    const docMsg = content.locator("td .rec-form-msg").first();
+    const opened = await page.waitForFunction((el) => el.textContent !== "Opening…", await docMsg.elementHandle(), { timeout: 8000 }).then(() => true, () => false);
+    const docText = await docMsg.textContent();
+    check("document opens through the main-process client", opened && docText === "", docText);
+
+    // ---- Vēr / Roots (synthetic demo patients shared with this hospital)
+    const visibleList = (await client.call("patients.list")).data.items;
+    const byName = (n) => visibleList.find((p) => p.given_name === n);
+    if (byName("Kavya")) {
+      await page.evaluate((id) => window.Records.openPatient(id), byName("Kavya").id);
+      await visible("Kavya Ver-Demo");
+      await tab("Vēr / Roots");
+      check("Roots shows the synthetic-data banner", await visible("SYNTHETIC DATA — NOT CLINICALLY VALIDATED"));
+      check("cascade finding with cross-hospital evidence chain",
+        await visible("Possible prescribing cascade") && await visible("Amlodipine (synthetic) prescribed") && await visible("Furosemide (synthetic) prescribed"));
+      check("finding labelled automated and explains it is not proof", await visible("Automated review") && await visible("not proof"));
+      check("medication reasons with provenance", await visible("Hypertension (synthetic)") && await visible("Ankle swelling"));
+      await shot("07_ver_roots");
+      await content.locator(".rec-finding").first().locator('button:has-text("Acknowledge")').click();
+      check("acknowledge recorded", await content.locator(".rec-finding").first().getByText("acknowledged by Dr Vikram").first()
+        .waitFor({ state: "visible", timeout: 8000 }).then(() => true, () => false));
+      await page.evaluate((id) => window.Records.openPatient(id), byName("Arjun").id);
+      await visible("Arjun Ver-Demo");
+      await tab("Vēr / Roots");
+      await content.locator('[aria-label="Draft medicine"]').fill("Simvastatin 10 mg");
+      await content.locator('button:has-text("Review draft")').click();
+      check("draft review shows the earlier adverse stop, prescribes nothing",
+        await visible("simvastatin was stopped before because of muscle pain") && await visible("Nothing was saved or prescribed"));
+      await page.evaluate((id) => window.Records.openPatient(id), byName("Meera").id);
+      await visible("Meera Demo");
+    } else {
+      check("Vēr demo patients present (run python -m thodar.seed_ver_demo)", false);
+    }
 
     await tab("Sharing & access");
     check("sharing details are patient-only for clinicians", await visible("visible to the patient only"));
@@ -194,9 +251,14 @@ async function main() {
     const rv = await api("POST", `/patients/${meera.id}/access-grants/${hb.id}/revoke`, pm.data.access_token);
     check("patient revoked Hospital B (API)", rv.status === 200 && rv.data.status === "revoked");
     await content.locator(".rec-list-panel .panel-head button").click(); // refresh the patient list
-    check("after revocation the list is empty", await visible("No patient records are currently accessible"));
+    await page.waitForTimeout(1500);
+    const afterList = await content.locator(".rec-list-body").innerText();
+    check("after revocation Meera is gone from the list", !afterList.includes("Meera"), afterList.slice(0, 120));
+    // Ask directly and wait for the answer: the earlier error box (Ravi) is still on screen,
+    // so waiting for its text alone would race the request (and its audited refusal).
+    const afterRevoke = await page.evaluate((id) => window.khacks.thodar.call("patient.get", { patientId: id }), meera.id);
     await page.evaluate((id) => window.Records.openPatient(id), meera.id);
-    check("after revocation the record is not available", await visible("not available to your account"));
+    check("after revocation the record is not available", afterRevoke.kind === "not_found" && await visible("not available to your account"));
 
     // ---- Session ended on the server: UI must return to sign-in
     await api("POST", "/auth/logout", client.token); // test-only: end the session behind the UI's back
@@ -225,7 +287,8 @@ async function main() {
     await visible("Access history");
     const acc2 = await content.locator(".rec-tab-body").innerText();
     check("patient sees access history incl. clinician views and refusals",
-      acc2.includes("Viewed") && acc2.includes("Clinician") && acc2.includes("Refused") && acc2.includes("Modified"), (accText || acc2).slice(0, 200));
+      acc2.includes("Viewed") && acc2.includes("Clinician") && acc2.includes("Refused") && acc2.includes("Modified"),
+      ["Viewed", "Clinician", "Refused", "Modified"].filter((w) => !acc2.includes(w)).join(",") + " missing of " + (acc2.match(/\n/g) || []).length + " lines");
     check("patient sees Hospital B grant as revoked", acc2.includes("Hilltop Demo Clinic (synthetic)") && acc2.includes("Revoked"));
     await shot("06_patient_access_history");
 

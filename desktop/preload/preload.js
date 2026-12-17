@@ -48,6 +48,7 @@ contextBridge.exposeInMainWorld("khacks", Object.freeze({
     login: (login, password) => ipcRenderer.invoke("thodar:login", { login, password }),
     logout: () => ipcRenderer.invoke("thodar:logout"),
     call: (op, params) => ipcRenderer.invoke("thodar:call", op, params),
+    openDocument: (patientId, documentId) => ipcRenderer.invoke("thodar:openDocument", { patientId, documentId }),
   }),
   imaging: Object.freeze({
     list: () => ipcRenderer.invoke("imaging:list"),

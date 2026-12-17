@@ -88,9 +88,29 @@ table.data tr[data-overdue="true"] td:first-child { box-shadow: inset 3px 0 0 va
 .rec-tl-head { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
 .rec-timeline p { margin: 2px 0 0; }
 
+/* allergies and hourly reports */
+.rec-allergies { border-left: 3px solid var(--err); }
+.rec-reports { display: grid; gap: var(--s2); }
+.rec-day { margin: var(--s3) 0 0; font-size: var(--fs-xs); color: var(--text-3); text-transform: uppercase; letter-spacing: 0.04em; }
+.rec-report {
+  display: grid; grid-template-columns: 130px auto minmax(0, 1fr); gap: var(--s3); align-items: center; text-align: left;
+  padding: var(--s2) var(--s3); border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--surface); color: var(--text); font: inherit; cursor: pointer;
+}
+.rec-report:hover { background: var(--surface-2); }
+.rec-readings { max-height: 420px; overflow: auto; }
+.rec-back { justify-self: start; }
+
 @media (max-width: 1180px) {
   .rec-split { grid-template-columns: minmax(0, 1fr); }
   .rec-stats { grid-template-columns: minmax(0, 1fr); }
   .rec-head .panel-body { flex-direction: column; }
   .rec-head-side { justify-items: start; text-align: left; max-width: none; }
 }
+
+/* Vēr / Roots */
+.rec-synthetic { border-left-color: var(--warn); }
+.rec-finding[data-status="open"] { border-left: 3px solid var(--warn); }
+.rec-finding[data-status="dismissed"] { opacity: 0.75; }
+.rec-chain { margin-top: var(--s2); }
+.rec-fu-edit select.input { max-width: 260px; }

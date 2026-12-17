@@ -284,6 +284,8 @@
   function selectPatient(id) {
     P.selected = id;
     P.tab = "summary";
+    P.report = null;
+    P.ver = null;
     loadRecord();
     renderList();
   }
@@ -293,7 +295,8 @@
     if (!id) { P.rec = null; renderDetail(); return; }
     P.rec = { loading: true };
     renderDetail();
-    var ops = ["patient.get", "encounters.list", "medications.list", "followups.list", "observations.list"];
+    var ops = ["patient.get", "encounters.list", "medications.list", "followups.list", "observations.list",
+      "allergies.list", "conditions.list", "documents.list", "devices.list", "reports.list"];
     Promise.all(ops.map(function (op) { return R.call(op, { patientId: id }); })).then(function (rs) {
       if (seq !== P.seq) return;
       var first = rs[0];
@@ -302,7 +305,9 @@
       P.rec = {
         patient: first.data,
         encounters: items(rs[1]), medications: items(rs[2]), followups: items(rs[3]), observations: items(rs[4]),
-        errors: { encounters: rs[1], medications: rs[2], followups: rs[3], observations: rs[4] },
+        allergies: items(rs[5]), conditions: items(rs[6]), documents: items(rs[7]), devices: items(rs[8]), reports: items(rs[9]),
+        errors: { encounters: rs[1], medications: rs[2], followups: rs[3], observations: rs[4],
+          allergies: rs[5], conditions: rs[6], documents: rs[7], devices: rs[8], reports: rs[9] },
       };
       if (role() === "patient") {
         Promise.all([R.call("grants.list", { patientId: id }), R.call("accessLog.list", { patientId: id })]).then(function (x) {
@@ -357,8 +362,10 @@
     })));
   }
 
-  var TABS = [["summary", "Summary"], ["encounters", "Encounters"], ["medications", "Medication journey"],
-    ["followups", "Follow-ups"], ["observations", "Observations"], ["access", "Sharing & access"]];
+  var TABS = [["summary", "Summary"], ["history", "Medical history"], ["encounters", "Encounters"], ["medications", "Medication journey"],
+    ["roots", "Vēr / Roots"],
+    ["followups", "Follow-ups"], ["reports", "Hourly reports"], ["observations", "Observations"], ["documents", "Documents"],
+    ["access", "Sharing & access"]];
 
   function renderDetail() {
     var el = P.detailEl;
@@ -402,8 +409,8 @@
     el.appendChild(seg);
     var body = h("div", { class: "rec-tab-body", role: "tabpanel" });
     el.appendChild(body);
-    ({ summary: tabSummary, encounters: tabEncounters, medications: tabMedications, followups: tabFollowUps,
-      observations: tabObservations, access: tabAccess }[P.tab] || tabSummary)(body, rec);
+    ({ summary: tabSummary, history: tabHistory, encounters: tabEncounters, medications: tabMedications, roots: tabRoots, followups: tabFollowUps,
+      reports: tabReports, observations: tabObservations, documents: tabDocuments, access: tabAccess }[P.tab] || tabSummary)(body, rec);
   }
 
   function fact(k, v) { return h("div", null, [h("dt", { text: k }), h("dd", null, v)]); }
@@ -413,8 +420,17 @@
   }
 
   // -------------------------------------------------------------- summary tab
+  function allergyList(rec) {
+    return sectionError(rec, "allergies") || (rec.allergies.length ? h("ul", { class: "rec-list" }, rec.allergies.map(function (a) {
+      return h("li", null, [h("strong", { text: a.substance }), " ", badge({ label: a.severity, tone: a.severity === "severe" ? "err" : "warn" }), " ",
+        sourceBadges(a.source, a.verification),
+        h("div", { class: "faint rec-small", text: "Reaction: " + (a.reaction || "not recorded") + " · recorded " + M.fmtDateTime(a.recorded_at) })]);
+    })) : empty("No allergies recorded. This does not mean the patient has none."));
+  }
+
   function tabSummary(body, rec) {
     var u = user();
+    body.appendChild(panel("Allergies", null, allergyList(rec), "rec-allergies"));
     var open = rec.followups ? M.sortFollowUps(rec.followups.filter(function (f) { return M.followUpInfo(f.status).open; })) : null;
     body.appendChild(panel("Unresolved follow-ups", null, sectionError(rec, "followups") ||
       (open.length ? h("div", { class: "rec-stack" }, open.map(function (f) { return followUpCard(f, rec, false); })) : empty("No unresolved follow-ups."))));
@@ -447,6 +463,248 @@
     } else {
       body.appendChild(panel("Latest recorded observations", null, sectionError(rec, "observations")));
     }
+  }
+
+  // ------------------------------------------------------------ Vēr / Roots tab
+  var DETECTOR = { cascade: "Possible prescribing cascade", resurrection: "Previously stopped medicine", orphan: "Medication reason",
+    false_failure: "Missed doses before escalation" };
+  var RELATION = { treats: "For", triggered_by: "Possibly linked symptom", stopped_because: "Stopped because",
+    changed_because: "Changed because", restarted_after: "Restarted after", reason_unknown: "Purpose not known" };
+
+  function loadVer() {
+    var id = P.selected;
+    P.ver = { loading: true };
+    renderDetail();
+    R.call("ver.get", { patientId: id }).then(function (r) {
+      if (P.selected !== id) return;
+      P.ver = r.ok ? { data: r.data } : { error: r };
+      renderDetail();
+    });
+  }
+
+  function chainList(chain) {
+    return h("ol", { class: "rec-timeline rec-chain", "aria-label": "Evidence in time order" }, chain.map(function (c) {
+      var unv = c.source && c.verification !== "verified";
+      return h("li", { "data-tone": unv ? "reported" : "info" }, [h("span", { class: "rec-dot", "aria-hidden": "true" }), h("div", null, [
+        h("div", { class: "rec-tl-head" }, [h("strong", { text: c.label }), h("time", { class: "faint rec-small", text: M.fmtDateTime(c.time) }),
+          c.hospital ? badge({ label: c.hospital, tone: "idle" }) : null, c.source ? sourceBadges(c.source, c.verification) : null]),
+        c.recorded_by ? h("p", { class: "faint rec-small", text: "Recorded by " + c.recorded_by }) : null,
+      ])]);
+    }));
+  }
+
+  function findingCard(f) {
+    var note = h("input", { class: "input", type: "text", maxlength: "500", placeholder: "Note (required to dismiss)", "aria-label": "Review note" });
+    var msg = h("span", { class: "rec-form-msg rec-small", role: "status" });
+    function review(kind) {
+      if (kind === "dismiss" && !note.value.trim()) { msg.textContent = "Give a reason for dismissing."; msg.dataset.tone = "err"; return; }
+      R.call("ver.finding." + kind, { patientId: P.selected, findingId: f.id, body: { note: note.value.trim() } }).then(function (r) {
+        if (!r.ok) { msg.textContent = M.errorText(r); msg.dataset.tone = "err"; return; }
+        if (R.app) R.app.log.add("app", "info", "Vēr finding " + kind + "d");
+        loadVer();
+      });
+    }
+    var ev = f.evidence;
+    return h("article", { class: "rec-card rec-finding", "data-status": f.status }, [
+      h("div", { class: "rec-card-head" }, [badge({ label: "Automated review", tone: "sim" }), badge({ label: DETECTOR[f.detector] || f.detector, tone: "warn" }),
+        badge({ label: f.status, tone: f.status === "open" ? "warn" : "ok" })]),
+      h("strong", { text: f.title }),
+      h("p", { class: "rec-small", text: f.explanation }),
+      chainList(ev.chain),
+      ev.unverified && ev.unverified.length ? h("p", { class: "rec-small", text: "Not verified: " + ev.unverified.join("; ") }) : null,
+      ev.adherence ? h("p", { class: "rec-small", text: "Reported in " + ev.adherence.window_days + " days: " + ev.adherence.reported_taken + " taken, " +
+        ev.adherence.reported_missed + " missed, " + ev.adherence.days_with_no_report + " days with no report." }) : null,
+      ev.kb_source ? h("p", { class: "faint rec-small", text: "Reference: " + ev.kb_source + (ev.kb_source_checked ? "" : " (citation not yet checked against the current label)") }) : null,
+      h("p", { class: "faint rec-small", text: "Rule " + f.rule_version + " · knowledge " + f.kb_version + " · first seen " + M.fmtDateTime(f.first_generated_at) +
+        (f.reviewed_by ? " · " + f.status + " by " + f.reviewed_by + " " + M.fmtDateTime(f.reviewed_at) + (f.review_note ? ": " + f.review_note : "") : "") }),
+      role() === "clinician" ? h("div", { class: "rec-fu-edit" }, [note,
+        h("button", { class: "btn sm", type: "button", on: { click: function () { review("acknowledge"); } } }, "Acknowledge"),
+        h("button", { class: "btn sm", type: "button", on: { click: function () { review("dismiss"); } } }, "Dismiss"), msg]) : null,
+    ]);
+  }
+
+  function reasonForm(m, conditions) {
+    var rel = h("select", { class: "input", "aria-label": "Relation" }, ["treats", "stopped_because", "changed_because", "restarted_after", "reason_unknown"]
+      .map(function (k) { return h("option", { value: k }, RELATION[k]); }));
+    var cat = h("select", { class: "input", "aria-label": "Category" }, [["", "Category (optional)"], ["adverse_effect", "Adverse effect"], ["ineffective", "Ineffective"],
+      ["condition_resolved", "Condition resolved"], ["patient_preference", "Patient preference"], ["other", "Other"]].map(function (c) { return h("option", { value: c[0] }, c[1]); }));
+    var cond = h("select", { class: "input", "aria-label": "Condition" }, [h("option", { value: "" }, "Linked condition (optional)")].concat(
+      (conditions || []).map(function (c) { return h("option", { value: c.id }, c.name); })));
+    var text = h("input", { class: "input", type: "text", maxlength: "500", placeholder: "Reason in words", "aria-label": "Reason text" });
+    var msg = h("span", { class: "rec-form-msg rec-small" });
+    return h("div", { class: "rec-fu-edit" }, [rel, cat, cond, text, h("button", { class: "btn sm", type: "button", on: { click: function () {
+      R.call("ver.reason.add", { patientId: P.selected, medicationId: m.id, body: { relation: rel.value, category: cat.value, condition_id: cond.value, reason_text: text.value } })
+        .then(function (r) { if (!r.ok) { msg.textContent = M.errorText(r); msg.dataset.tone = "err"; return; } loadVer(); });
+    } } }, "Record reason"), msg]);
+  }
+
+  function draftPanel(meds) {
+    var name = h("input", { class: "input", type: "text", maxlength: "200", placeholder: "Medicine you are about to prescribe", "aria-label": "Draft medicine" });
+    var intent = h("select", { class: "input", "aria-label": "Intent" }, [["new", "New medicine"], ["increase_dose", "Increase dose"], ["add_on", "Add-on (treatment not working)"]]
+      .map(function (x) { return h("option", { value: x[0] }, x[1]); }));
+    var forMed = h("select", { class: "input", "aria-label": "For medication" }, [h("option", { value: "" }, "Current medicine (for escalation)")].concat(
+      meds.filter(function (m) { return m.status === "active"; }).map(function (m) { return h("option", { value: m.id }, m.name); })));
+    var out = h("div", { class: "rec-stack" });
+    var go = h("button", { class: "btn sm", type: "button", on: { click: function () {
+      DOM.clear(out).appendChild(loading("Reviewing…"));
+      R.call("ver.draft", { patientId: P.selected, body: { medication_name: name.value, intent: intent.value, for_medication_id: forMed.value } }).then(function (r) {
+        DOM.clear(out);
+        if (!r.ok) { out.appendChild(errorBox(r)); return; }
+        var d = r.data;
+        out.appendChild(h("p", { class: "rec-small", text: d.recognised ? "Recognised as " + d.ingredient + " (" + d.drug_class + ")." :
+          "Not in the Vēr reference list: only intake context can be shown." }));
+        if (!d.notes.length) out.appendChild(empty("Nothing in this patient's records needs review for this draft."));
+        d.notes.forEach(function (n) {
+          out.appendChild(h("div", { class: "notice info" }, [DOM.icon("info"), h("div", null, [badge({ label: DETECTOR[n.detector] || n.detector, tone: "warn" }), " ",
+            h("strong", { text: n.title + ". " }), n.detail])]));
+        });
+        out.appendChild(h("p", { class: "faint rec-small", text: "Nothing was saved or prescribed. Vēr never blocks or recommends a prescription." }));
+      });
+    } } }, "Review draft");
+    return panel("Draft prescription review", h("span", { class: "faint rec-small", text: "Advisory only" }),
+      [h("div", { class: "rec-fu-edit" }, [name, intent, forMed, go]), out]);
+  }
+
+  function tabRoots(body, rec) {
+    if (!P.ver) { loadVer(); return; }
+    body.appendChild(h("div", { class: "notice warn rec-synthetic" }, [DOM.icon("triangle-alert"), h("div", null, [
+      h("strong", { text: "SYNTHETIC DATA — NOT CLINICALLY VALIDATED. " }),
+      "Vēr shows why each medicine was started, changed or stopped, across hospitals, and runs four rule-based checks. Findings are prompts for review, not diagnoses or proof of cause, and never change a prescription."])]));
+    if (P.ver.loading) { body.appendChild(loading("Reviewing medication history…")); return; }
+    if (P.ver.error) { body.appendChild(errorBox(P.ver.error, loadVer)); return; }
+    var d = P.ver.data;
+    var open = d.findings.filter(function (f) { return f.status === "open"; }), reviewed = d.findings.filter(function (f) { return f.status !== "open"; });
+    body.appendChild(panel("Findings for review (" + open.length + " open)", h("span", { class: "faint rec-small", text: d.rule_version }),
+      d.findings.length ? h("div", { class: "rec-stack" }, open.concat(reviewed).map(findingCard)) : empty("No findings. The rules found nothing to review in this record.")));
+    body.appendChild(panel("Medications and their reasons", h("span", { class: "faint rec-small", text: "All hospitals sharing this record" }), d.medications.length
+      ? h("div", { class: "rec-stack" }, d.medications.map(function (m) {
+        return h("article", { class: "rec-card" }, [
+          h("div", { class: "rec-card-head" }, [h("strong", { text: m.name }), badge({ label: M.lookup(M.MEDICATION_STATUS, m.status, m.status), tone: m.status === "active" ? "ok" : "idle" }),
+            m.drug_class ? badge({ label: m.drug_class, tone: "idle" }) : null, h("span", { class: "faint rec-small", text: hospitalName(m.hospital_id) + " · " + (m.prescriber || "prescriber not recorded") })]),
+          m.reasons.length ? h("ul", { class: "rec-list" }, m.reasons.map(function (r) {
+            return h("li", null, [h("strong", { text: (RELATION[r.relation] || r.relation) + ": " }), (r.target_label || r.reason_text || r.category || "—") +
+              (r.target_status ? " (" + r.target_status + ")" : "") + " ", r.origin === "ai_suggested" ? badge({ label: "AI suggestion — unconfirmed", tone: "sim" }) : null,
+              sourceBadges(r.source, r.verification), h("span", { class: "faint rec-small", text: " " + (r.hospital_id ? hospitalName(r.hospital_id) : r.recorded_by || "") + " · " + M.fmtDateTime(r.recorded_at) })]);
+          })) : h("p", { class: "rec-small faint", text: "No reason recorded." }),
+          role() === "clinician" ? reasonForm(m, rec.conditions) : null,
+        ]);
+      })) : empty("No medications recorded.")));
+    if (role() === "clinician") body.appendChild(draftPanel(d.medications));
+  }
+
+  // ---------------------------------------------------------- medical history tab
+  function tabHistory(body, rec) {
+    body.appendChild(panel("Allergies", null, allergyList(rec), "rec-allergies"));
+    var people = M.knownPeople(rec.encounters);
+    body.appendChild(panel("Conditions and diagnoses", null, sectionError(rec, "conditions") || (rec.conditions.length
+      ? h("div", { class: "rec-stack" }, rec.conditions.map(function (c) {
+        var by = people[c.recorded_by_user_id] || (c.source === "clinician_entered" ? "Clinician " + M.shortId(c.recorded_by_user_id) : M.sourceInfo(c.source).label);
+        return h("article", { class: "rec-card" }, [
+          h("div", { class: "rec-card-head" }, [h("strong", { text: c.name }), badge({ label: c.status, tone: c.status === "active" ? "warn" : "idle" }), sourceBadges(c.source, c.verification)]),
+          h("dl", { class: "rec-facts" }, [fact("Onset", c.onset_date ? M.fmtDate(c.onset_date) : "Not recorded"), fact("Recorded", M.fmtDateTime(c.recorded_at)), fact("Recorded by", by)]),
+          c.notes ? h("p", { class: "rec-small", text: c.notes }) : null]);
+      })) : empty("No conditions or diagnoses recorded."))));
+  }
+
+  // -------------------------------------------------------------- documents tab
+  function tabDocuments(body, rec) {
+    var err = sectionError(rec, "documents");
+    if (err) { body.appendChild(err); return; }
+    if (!rec.documents.length) { body.appendChild(empty("No documents uploaded for this patient.")); return; }
+    body.appendChild(h("div", { class: "table-wrap" }, h("table", { class: "data" }, [
+      h("thead", null, h("tr", null, ["Title", "Type", "Date", "Size", "Source", ""].map(function (t) { return h("th", { text: t }); }))),
+      h("tbody", null, rec.documents.map(function (d) {
+        var msg = h("span", { class: "rec-form-msg rec-small" });
+        return h("tr", null, [h("td", { text: d.title }), h("td", { text: d.category.replace(/_/g, " ") }),
+          h("td", { text: d.document_date ? M.fmtDate(d.document_date) : "—" }),
+          h("td", { class: "num", text: Math.max(1, Math.round(d.size_bytes / 1024)) + " KB" }), h("td", null, sourceBadges(d.source, d.verification)),
+          h("td", null, [h("button", { class: "btn sm", type: "button", on: { click: function () {
+            msg.textContent = "Opening…";
+            api().openDocument(P.selected, d.id).then(function (r) {
+              msg.textContent = r && r.ok ? "" : M.errorText(r);
+              msg.dataset.tone = r && r.ok ? "idle" : "err";
+            });
+          } } }, "Open"), msg])]);
+      })),
+    ])));
+  }
+
+  // --------------------------------------------------------- hourly reports tab
+  function hhmm(iso) { return M.fmtDateTime(iso).split(", ")[1] || "—"; }
+  var REPORT_TONE = { complete: "ok", partial: "warn", no_data: "err" };
+
+  function tabReports(body, rec) {
+    body.appendChild(panel("Registered wearable", null, sectionError(rec, "devices") || (rec.devices.length ? h("ul", { class: "rec-list" }, rec.devices.map(function (d) {
+      return h("li", null, [h("strong", { text: d.label || "THODAR wearable" }), " ", badge({ label: d.status, tone: d.status === "active" ? "ok" : "idle" }), " ",
+        d.kind === "simulator" ? badge({ label: "Simulator: data is simulated", tone: "sim" }) : badge({ label: "Wearable", tone: "info" }),
+        h("div", { class: "faint rec-small", text: "Serial " + d.serial + " · registered " + M.fmtDateTime(d.registered_at) + " · last data " +
+          (d.last_seen_at ? M.fmtDateTime(d.last_seen_at) : "never") + " · status " + (d.last_status || "no data yet") })]);
+    })) : empty("No wearable registered. Hourly reports start when the patient registers one."))));
+    var err = sectionError(rec, "reports");
+    if (err) { body.appendChild(err); return; }
+    if (P.report) { reportDetail(body); return; }
+    if (!rec.reports.length) { body.appendChild(empty("No hourly reports yet.")); return; }
+    var lastDay = null, list = h("div", { class: "rec-reports" });
+    rec.reports.forEach(function (r) {
+      var day = M.fmtDateTime(r.window_start).split(", ")[0];
+      if (day !== lastDay) { list.appendChild(h("h4", { class: "rec-day", text: day })); lastDay = day; }
+      list.appendChild(h("button", { type: "button", class: "rec-report", on: { click: function () { P.report = { id: r.id }; renderDetail(); loadReport(r.id); } } }, [
+        h("strong", { text: hhmm(r.window_start) + " – " + hhmm(r.window_end) }),
+        badge({ label: r.status.replace("_", " "), tone: REPORT_TONE[r.status] }),
+        h("span", { class: "faint rec-small", text: r.measurement_count + " readings · " + r.data_quality_note }),
+      ]));
+    });
+    body.appendChild(panel("Hourly health reports", h("span", { class: "faint rec-small", text: "Generated automatically for each completed hour" }), list));
+  }
+
+  function loadReport(id) {
+    R.call("report.get", { patientId: P.selected, reportId: id }).then(function (r) {
+      if (!P.report || P.report.id !== id) return;
+      P.report = r.ok ? { id: id, data: r.data } : { id: id, error: r };
+      renderDetail();
+    });
+  }
+
+  function reportDetail(body) {
+    body.appendChild(h("button", { class: "btn sm rec-back", type: "button", on: { click: function () { P.report = null; renderDetail(); } } }, "← All hourly reports"));
+    if (!P.report.data && !P.report.error) { body.appendChild(loading("Loading report…")); return; }
+    if (P.report.error) { body.appendChild(errorBox(P.report.error)); return; }
+    var d = P.report.data, s = d.summary, q = s.data_quality;
+    body.appendChild(panel(M.fmtDateTime(d.window_start) + " – " + hhmm(d.window_end), badge({ label: d.status.replace("_", " "), tone: REPORT_TONE[d.status] }), [
+      h("p", { text: q.note }), q.simulated_data_present ? badge({ label: "Includes simulated data", tone: "sim" }) : null,
+      h("p", { class: "faint rec-small", text: "Generated " + M.fmtDateTime(d.generated_at) + " · revision " + d.revision + ". " + s.disclaimer }),
+    ]));
+    var codes = Object.keys(s.measurements);
+    body.appendChild(panel("Measurements", null, codes.length ? h("div", { class: "table-wrap" }, h("table", { class: "data" }, [
+      h("thead", null, h("tr", null, ["Measurement", "Readings", "Min", "Mean", "Max", "Change"].map(function (t) { return h("th", { text: t }); }))),
+      h("tbody", null, codes.map(function (c) {
+        var m = s.measurements[c], x = m.summary;
+        return h("tr", null, [h("td", { text: M.observationLabel(c) + " (" + (m.unit === "degC" ? "°C" : m.unit) + ")" }), h("td", { class: "num", text: String(m.readings) }),
+          h("td", { class: "num", text: x ? String(x.min) : "—" }), h("td", { class: "num", text: x ? String(x.mean) : "—" }),
+          h("td", { class: "num", text: x ? String(x.max) : "—" }), h("td", { text: x ? x.trend + " (" + (x.change > 0 ? "+" : "") + x.change + ")" : "—" })]);
+      })),
+    ])) : empty("No wearable readings were received in this hour.")));
+    body.appendChild(panel("Data quality and device status", null, [
+      q.gaps_without_any_reading.length ? h("ul", { class: "rec-facts-list" }, q.gaps_without_any_reading.map(function (g) {
+        return h("li", { text: hhmm(g.from) + "–" + hhmm(g.to) + ": no readings for " + g.minutes + " min" });
+      })) : h("p", { class: "rec-small", text: "No gaps." }),
+      q.device_events.length ? h("ul", { class: "rec-facts-list" }, q.device_events.map(function (e) { return h("li", { text: hhmm(e.time) + " device " + e.event + (e.detail ? " (" + e.detail + ")" : "") }); }))
+        : h("p", { class: "faint rec-small", text: "No device events reported." }),
+      q.measurement_types_not_received.length ? h("p", { class: "faint rec-small", text: "Not received this hour: " + q.measurement_types_not_received.map(M.observationLabel).join(", ") }) : null,
+    ]));
+    body.appendChild(panel("Medication events this hour", null, s.medication_events.length ? h("ul", { class: "rec-list" }, s.medication_events.map(function (e) {
+      return h("li", null, [hhmm(e.time) + " " + e.medication + ": " + M.eventInfo(e.event_type).label + " ", sourceBadges(e.source, e.verification)]);
+    })) : empty("None recorded.")));
+    body.appendChild(panel("Patient-reported this hour", null, s.patient_reported.length ? h("ul", { class: "rec-list" }, s.patient_reported.map(function (e) {
+      return h("li", { text: hhmm(e.time) + " " + M.observationLabel(e.code) + ": " + M.observationValue({ code: e.code, value_number: e.value_number, value_text: e.value_text, unit: e.unit }) });
+    })) : empty("Nothing reported.")));
+    body.appendChild(panel("All readings (" + d.readings.length + ")", null, d.readings.length ? h("div", { class: "table-wrap rec-readings" }, h("table", { class: "data" }, [
+      h("thead", null, h("tr", null, ["Time", "Measurement", "Value", "Source"].map(function (t) { return h("th", { text: t }); }))),
+      h("tbody", null, d.readings.map(function (x) {
+        return h("tr", null, [h("td", { text: hhmm(x.time) }), h("td", { text: M.observationLabel(x.code) }),
+          h("td", { class: "num", text: M.observationValue({ code: x.code, value_number: x.value, unit: x.unit }) }), h("td", null, sourceBadges(x.source))]);
+      })),
+    ])) : empty("No readings.")));
   }
 
   // ----------------------------------------------------------- encounters tab
@@ -691,7 +949,7 @@
   register("account", accountBody, function () { A.staff = null; Pages.account.view(); });
 
   function resetData() {
-    P.list = null; P.selected = null; P.rec = null; P.q = ""; O.data = null; A.staff = null;
+    P.list = null; P.selected = null; P.rec = null; P.q = ""; P.report = null; P.ver = null; O.data = null; A.staff = null;
     P.seq += 1; P.listSeq += 1; O.seq += 1; // late replies for the old user are dropped
   }
 })();
