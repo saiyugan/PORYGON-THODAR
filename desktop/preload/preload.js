@@ -41,6 +41,14 @@ contextBridge.exposeInMainWorld("khacks", Object.freeze({
     chooseFolder: () => ipcRenderer.invoke("unity:chooseFolder"),
     onChange: on("unity:changed", EVENTS),
   }),
+  // THODAR patient records (backend on loopback, reached via the main process).
+  thodar: Object.freeze({
+    health: () => ipcRenderer.invoke("thodar:health"),
+    session: () => ipcRenderer.invoke("thodar:session"),
+    login: (login, password) => ipcRenderer.invoke("thodar:login", { login, password }),
+    logout: () => ipcRenderer.invoke("thodar:logout"),
+    call: (op, params) => ipcRenderer.invoke("thodar:call", op, params),
+  }),
   imaging: Object.freeze({
     list: () => ipcRenderer.invoke("imaging:list"),
     load: (name) => ipcRenderer.invoke("imaging:load", name),

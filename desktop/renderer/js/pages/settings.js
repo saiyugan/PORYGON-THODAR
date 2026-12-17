@@ -22,7 +22,7 @@
       if (!validUrl(v, kind)) {
         input.setAttribute("aria-invalid", "true");
         msg.style.color = "var(--err)";
-        DOM.setText(msg, "Not accepted. Use " + (kind === "nemotron" ? "http://" : "ws://") + "127.0.0.1:<port> (this computer only, port 1024–65535, no path).");
+        DOM.setText(msg, "Not accepted. Use " + (kind === "nemotron" || kind === "thodar" ? "http://" : "ws://") + "127.0.0.1:<port> (this computer only, port 1024–65535, no path).");
         return;
       }
       input.removeAttribute("aria-invalid");
@@ -57,6 +57,7 @@
           endpointField(app, "engine", "Python Engine (WebSocket)", "Read-only. The app never sends anything to the Engine."),
           endpointField(app, "nemotron", "Nemotron (llama-server, HTTP)", "Reached only through the app's main process; never from web pages."),
           endpointField(app, "replay", "Recorded replay adapter (WebSocket)", "Separate from the Engine. Plays open, processed recordings; labelled as historical."),
+          endpointField(app, "thodar", "THODAR records server (HTTP)", "Reached only through the app's main process. Changing it signs you out."),
         ]),
       ]),
       h("div", { class: "grid-2", style: { "align-items": "start" } }, [

@@ -16,6 +16,7 @@ const LOOPBACK_HOSTS = new Set(["127.0.0.1", "localhost", "::1", "[::1]"]);
  * port and no path/query/credentials. Returns a normalised string or null.
  *   kind "engine"   -> ws://127.0.0.1:8765
  *   kind "nemotron" -> http://127.0.0.1:8080
+ *   kind "thodar"   -> http://127.0.0.1:8770 (THODAR patient-record backend)
  */
 function normaliseServiceUrl(value, kind) {
   if (typeof value !== "string" || value.length > 64) return null;
@@ -25,7 +26,7 @@ function normaliseServiceUrl(value, kind) {
   } catch {
     return null;
   }
-  const scheme = kind === "engine" || kind === "replay" ? "ws:" : kind === "nemotron" ? "http:" : null;
+  const scheme = kind === "engine" || kind === "replay" ? "ws:" : kind === "nemotron" || kind === "thodar" ? "http:" : null;
   if (!scheme || u.protocol !== scheme) return null;
   if (!LOOPBACK_HOSTS.has(u.hostname)) return null;
   if (u.username || u.password || u.search || u.hash) return null;
@@ -54,13 +55,15 @@ const DEFAULT_PREFS = Object.freeze({
   motion: "system",
   density: "comfortable",
   visual: Object.freeze({ mode: "off", palette: "accent", intensity: 0.5, speed: 0.5, showOnOverview: false }),
-  endpoints: Object.freeze({ engine: "ws://127.0.0.1:8765", nemotron: "http://127.0.0.1:8080", replay: "ws://127.0.0.1:8766" }),
+  endpoints: Object.freeze({ engine: "ws://127.0.0.1:8765", nemotron: "http://127.0.0.1:8080", replay: "ws://127.0.0.1:8766",
+    thodar: "http://127.0.0.1:8770" }),
   unityBuildDir: null,
   imagingModelsDir: null,
   window: null,
 });
 
-const PAGES = ["overview", "live", "trends", "ai", "imaging", "wards", "replay", "datalab", "events", "unity", "appearance", "settings"];
+const PAGES = ["overview", "live", "trends", "ai", "imaging", "wards", "replay", "datalab", "events", "unity", "appearance", "settings",
+  "records", "patients", "account"];
 
 function isHexColour(v) {
   return typeof v === "string" && /^#[0-9a-fA-F]{6}$/.test(v);
@@ -114,9 +117,12 @@ function mergePrefs(base, patch) {
     const r = normaliseServiceUrl(p.endpoints.replay, "replay");
     if (e) out.endpoints.engine = e;
     if (m) out.endpoints.nemotron = m;
+    const t = normaliseServiceUrl(p.endpoints.thodar, "thodar");
+    if (t) out.endpoints.thodar = t;
     if (r) out.endpoints.replay = r;
   }
   if (!out.endpoints.replay) out.endpoints.replay = DEFAULT_PREFS.endpoints.replay;
+  if (!out.endpoints.thodar) out.endpoints.thodar = DEFAULT_PREFS.endpoints.thodar;
   if ("window" in p) out.window = sanitiseBounds(p.window);
   // unityBuildDir and imagingModelsDir are NOT settable from the renderer; only the main process
   // sets it after the user picks a folder in a native dialog.

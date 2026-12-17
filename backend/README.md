@@ -74,6 +74,10 @@ She has shared her record with **Hilltop Demo Clinic** and with her caregiver La
 9. **The audit log stores ids and actions only**, never clinical values. Validation errors never echo submitted values back.
 10. **Times are timezone-aware and stored in UTC.** Requests with times that have no timezone are rejected.
 
+## Clients
+
+- **Desktop hospital dashboard** (Phase 2): the THODAR Records pages in `desktop/`, using the endpoints listed at `/docs`. API gaps found while building it are listed in `docs/thodar_phase2_integration_design.md`.
+
 ## Known limitations (Phase 1)
 
 - No login rate limiting or account lockout yet.

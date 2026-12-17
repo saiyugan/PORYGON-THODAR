@@ -1,0 +1,96 @@
+/* THODAR records pages. Uses the app's design tokens (tokens.css). */
+
+.page[data-page="records"], .page[data-page="patients"], .page[data-page="account"] { display: grid; gap: var(--s5); align-content: start; }
+.rec-small { font-size: var(--fs-xs); }
+.rec-stack { display: grid; gap: var(--s3); }
+.rec-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }
+.rec-list li { font-size: var(--fs-sm); }
+
+/* provenance badges: tone tells verified / reported / simulated apart */
+.rec-badges { display: inline-flex; gap: 4px; flex-wrap: wrap; vertical-align: middle; }
+.rec-badge {
+  display: inline-flex; align-items: center; min-height: 20px; padding: 1px 8px;
+  border-radius: 999px; border: 1px solid var(--line-strong);
+  font-size: var(--fs-2xs); font-weight: 600; white-space: nowrap; color: var(--text-2);
+}
+.rec-badge[data-tone="ok"] { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 50%, transparent); }
+.rec-badge[data-tone="warn"] { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 50%, transparent); }
+.rec-badge[data-tone="err"] { color: var(--err); border-color: color-mix(in srgb, var(--err) 55%, transparent); background: color-mix(in srgb, var(--err) 10%, transparent); }
+.rec-badge[data-tone="info"] { color: var(--info); border-color: color-mix(in srgb, var(--info) 50%, transparent); }
+.rec-badge[data-tone="reported"] { color: var(--text); border-style: dashed; }
+.rec-badge[data-tone="sim"] { color: var(--preview-tint); border-color: color-mix(in srgb, var(--preview-tint) 55%, transparent); }
+
+/* sign-in */
+.rec-signin { max-width: 520px; }
+.rec-login { display: grid; gap: var(--s4); margin: var(--s4) 0; }
+.rec-login .btn { justify-self: start; }
+.rec-form-msg { margin: 0; min-height: 1.2em; font-size: var(--fs-sm); color: var(--text-2); }
+.rec-form-msg[data-tone="err"] { color: var(--err); }
+.rec-form-msg[data-tone="warn"] { color: var(--warn); }
+
+/* overview */
+.rec-who .panel-body { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); }
+.rec-who-name { font-size: var(--fs-lg); font-weight: 650; }
+.rec-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
+.rec-stat { display: grid; gap: var(--s1); padding: var(--s4) var(--s5); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+.rec-stat b { font-size: var(--fs-2xl); line-height: 1; }
+.rec-stat span { color: var(--text-2); font-size: var(--fs-sm); }
+.rec-stat[data-tone="warn"] b { color: var(--warn); }
+.rec-stat[data-tone="err"] b { color: var(--err); }
+table.data tr[data-overdue="true"] td:first-child { box-shadow: inset 3px 0 0 var(--err); }
+.linkish { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--accent); cursor: pointer; }
+.linkish:hover { text-decoration: underline; }
+
+/* patients: list + record */
+.rec-split { display: grid; grid-template-columns: minmax(240px, 300px) minmax(0, 1fr); gap: var(--s5); align-items: start; }
+.rec-list-panel .panel-body { display: grid; gap: var(--s3); }
+.rec-patients { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-height: calc(100vh - 300px); overflow: auto; }
+.rec-patient {
+  display: grid; gap: 2px; width: 100%; text-align: left; padding: var(--s2) var(--s3);
+  border: 1px solid transparent; border-radius: var(--radius-sm); background: none; color: var(--text); font: inherit; cursor: pointer;
+}
+.rec-patient:hover { background: var(--surface-2); }
+.rec-patient[aria-current="true"] { background: var(--surface-3); border-color: var(--line-strong); }
+.rec-patient-name { font-weight: 600; font-size: var(--fs-sm); }
+.rec-detail { display: grid; gap: var(--s4); min-width: 0; }
+.rec-head .panel-body { display: flex; justify-content: space-between; gap: var(--s5); align-items: flex-start; }
+.rec-head-side { display: grid; gap: var(--s3); justify-items: end; max-width: 300px; text-align: right; }
+.rec-name { margin: 0 0 var(--s3); font-size: var(--fs-xl); }
+.rec-facts { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s6); margin: 0; font-size: var(--fs-sm); }
+.rec-facts dt { color: var(--text-3); font-size: var(--fs-xs); }
+.rec-facts dd { margin: 0; }
+.rec-tabs { justify-self: start; flex-wrap: wrap; }
+.rec-count { margin-left: 6px; padding: 0 6px; border-radius: 999px; font-size: var(--fs-2xs); background: var(--err); color: #fff; }
+.rec-tab-body { display: grid; gap: var(--s4); }
+
+/* cards */
+.rec-card { display: grid; gap: var(--s3); padding: var(--s4); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.rec-card.other-hospital { border-left: 3px solid var(--info); }
+.rec-card-head { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+.rec-fu[data-overdue="true"] { border-left: 3px solid var(--err); background: color-mix(in srgb, var(--err) 5%, var(--surface)); }
+.rec-fu-edit { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; padding-top: var(--s3); border-top: 1px solid var(--line); }
+.rec-fu-edit select.input { width: auto; }
+.rec-fu-edit input.input { flex: 1 1 220px; }
+.rec-notes { padding: var(--s3); border-radius: var(--radius-sm); background: var(--bg-sunken); }
+.rec-notes p { margin: var(--s1) 0 0; font-size: var(--fs-sm); }
+.rec-facts-list { margin: 0; padding-left: 1.1em; font-size: var(--fs-xs); color: var(--text-2); }
+
+/* medication timeline */
+.rec-timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); position: relative; }
+.rec-timeline::before { content: ""; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+.rec-timeline li { display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: var(--s3); position: relative; }
+.rec-dot { width: 12px; height: 12px; margin-top: 4px; border-radius: 50%; border: 2px solid var(--text-3); background: var(--surface); }
+.rec-timeline li[data-tone="ok"] .rec-dot { border-color: var(--ok); background: var(--ok); }
+.rec-timeline li[data-tone="info"] .rec-dot { border-color: var(--info); }
+.rec-timeline li[data-tone="warn"] .rec-dot { border-color: var(--warn); }
+.rec-timeline li[data-tone="err"] .rec-dot { border-color: var(--err); background: var(--err); }
+.rec-timeline li[data-tone="reported"] .rec-dot { border-style: dashed; border-color: var(--text); }
+.rec-tl-head { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+.rec-timeline p { margin: 2px 0 0; }
+
+@media (max-width: 1180px) {
+  .rec-split { grid-template-columns: minmax(0, 1fr); }
+  .rec-stats { grid-template-columns: minmax(0, 1fr); }
+  .rec-head .panel-body { flex-direction: column; }
+  .rec-head-side { justify-items: start; text-align: left; max-width: none; }
+}

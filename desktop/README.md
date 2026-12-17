@@ -34,6 +34,18 @@ Design and security details: `../docs/desktop_app_architecture.md`
 The app works without the Engine or Nemotron. It shows them as offline.
 
 
+## THODAR Records (hospital dashboard)
+
+The **THODAR Records** group in the sidebar (Records Overview, Patients, Account) shows patient records from the local THODAR backend (`backend/`, `http://127.0.0.1:8770`; start it as described in `backend/README.md`).
+
+- Sign in with a backend account. The development demo accounts are in `backend\var\dev_credentials.txt`; all demo records are synthetic.
+- The login token is held by the app's **main process** (`main/thodar.js`) for the current session only. Pages never see it, and it is never written to disk. Pages can only request a fixed list of operations.
+- What each user can see is decided by the backend, not by the app: a clinician sees records registered at their hospital or shared with it by the patient; a hospital administrator sees staff accounts but no records.
+- The records server address can be changed in **Settings**. Changing it signs you out.
+- Tests:
+  - `node --test tests/unit/thodar.test.mjs` runs against stub servers.
+  - `node tests/integration/records_browser.mjs` drives the real pages and the real backend in installed Microsoft Edge. It needs `playwright-core` from the build copy and works on a temporary **copy** of the demo database, on port 8771.
+
 ## Develop
 
 ```

@@ -7,6 +7,11 @@
   var h = DOM.h;
 
   var NAV = [
+    { group: "THODAR Records", items: [
+      { id: "records", label: "Records Overview", icon: "folder-open", sub: "Patient records you can access, and follow-ups needing attention" },
+      { id: "patients", label: "Patients", icon: "heart-pulse", sub: "History, encounters, medication journey and follow-ups across hospitals" },
+      { id: "account", label: "Account", icon: "lock", sub: "Your sign-in, role and hospital" },
+    ] },
     { group: "Monitor", items: [
       { id: "overview", label: "Overview", icon: "layout-dashboard", sub: "System status at a glance" },
       { id: "live", label: "Live Monitor", icon: "activity", sub: "Current measurements, source and connection" },

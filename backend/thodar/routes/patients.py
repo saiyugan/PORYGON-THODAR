@@ -1,7 +1,7 @@
 """Patient records: create, list (only what the user may see), retrieve."""
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -19,6 +19,9 @@ def create_patient(body: PatientCreateIn, user: User = Depends(require_role(Role
                    db: Session = Depends(get_db)):
     """Register a patient. The registering hospital gets access automatically
     (basis: registration); other hospitals need the patient's consent."""
+    if not user.hospital_id:
+        # The registration grant would point at no hospital and orphan the record.
+        raise HTTPException(403, "Your account is not linked to a hospital, so it cannot register patients.")
     patient = Patient(**body.model_dump(), created_by_user_id=user.id)
     db.add(patient)
     db.flush()

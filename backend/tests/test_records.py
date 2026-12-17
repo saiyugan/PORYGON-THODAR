@@ -6,7 +6,7 @@ from datetime import date, timedelta
 
 from sqlalchemy import select
 
-from thodar.models import AuditEvent, Encounter, Observation
+from thodar.models import AuditEvent, Encounter, Observation, Patient, User
 
 from .helpers import WHEN, ApiTestCase
 
@@ -34,6 +34,13 @@ class PatientRecordTests(ApiTestCase):
                      {"given_name": "X", "date_of_birth": (date.today() + timedelta(days=1)).isoformat()},
                      {"given_name": "X", "is_synthetic": False}):
             self.assertEqual(self.post("/patients", "clin.a", body).status_code, 422, body)
+
+    def test_clinician_without_hospital_cannot_register_patients(self):
+        u = self.db.get(User, self.clin_a.id)
+        u.hospital_id = None
+        self.db.commit()
+        self.assertEqual(self.post("/patients", "clin.a", {"given_name": "Orphan"}).status_code, 403)
+        self.assertIsNone(self.db.scalar(select(Patient.id).where(Patient.given_name == "Orphan")))
 
     def test_unknown_patient_is_404(self):
         self.assertEqual(self.get("/patients/does-not-exist", "clin.a").status_code, 404)

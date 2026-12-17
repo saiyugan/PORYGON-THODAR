@@ -23,6 +23,7 @@ const { PrefsStore } = require("./prefs");
 const nemotron = require("./nemotron");
 const { UnityLauncher } = require("./unity");
 const { ImagingModels, defaultModelsDir } = require("./imaging");
+const { ThodarClient } = require("./thodar");
 
 const APP_ORIGIN = "app://khacks";
 const RENDERER = path.join(__dirname, "..", "renderer");
@@ -61,6 +62,7 @@ const CSP = [
 ].join("; ");
 
 let prefs;
+let thodar; // THODAR record backend client; holds the login token in memory only
 let mainWin = null;
 let labWin = null;
 let unityWin = null;
@@ -186,11 +188,13 @@ function registerIpc() {
   handle("prefs:get", () => prefs.get());
   handle("prefs:set", (_e, patch) => {
     const next = prefs.update(patch);
+    thodar.setBaseUrl(next.endpoints.thodar);
     broadcast("prefs:changed", next);
     return next;
   });
   handle("prefs:reset", () => {
     const next = prefs.reset();
+    thodar.setBaseUrl(next.endpoints.thodar);
     broadcast("prefs:changed", next);
     return next;
   });
@@ -219,6 +223,13 @@ function registerIpc() {
     if (!app.isPackaged && fs.existsSync(doc)) shell.showItemInFolder(doc);
     return true;
   });
+  // THODAR records: the page never sees the token, only session facts and data.
+  handle("thodar:health", () => thodar.health());
+  handle("thodar:session", () => thodar.session());
+  handle("thodar:login", (_e, creds) => (creds && typeof creds === "object"
+    ? thodar.login(creds.login, creds.password) : { ok: false, status: 0, kind: "validation", message: "Enter a login name and password." }));
+  handle("thodar:logout", () => thodar.logout());
+  handle("thodar:call", (_e, op, params) => thodar.call(op, params));
   handle("imaging:list", () => imaging.list());
   handle("imaging:load", (_e, name) => imaging.load(name));
   handle("imaging:chooseFolder", async (event) => {
@@ -289,6 +300,7 @@ function hardenSession(ses) {
 
 app.whenReady().then(() => {
   prefs = new PrefsStore(app.getPath("userData"));
+  thodar = new ThodarClient({ baseUrl: prefs.get().endpoints.thodar });
   Menu.setApplicationMenu(null);
   hardenSession(session.defaultSession);
   protocol.handle("app", async (request) => {
