@@ -1,0 +1,96 @@
+{
+  "dataset_id": "ptbxl",
+  "source": "https://physionet.org/files/ptb-xl/1.0.3/",
+  "version": "1.0.3",
+  "licence": "CC BY 4.0",
+  "retrieved_at_utc": "2026-12-10T03:07:43+00:00",
+  "checksum_source": "https://physionet.org/files/ptb-xl/1.0.3/SHA256SUMS.txt",
+  "checksum_file_sha256": "b7224b92b341511ec3ceb13dc6652079b2c36a06504bcb49506f157f51dc695d",
+  "local_folder": "~/khacks-data/raw/ptbxl",
+  "file_count": 9,
+  "total_bytes": 6693237,
+  "files": [
+    {
+      "path": "ptbxl_database.csv",
+      "url": "https://physionet.org/files/ptb-xl/1.0.3/ptbxl_database.csv",
+      "bytes": 6594879,
+      "sha256": "7600de9c1b27d181d850b3c6038a35d7c3ddb6bb33b702e3a20252a6859d216b",
+      "upstream_sha256": "7600de9c1b27d181d850b3c6038a35d7c3ddb6bb33b702e3a20252a6859d216b",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "scp_statements.csv",
+      "url": "https://physionet.org/files/ptb-xl/1.0.3/scp_statements.csv",
+      "bytes": 9720,
+      "sha256": "ad05b0b1fcae83bb1230755ad9cfc7c96f303feddc08a4a9ad5bdc9ca63bac8f",
+      "upstream_sha256": "ad05b0b1fcae83bb1230755ad9cfc7c96f303feddc08a4a9ad5bdc9ca63bac8f",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "records100/00000/00001_lr.hea",
+      "url": "https://physionet.org/files/ptb-xl/1.0.3/records100/00000/00001_lr.hea",
+      "bytes": 596,
+      "sha256": "051aa38ee3f530df1f2dd35ec097439a54befceef18c60d4157da2a5628aefbb",
+      "upstream_sha256": "051aa38ee3f530df1f2dd35ec097439a54befceef18c60d4157da2a5628aefbb",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "records100/00000/00001_lr.dat",
+      "url": "https://physionet.org/files/ptb-xl/1.0.3/records100/00000/00001_lr.dat",
+      "bytes": 24000,
+      "sha256": "308012fb657e1eea29a86902a8576e2e173594bd16f11ec1f45c7445cec97572",
+      "upstream_sha256": "308012fb657e1eea29a86902a8576e2e173594bd16f11ec1f45c7445cec97572",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "records100/00000/00002_lr.hea",
+      "url": "https://physionet.org/files/ptb-xl/1.0.3/records100/00000/00002_lr.hea",
+      "bytes": 599,
+      "sha256": "031eafd383317f3849f8c9737ae15ab0ad817dbf3669dabb377df5367cfaa74b",
+      "upstream_sha256": "031eafd383317f3849f8c9737ae15ab0ad817dbf3669dabb377df5367cfaa74b",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "records100/00000/00002_lr.dat",
+      "url": "https://physionet.org/files/ptb-xl/1.0.3/records100/00000/00002_lr.dat",
+      "bytes": 24000,
+      "sha256": "b4c507d5e9b3350743b06ed3d91a33f35474b3ef873f09e1d7183fee44837346",
+      "upstream_sha256": "b4c507d5e9b3350743b06ed3d91a33f35474b3ef873f09e1d7183fee44837346",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "records100/00000/00003_lr.hea",
+      "url": "https://physionet.org/files/ptb-xl/1.0.3/records100/00000/00003_lr.hea",
+      "bytes": 601,
+      "sha256": "bf945bde6cc08d92c76359a2bab8db39ec15fe78ac4d832724f8202de44b3af1",
+      "upstream_sha256": "bf945bde6cc08d92c76359a2bab8db39ec15fe78ac4d832724f8202de44b3af1",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "records100/00000/00003_lr.dat",
+      "url": "https://physionet.org/files/ptb-xl/1.0.3/records100/00000/00003_lr.dat",
+      "bytes": 24000,
+      "sha256": "8c6225e80417c1948dbab7ed263d45cf72dca02e60b55605f1664b63da313225",
+      "upstream_sha256": "8c6225e80417c1948dbab7ed263d45cf72dca02e60b55605f1664b63da313225",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "LICENSE.txt",
+      "url": "https://physionet.org/files/ptb-xl/1.0.3/LICENSE.txt",
+      "bytes": 14842,
+      "sha256": "9a78e7f22742dde9f66ae235ec793ba2212019dc4d0ced75c4da09ced0b35fb2",
+      "upstream_sha256": "9a78e7f22742dde9f66ae235ec793ba2212019dc4d0ced75c4da09ced0b35fb2",
+      "match": true,
+      "status": "downloaded-verified"
+    }
+  ],
+  "notes": "Pilot sample only. Raw files stay on this computer; never upload or deploy them."
+}

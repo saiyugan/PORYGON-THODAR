@@ -1,0 +1,41 @@
+{
+  "dataset_id": "pad_ufes_20",
+  "generated_at_utc": "2026-12-10T10:09:54Z",
+  "images_indexed": 2298,
+  "images_decoded_ok": 2298,
+  "corrupt_or_missing_count": 0,
+  "exact_duplicate_files_count": 15,
+  "near_duplicate_pixel_hash_count": 16,
+  "formats": {
+    "PNG": 2298
+  },
+  "pixel_modes": {
+    "RGBA": 1440,
+    "RGB": 858
+  },
+  "width_px": {
+    "min": 147,
+    "median": 779.5,
+    "max": 3474
+  },
+  "height_px": {
+    "min": 147,
+    "median": 779.5,
+    "max": 3476
+  },
+  "groups_count": 1373,
+  "images_per_group": {
+    "max": 10,
+    "mean": 1.6737072104879824
+  },
+  "class_counts": {
+    "BCC": 845,
+    "ACK": 730,
+    "NEV": 244,
+    "SEK": 235,
+    "SCC": 192,
+    "MEL": 52
+  },
+  "missing_label_count": 0,
+  "imbalance_ratio_max_to_min": 16.25
+}

@@ -1,0 +1,1194 @@
+{
+  "dataset_id": "apnea_ecg_full",
+  "source": "https://physionet.org/files/apnea-ecg/1.0.0/",
+  "version": "1.0.0",
+  "licence": "ODC-By 1.0",
+  "retrieved_at_utc": "2026-12-10T08:42:01+00:00",
+  "checksum_source": "https://physionet.org/files/apnea-ecg/1.0.0/SHA256SUMS.txt",
+  "checksum_file_sha256": "970d643ec848af6bbc2bda148d1f8e165d439514948b23e5df76e962ba7a5b61",
+  "local_folder": "~/khacks-data/raw/apnea_ecg_full",
+  "file_count": 131,
+  "total_bytes": 395502889,
+  "files": [
+    {
+      "path": "a01.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a01.apn",
+      "bytes": 3908,
+      "sha256": "b7404271c576572ce8c99af1fe455cae2954dce1c18caf21a61a25bf1c00f803",
+      "upstream_sha256": "b7404271c576572ce8c99af1fe455cae2954dce1c18caf21a61a25bf1c00f803",
+      "match": true,
+      "status": "already-present-verified"
+    },
+    {
+      "path": "a01.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a01.dat",
+      "bytes": 5914000,
+      "sha256": "0cf9b8181e240136067f5e7fcbc3a16750e793350935fa473ca9becb5b71a9fc",
+      "upstream_sha256": "0cf9b8181e240136067f5e7fcbc3a16750e793350935fa473ca9becb5b71a9fc",
+      "match": true,
+      "status": "already-present-verified"
+    },
+    {
+      "path": "a01.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a01.hea",
+      "bytes": 55,
+      "sha256": "3df82d6715ec61e9a3d1a8a514e11012a5c42ab4de6a441e37745c5d1067cee7",
+      "upstream_sha256": "3df82d6715ec61e9a3d1a8a514e11012a5c42ab4de6a441e37745c5d1067cee7",
+      "match": true,
+      "status": "already-present-verified"
+    },
+    {
+      "path": "a01r.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a01r.apn",
+      "bytes": 3908,
+      "sha256": "b7404271c576572ce8c99af1fe455cae2954dce1c18caf21a61a25bf1c00f803",
+      "upstream_sha256": "b7404271c576572ce8c99af1fe455cae2954dce1c18caf21a61a25bf1c00f803",
+      "match": true,
+      "status": "already-present-verified"
+    },
+    {
+      "path": "a01r.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a01r.dat",
+      "bytes": 23654368,
+      "sha256": "368612afa4c755a240e6e66c77ec9957a07ac98c9f4560784d999c64d8302d0d",
+      "upstream_sha256": "368612afa4c755a240e6e66c77ec9957a07ac98c9f4560784d999c64d8302d0d",
+      "match": true,
+      "status": "already-present-verified"
+    },
+    {
+      "path": "a01r.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a01r.hea",
+      "bytes": 193,
+      "sha256": "9cb44adf30f78742cdc34027e59dd8b316a079938f2b8c0ae2d703582bd18571",
+      "upstream_sha256": "9cb44adf30f78742cdc34027e59dd8b316a079938f2b8c0ae2d703582bd18571",
+      "match": true,
+      "status": "already-present-verified"
+    },
+    {
+      "path": "a02.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a02.apn",
+      "bytes": 4220,
+      "sha256": "4f2541a460552115815bc6281c9a4158e15ababdbf3dd8f98bc7252a4ab9bc10",
+      "upstream_sha256": "4f2541a460552115815bc6281c9a4158e15ababdbf3dd8f98bc7252a4ab9bc10",
+      "match": true,
+      "status": "already-present-verified"
+    },
+    {
+      "path": "a02.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a02.dat",
+      "bytes": 6364000,
+      "sha256": "6d68addb85714f93ea773d1d2ec452d896fdc4e208e58a8de023ace6978550fc",
+      "upstream_sha256": "6d68addb85714f93ea773d1d2ec452d896fdc4e208e58a8de023ace6978550fc",
+      "match": true,
+      "status": "already-present-verified"
+    },
+    {
+      "path": "a02.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a02.hea",
+      "bytes": 55,
+      "sha256": "e9e5e172566acc5eea921b45964357129671eda30b566b549b5f59bdb15f71ad",
+      "upstream_sha256": "e9e5e172566acc5eea921b45964357129671eda30b566b549b5f59bdb15f71ad",
+      "match": true,
+      "status": "already-present-verified"
+    },
+    {
+      "path": "a02r.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a02r.apn",
+      "bytes": 4220,
+      "sha256": "4f2541a460552115815bc6281c9a4158e15ababdbf3dd8f98bc7252a4ab9bc10",
+      "upstream_sha256": "4f2541a460552115815bc6281c9a4158e15ababdbf3dd8f98bc7252a4ab9bc10",
+      "match": true,
+      "status": "already-present-verified"
+    },
+    {
+      "path": "a02r.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a02r.dat",
+      "bytes": 25454368,
+      "sha256": "48f62081ea11e8825740f96e1d1e69160bd8912ed8f037212c17e2d9babd456e",
+      "upstream_sha256": "48f62081ea11e8825740f96e1d1e69160bd8912ed8f037212c17e2d9babd456e",
+      "match": true,
+      "status": "already-present-verified"
+    },
+    {
+      "path": "a02r.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a02r.hea",
+      "bytes": 191,
+      "sha256": "197f4b46140eedd5e90777b33da8a9bd5950e511f23be23427779e3c0eeec212",
+      "upstream_sha256": "197f4b46140eedd5e90777b33da8a9bd5950e511f23be23427779e3c0eeec212",
+      "match": true,
+      "status": "already-present-verified"
+    },
+    {
+      "path": "a03.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a03.apn",
+      "bytes": 4148,
+      "sha256": "74a415ec32df680de4f23a741c70d56dffad72e39784ca88cfd1a834a556bc0b",
+      "upstream_sha256": "74a415ec32df680de4f23a741c70d56dffad72e39784ca88cfd1a834a556bc0b",
+      "match": true,
+      "status": "already-present-verified"
+    },
+    {
+      "path": "a03.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a03.dat",
+      "bytes": 6270000,
+      "sha256": "f9628959c8cb3933bce9e74d09cc9a4b40b6694ac63ce33fdd34263c472a5c34",
+      "upstream_sha256": "f9628959c8cb3933bce9e74d09cc9a4b40b6694ac63ce33fdd34263c472a5c34",
+      "match": true,
+      "status": "already-present-verified"
+    },
+    {
+      "path": "a03.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a03.hea",
+      "bytes": 57,
+      "sha256": "e7abcdbe645fb0fa1bf68bf7a9ce6066921a5803994ab8592a2bd0d6b08fd929",
+      "upstream_sha256": "e7abcdbe645fb0fa1bf68bf7a9ce6066921a5803994ab8592a2bd0d6b08fd929",
+      "match": true,
+      "status": "already-present-verified"
+    },
+    {
+      "path": "a03r.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a03r.apn",
+      "bytes": 4148,
+      "sha256": "74a415ec32df680de4f23a741c70d56dffad72e39784ca88cfd1a834a556bc0b",
+      "upstream_sha256": "74a415ec32df680de4f23a741c70d56dffad72e39784ca88cfd1a834a556bc0b",
+      "match": true,
+      "status": "already-present-verified"
+    },
+    {
+      "path": "a03r.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a03r.dat",
+      "bytes": 25078368,
+      "sha256": "c303cc80b921d556fa08dd0d7c4c90484d236b8b62a399a9ce2c7c6b4b8dec0b",
+      "upstream_sha256": "c303cc80b921d556fa08dd0d7c4c90484d236b8b62a399a9ce2c7c6b4b8dec0b",
+      "match": true,
+      "status": "already-present-verified"
+    },
+    {
+      "path": "a03r.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a03r.hea",
+      "bytes": 193,
+      "sha256": "82e3d29f38abfb2b1829a4e5e2638d77afb4a7041d1c9b17d780cf0761f96de6",
+      "upstream_sha256": "82e3d29f38abfb2b1829a4e5e2638d77afb4a7041d1c9b17d780cf0761f96de6",
+      "match": true,
+      "status": "already-present-verified"
+    },
+    {
+      "path": "a04.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a04.apn",
+      "bytes": 3932,
+      "sha256": "3c3dfc0443e041a391eee8027ebec371bc01b88d45f9c00dff897f4dba8ea1ba",
+      "upstream_sha256": "3c3dfc0443e041a391eee8027ebec371bc01b88d45f9c00dff897f4dba8ea1ba",
+      "match": true,
+      "status": "already-present-verified"
+    },
+    {
+      "path": "a04.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a04.dat",
+      "bytes": 5960000,
+      "sha256": "12e94661de20bab060d1d64d2bb6653a975c16dc2f0514551a4bf18cb0ecc10b",
+      "upstream_sha256": "12e94661de20bab060d1d64d2bb6653a975c16dc2f0514551a4bf18cb0ecc10b",
+      "match": true,
+      "status": "already-present-verified"
+    },
+    {
+      "path": "a04.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a04.hea",
+      "bytes": 57,
+      "sha256": "1ce5fd413a939a375cad29335dbeafbf17cf9068ffa4355cbfae98c608c1cfa4",
+      "upstream_sha256": "1ce5fd413a939a375cad29335dbeafbf17cf9068ffa4355cbfae98c608c1cfa4",
+      "match": true,
+      "status": "already-present-verified"
+    },
+    {
+      "path": "a04r.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a04r.apn",
+      "bytes": 3932,
+      "sha256": "3c3dfc0443e041a391eee8027ebec371bc01b88d45f9c00dff897f4dba8ea1ba",
+      "upstream_sha256": "3c3dfc0443e041a391eee8027ebec371bc01b88d45f9c00dff897f4dba8ea1ba",
+      "match": true,
+      "status": "already-present-verified"
+    },
+    {
+      "path": "a04r.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a04r.dat",
+      "bytes": 23838368,
+      "sha256": "ea0b6ebbf343229c302bfa22c52faecdbb05d0d3a7aee6125ef0920c526d89b6",
+      "upstream_sha256": "ea0b6ebbf343229c302bfa22c52faecdbb05d0d3a7aee6125ef0920c526d89b6",
+      "match": true,
+      "status": "already-present-verified"
+    },
+    {
+      "path": "a04r.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a04r.hea",
+      "bytes": 191,
+      "sha256": "e2556d33ec05650ac9c50da335db8e090cbd39aa86f3f1c7bc8d10cab60eca9b",
+      "upstream_sha256": "e2556d33ec05650ac9c50da335db8e090cbd39aa86f3f1c7bc8d10cab60eca9b",
+      "match": true,
+      "status": "already-present-verified"
+    },
+    {
+      "path": "a05.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a05.apn",
+      "bytes": 3628,
+      "sha256": "cc58ec7d822b351405c0f82a9d7248c656d2ed8cd3d5831fa97710114c5a3d78",
+      "upstream_sha256": "cc58ec7d822b351405c0f82a9d7248c656d2ed8cd3d5831fa97710114c5a3d78",
+      "match": true,
+      "status": "already-present-verified"
+    },
+    {
+      "path": "a05.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a05.dat",
+      "bytes": 5439000,
+      "sha256": "035ae00cfdacfe7f7fbd4befc285e4416e18cc59b3551972d2ebdedebecbf425",
+      "upstream_sha256": "035ae00cfdacfe7f7fbd4befc285e4416e18cc59b3551972d2ebdedebecbf425",
+      "match": true,
+      "status": "already-present-verified"
+    },
+    {
+      "path": "a05.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a05.hea",
+      "bytes": 57,
+      "sha256": "fbbd2a0639282da077658ef6d97b73a62a1c278742e7a949d28e085037800717",
+      "upstream_sha256": "fbbd2a0639282da077658ef6d97b73a62a1c278742e7a949d28e085037800717",
+      "match": true,
+      "status": "already-present-verified"
+    },
+    {
+      "path": "a06.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a06.apn",
+      "bytes": 4076,
+      "sha256": "7293c0ab71865cd5f7fb035746fcb2b5629d0eca8e17656ceae296fd7b2777ff",
+      "upstream_sha256": "7293c0ab71865cd5f7fb035746fcb2b5629d0eca8e17656ceae296fd7b2777ff",
+      "match": true,
+      "status": "already-present-verified"
+    },
+    {
+      "path": "a06.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a06.dat",
+      "bytes": 6116000,
+      "sha256": "b24fe7dd76aea8c1bae4e1b3ab1573b62ccaff607980ca80edb0053f5a9a6584",
+      "upstream_sha256": "b24fe7dd76aea8c1bae4e1b3ab1573b62ccaff607980ca80edb0053f5a9a6584",
+      "match": true,
+      "status": "already-present-verified"
+    },
+    {
+      "path": "a06.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a06.hea",
+      "bytes": 57,
+      "sha256": "e98765eafc496fbc487f7f63a8a214251c0d9222320c260b2a089c95c55b4e87",
+      "upstream_sha256": "e98765eafc496fbc487f7f63a8a214251c0d9222320c260b2a089c95c55b4e87",
+      "match": true,
+      "status": "already-present-verified"
+    },
+    {
+      "path": "a07.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a07.apn",
+      "bytes": 4084,
+      "sha256": "b072e25d8f6aec6ffd41cdd30d91a56766b8999e9e90e94bd1c709992feebac4",
+      "upstream_sha256": "b072e25d8f6aec6ffd41cdd30d91a56766b8999e9e90e94bd1c709992feebac4",
+      "match": true,
+      "status": "already-present-verified"
+    },
+    {
+      "path": "a07.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a07.dat",
+      "bytes": 6121000,
+      "sha256": "be260bdcd397b3bee778dd53054a26bf61b3f2a45b5e903c937ae432062774c4",
+      "upstream_sha256": "be260bdcd397b3bee778dd53054a26bf61b3f2a45b5e903c937ae432062774c4",
+      "match": true,
+      "status": "already-present-verified"
+    },
+    {
+      "path": "a07.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a07.hea",
+      "bytes": 56,
+      "sha256": "761be244c45c5aaa3d32172705aba2d41fcbec6ec95ce9a1a74ca05c2a13a0f2",
+      "upstream_sha256": "761be244c45c5aaa3d32172705aba2d41fcbec6ec95ce9a1a74ca05c2a13a0f2",
+      "match": true,
+      "status": "already-present-verified"
+    },
+    {
+      "path": "a08.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a08.apn",
+      "bytes": 4004,
+      "sha256": "d820abefb6e247e4d907ebb729cd42d57e10675fa4f14909a774e7fc9c9913c7",
+      "upstream_sha256": "d820abefb6e247e4d907ebb729cd42d57e10675fa4f14909a774e7fc9c9913c7",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a08.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a08.dat",
+      "bytes": 6005000,
+      "sha256": "4717e7051832db8ecc8d897e30ed959b86152221fb44bc07606a2bea54a2a024",
+      "upstream_sha256": "4717e7051832db8ecc8d897e30ed959b86152221fb44bc07606a2bea54a2a024",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a08.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a08.hea",
+      "bytes": 57,
+      "sha256": "2aa2f111176253a170526bf2c5eb29bf3c93a2118a917203b7316c8bbaa9a523",
+      "upstream_sha256": "2aa2f111176253a170526bf2c5eb29bf3c93a2118a917203b7316c8bbaa9a523",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a09.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a09.apn",
+      "bytes": 3956,
+      "sha256": "45d7882378680ef868145525e1764127fc75a47aa4fe6aa8ed12ef5922407e48",
+      "upstream_sha256": "45d7882378680ef868145525e1764127fc75a47aa4fe6aa8ed12ef5922407e48",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a09.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a09.dat",
+      "bytes": 5976000,
+      "sha256": "e6450db1eb04c3303afaa56bef82cfde8af07d8d1aa5ea4e3ff24c1aa5807050",
+      "upstream_sha256": "e6450db1eb04c3303afaa56bef82cfde8af07d8d1aa5ea4e3ff24c1aa5807050",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a09.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a09.hea",
+      "bytes": 55,
+      "sha256": "726464fa873b2cb545be2e3b1fba8d95e6ce6cf21cc7c862994c30a88cf18505",
+      "upstream_sha256": "726464fa873b2cb545be2e3b1fba8d95e6ce6cf21cc7c862994c30a88cf18505",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a10.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a10.apn",
+      "bytes": 4132,
+      "sha256": "b1bb21936513472d0f3b7686373a99dd812c8db06d38a61d9c35164923c353d6",
+      "upstream_sha256": "b1bb21936513472d0f3b7686373a99dd812c8db06d38a61d9c35164923c353d6",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a10.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a10.dat",
+      "bytes": 6203000,
+      "sha256": "5ca9ba8cdfd3074bce6b651fce848e49ff5b95666bd8cc16f94306aeda0c9a18",
+      "upstream_sha256": "5ca9ba8cdfd3074bce6b651fce848e49ff5b95666bd8cc16f94306aeda0c9a18",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a10.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a10.hea",
+      "bytes": 56,
+      "sha256": "5849ee07602b9c08c6eff47d7ce70d56d88bde88f0814c8d745aba9094b377ee",
+      "upstream_sha256": "5849ee07602b9c08c6eff47d7ce70d56d88bde88f0814c8d745aba9094b377ee",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a11.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a11.apn",
+      "bytes": 3724,
+      "sha256": "7bbd22e8b4c969ce3e402f1a967d16587556653e61ee0e4a6ca1ce7efcea9e90",
+      "upstream_sha256": "7bbd22e8b4c969ce3e402f1a967d16587556653e61ee0e4a6ca1ce7efcea9e90",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a11.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a11.dat",
+      "bytes": 5616000,
+      "sha256": "dc035a0ff2530ac4294d354ad28fd001ef65e7ae3b49809c062d519617e6e8b8",
+      "upstream_sha256": "dc035a0ff2530ac4294d354ad28fd001ef65e7ae3b49809c062d519617e6e8b8",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a11.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a11.hea",
+      "bytes": 56,
+      "sha256": "82e260412a6ed057b45d55e9094effdbfbcf23b8be94ecb0f253b73c1f11b5b4",
+      "upstream_sha256": "82e260412a6ed057b45d55e9094effdbfbcf23b8be94ecb0f253b73c1f11b5b4",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a12.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a12.apn",
+      "bytes": 4612,
+      "sha256": "0ff6ea5b50b9fbd8ac9c27fbbeec66997eed8503d06a828bc36c45c9abaa1a40",
+      "upstream_sha256": "0ff6ea5b50b9fbd8ac9c27fbbeec66997eed8503d06a828bc36c45c9abaa1a40",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a12.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a12.dat",
+      "bytes": 6924000,
+      "sha256": "273162b4021344bb47a4ffcf7d3899560982d4be38534c2c5988d8879016dfda",
+      "upstream_sha256": "273162b4021344bb47a4ffcf7d3899560982d4be38534c2c5988d8879016dfda",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a12.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a12.hea",
+      "bytes": 56,
+      "sha256": "4a8ba096cb6c640ce1e2cea2ca8e17387ed80c5ac6c53b7656ad335990fdd85c",
+      "upstream_sha256": "4a8ba096cb6c640ce1e2cea2ca8e17387ed80c5ac6c53b7656ad335990fdd85c",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a13.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a13.apn",
+      "bytes": 3956,
+      "sha256": "1e49f08df1dd745984508267ec6edb46c2dae2cd27f8d99d0c3914b2f8501eef",
+      "upstream_sha256": "1e49f08df1dd745984508267ec6edb46c2dae2cd27f8d99d0c3914b2f8501eef",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a13.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a13.dat",
+      "bytes": 5931000,
+      "sha256": "e078475d91dbf0f2f07ae42e82aa1a32b70e5d48fae6fce5d1ddefd08dcc9f7c",
+      "upstream_sha256": "e078475d91dbf0f2f07ae42e82aa1a32b70e5d48fae6fce5d1ddefd08dcc9f7c",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a13.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a13.hea",
+      "bytes": 56,
+      "sha256": "b8919e36935a11d0eaec8348494adc84ed496b34bd5bfed3db5ecc86682fd566",
+      "upstream_sha256": "b8919e36935a11d0eaec8348494adc84ed496b34bd5bfed3db5ecc86682fd566",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a14.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a14.apn",
+      "bytes": 4068,
+      "sha256": "341ec102b563829650916f11e84a8150f113f1fabccc0de1459887283cc1b93a",
+      "upstream_sha256": "341ec102b563829650916f11e84a8150f113f1fabccc0de1459887283cc1b93a",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a14.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a14.dat",
+      "bytes": 6270000,
+      "sha256": "82bd01fc69bd77d4ce53f94e7caa03a9eda15a049442ca87856b01c404a29899",
+      "upstream_sha256": "82bd01fc69bd77d4ce53f94e7caa03a9eda15a049442ca87856b01c404a29899",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a14.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a14.hea",
+      "bytes": 56,
+      "sha256": "e1acb7294a51d3bb386de099d91bc4d5c80b42d90c9e307856e0727f175d2555",
+      "upstream_sha256": "e1acb7294a51d3bb386de099d91bc4d5c80b42d90c9e307856e0727f175d2555",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a15.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a15.apn",
+      "bytes": 4076,
+      "sha256": "a232b61fd8bbc3f774a39644bb2ed108cf46b861443538b0f29f9595e3089d29",
+      "upstream_sha256": "a232b61fd8bbc3f774a39644bb2ed108cf46b861443538b0f29f9595e3089d29",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a15.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a15.dat",
+      "bytes": 6112000,
+      "sha256": "90751c42ffd92f259f17f51176e9ec102c874da3788ddc8f83596033b6c7eb3d",
+      "upstream_sha256": "90751c42ffd92f259f17f51176e9ec102c874da3788ddc8f83596033b6c7eb3d",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a15.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a15.hea",
+      "bytes": 57,
+      "sha256": "eed4e0f2f2bcd0d0cef3e1977d1fb265f47478b8611590242bb52eccecb399c0",
+      "upstream_sha256": "eed4e0f2f2bcd0d0cef3e1977d1fb265f47478b8611590242bb52eccecb399c0",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a16.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a16.apn",
+      "bytes": 3852,
+      "sha256": "87bb4980908458388abc7faa450960dc4452794e6531f1fe93665a1ceddbd61d",
+      "upstream_sha256": "87bb4980908458388abc7faa450960dc4452794e6531f1fe93665a1ceddbd61d",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a16.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a16.dat",
+      "bytes": 5776000,
+      "sha256": "038821aea5a98ea415ea928685774797c9c79c08b921ad86aeb08a07c6a8e635",
+      "upstream_sha256": "038821aea5a98ea415ea928685774797c9c79c08b921ad86aeb08a07c6a8e635",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a16.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a16.hea",
+      "bytes": 56,
+      "sha256": "bac49254500c4efb9623627063ffe0cb5b8c859ccb09fa545c1898b116f9fdad",
+      "upstream_sha256": "bac49254500c4efb9623627063ffe0cb5b8c859ccb09fa545c1898b116f9fdad",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a17.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a17.apn",
+      "bytes": 3876,
+      "sha256": "31bc45c847336561190d6cc6cc5d601ead931b9c4c3f90a088af3dd54b240286",
+      "upstream_sha256": "31bc45c847336561190d6cc6cc5d601ead931b9c4c3f90a088af3dd54b240286",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a17.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a17.dat",
+      "bytes": 5809000,
+      "sha256": "605412c174b19fa406158a92962db7ec9c998c7f0844f0f41a9ab19846959d89",
+      "upstream_sha256": "605412c174b19fa406158a92962db7ec9c998c7f0844f0f41a9ab19846959d89",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a17.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a17.hea",
+      "bytes": 56,
+      "sha256": "e4b7f7cdab5c39cdd3fe38d9df7658897ac34edc27c5ff57997da68a84d60698",
+      "upstream_sha256": "e4b7f7cdab5c39cdd3fe38d9df7658897ac34edc27c5ff57997da68a84d60698",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a18.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a18.apn",
+      "bytes": 3908,
+      "sha256": "1365b34bdf4a8dd1dd6077a3b757a088c24f3dad36e93ab2c7cf71d6d67febd1",
+      "upstream_sha256": "1365b34bdf4a8dd1dd6077a3b757a088c24f3dad36e93ab2c7cf71d6d67febd1",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a18.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a18.dat",
+      "bytes": 5914000,
+      "sha256": "5b6b795976db78da34fb096aef4d0ede2ede7d822b85961ae65d7c87e6131b0c",
+      "upstream_sha256": "5b6b795976db78da34fb096aef4d0ede2ede7d822b85961ae65d7c87e6131b0c",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a18.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a18.hea",
+      "bytes": 55,
+      "sha256": "1b7e8ab0b71200f346cd8ca63ae599ae3da07e3bb584519b11e7e6bbc69374c0",
+      "upstream_sha256": "1b7e8ab0b71200f346cd8ca63ae599ae3da07e3bb584519b11e7e6bbc69374c0",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a19.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a19.apn",
+      "bytes": 4012,
+      "sha256": "a1f450a472ea2f2eaf9bdca3dcd19339721e0f69f3d8df963969847d91635eaa",
+      "upstream_sha256": "a1f450a472ea2f2eaf9bdca3dcd19339721e0f69f3d8df963969847d91635eaa",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a19.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a19.dat",
+      "bytes": 6024000,
+      "sha256": "f5370b53d686acc6c005cff89ebbc5dd47c4f419e866ac13c57a537cc4fe1e93",
+      "upstream_sha256": "f5370b53d686acc6c005cff89ebbc5dd47c4f419e866ac13c57a537cc4fe1e93",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a19.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a19.hea",
+      "bytes": 57,
+      "sha256": "0433ba5f9b45d580fe8b2c617423bdd250bc227c51af50cd8773b3ab65aa17c7",
+      "upstream_sha256": "0433ba5f9b45d580fe8b2c617423bdd250bc227c51af50cd8773b3ab65aa17c7",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a20.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a20.apn",
+      "bytes": 4076,
+      "sha256": "cca12f85d02f5d10bf360483838a429199c34d0b6a18551fce9b32ba4f77482c",
+      "upstream_sha256": "cca12f85d02f5d10bf360483838a429199c34d0b6a18551fce9b32ba4f77482c",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a20.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a20.dat",
+      "bytes": 6120000,
+      "sha256": "01f4088ad0e3b36b764b1670909c57e9cec9b18b6f6494d3a310119d3960b8c3",
+      "upstream_sha256": "01f4088ad0e3b36b764b1670909c57e9cec9b18b6f6494d3a310119d3960b8c3",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a20.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a20.hea",
+      "bytes": 55,
+      "sha256": "06dec6fe0895ab86cd73dc8a4acf699eed95c025b29197bc74376807038cd9ae",
+      "upstream_sha256": "06dec6fe0895ab86cd73dc8a4acf699eed95c025b29197bc74376807038cd9ae",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "b01.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/b01.apn",
+      "bytes": 3892,
+      "sha256": "f217a9702e885eff675cb9092530de06826c136463f80bf51c5099e47e5cd7d6",
+      "upstream_sha256": "f217a9702e885eff675cb9092530de06826c136463f80bf51c5099e47e5cd7d6",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "b01.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/b01.dat",
+      "bytes": 5834000,
+      "sha256": "cf361fe47deb3f648b7183fbbb4921f6aad944055cc517ff906f4c830a2e9bc9",
+      "upstream_sha256": "cf361fe47deb3f648b7183fbbb4921f6aad944055cc517ff906f4c830a2e9bc9",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "b01.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/b01.hea",
+      "bytes": 57,
+      "sha256": "3a14c83f3a69326ac8ed4d1788bfe25ec7ab2e9f93392ebad05e3f4fc387da87",
+      "upstream_sha256": "3a14c83f3a69326ac8ed4d1788bfe25ec7ab2e9f93392ebad05e3f4fc387da87",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "b01r.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/b01r.apn",
+      "bytes": 3892,
+      "sha256": "f217a9702e885eff675cb9092530de06826c136463f80bf51c5099e47e5cd7d6",
+      "upstream_sha256": "f217a9702e885eff675cb9092530de06826c136463f80bf51c5099e47e5cd7d6",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "b01r.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/b01r.dat",
+      "bytes": 23334368,
+      "sha256": "88f41557437cc3a69c9a00b4f2ca2bc4083642bb1fe531e964c36645a03ea65d",
+      "upstream_sha256": "88f41557437cc3a69c9a00b4f2ca2bc4083642bb1fe531e964c36645a03ea65d",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "b01r.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/b01r.hea",
+      "bytes": 192,
+      "sha256": "16c7aa93e9150607652a8c9e7f90cdb1f2c386cea81bee9e794b5ddcfc70a445",
+      "upstream_sha256": "16c7aa93e9150607652a8c9e7f90cdb1f2c386cea81bee9e794b5ddcfc70a445",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "b02.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/b02.apn",
+      "bytes": 4132,
+      "sha256": "055087f6c8a17b9d0c100c111554f9e73edba79b8c4c9fd0539d90f48d51a881",
+      "upstream_sha256": "055087f6c8a17b9d0c100c111554f9e73edba79b8c4c9fd0539d90f48d51a881",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "b02.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/b02.dat",
+      "bytes": 6341000,
+      "sha256": "22bf3be3df1363cbda4efa4756eedb5efd5ece93fa11dd454ffda239b8123c22",
+      "upstream_sha256": "22bf3be3df1363cbda4efa4756eedb5efd5ece93fa11dd454ffda239b8123c22",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "b02.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/b02.hea",
+      "bytes": 56,
+      "sha256": "3e2f72bae453d31c400d56d9898c040d3cfac2005b578d70f70c5c7ca18d9fe3",
+      "upstream_sha256": "3e2f72bae453d31c400d56d9898c040d3cfac2005b578d70f70c5c7ca18d9fe3",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "b03.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/b03.apn",
+      "bytes": 3524,
+      "sha256": "4b536017d072a922d3bedd0e8622e7cbd1bdfd3040f46dc85fd3f1aff9b9a1e2",
+      "upstream_sha256": "4b536017d072a922d3bedd0e8622e7cbd1bdfd3040f46dc85fd3f1aff9b9a1e2",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "b03.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/b03.dat",
+      "bytes": 5286000,
+      "sha256": "cae54e31648c7f63f7b2c75dd67634ed27c1d3e543e62a9d9f9f9bba112a1a24",
+      "upstream_sha256": "cae54e31648c7f63f7b2c75dd67634ed27c1d3e543e62a9d9f9f9bba112a1a24",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "b03.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/b03.hea",
+      "bytes": 54,
+      "sha256": "d02a4cc06bdd6fb9184c4d73b294d6ac967af3e3c2f4dc1f4eb6787c01cd4d0b",
+      "upstream_sha256": "d02a4cc06bdd6fb9184c4d73b294d6ac967af3e3c2f4dc1f4eb6787c01cd4d0b",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "b04.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/b04.apn",
+      "bytes": 3428,
+      "sha256": "d213441cbeef8f0685f6f7acc544b716c7149ae7214cdd76edf47977fb024529",
+      "upstream_sha256": "d213441cbeef8f0685f6f7acc544b716c7149ae7214cdd76edf47977fb024529",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "b04.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/b04.dat",
+      "bytes": 5146000,
+      "sha256": "a1fc48846b39b840d17b5c264d788d1f938c6c46d03aaa3ba98f787a461b043d",
+      "upstream_sha256": "a1fc48846b39b840d17b5c264d788d1f938c6c46d03aaa3ba98f787a461b043d",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "b04.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/b04.hea",
+      "bytes": 55,
+      "sha256": "0164b632326de05b6194fad94beb6bbda4a769262f7ffc177ef483014c770d8d",
+      "upstream_sha256": "0164b632326de05b6194fad94beb6bbda4a769262f7ffc177ef483014c770d8d",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "b05.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/b05.apn",
+      "bytes": 3460,
+      "sha256": "f2d6450dc91f67f3e2a6e144518a972b8e9a4339e2f397751498b4f8d46f63f7",
+      "upstream_sha256": "f2d6450dc91f67f3e2a6e144518a972b8e9a4339e2f397751498b4f8d46f63f7",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "b05.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/b05.dat",
+      "bytes": 5187000,
+      "sha256": "3e716f2ac8aaa4ec7c6df9cdeb31448391e5a65d095a05e27b12dbd450c9411b",
+      "upstream_sha256": "3e716f2ac8aaa4ec7c6df9cdeb31448391e5a65d095a05e27b12dbd450c9411b",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "b05.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/b05.hea",
+      "bytes": 56,
+      "sha256": "b31450cc314b68a09a7c1da58890be98466b47538ed1313203586ecf61c9f92a",
+      "upstream_sha256": "b31450cc314b68a09a7c1da58890be98466b47538ed1313203586ecf61c9f92a",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c01.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c01.apn",
+      "bytes": 3868,
+      "sha256": "92fc5b054de48704d7608543aab7cc9220cb716027c82ce63488ac5cc3409bb5",
+      "upstream_sha256": "92fc5b054de48704d7608543aab7cc9220cb716027c82ce63488ac5cc3409bb5",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c01.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c01.dat",
+      "bytes": 5798000,
+      "sha256": "f9d2081b36de7227e7ba5f3be7f3b643e5a4ff7925bad820d524172b47b07704",
+      "upstream_sha256": "f9d2081b36de7227e7ba5f3be7f3b643e5a4ff7925bad820d524172b47b07704",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c01.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c01.hea",
+      "bytes": 56,
+      "sha256": "995f3c16c102c6421d65c4ffdd23539f2e471cc1be671e459f2d28ab56374f91",
+      "upstream_sha256": "995f3c16c102c6421d65c4ffdd23539f2e471cc1be671e459f2d28ab56374f91",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c01r.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c01r.apn",
+      "bytes": 3868,
+      "sha256": "92fc5b054de48704d7608543aab7cc9220cb716027c82ce63488ac5cc3409bb5",
+      "upstream_sha256": "92fc5b054de48704d7608543aab7cc9220cb716027c82ce63488ac5cc3409bb5",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c01r.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c01r.dat",
+      "bytes": 23190368,
+      "sha256": "693e3c0740526b5a7b6667a9d3431b31517d963e432aab7213310e3a7e94fc85",
+      "upstream_sha256": "693e3c0740526b5a7b6667a9d3431b31517d963e432aab7213310e3a7e94fc85",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c01r.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c01r.hea",
+      "bytes": 191,
+      "sha256": "7aab6eedb57920f17017136df5414bf390168274cb67c17c0fec10e7387a755c",
+      "upstream_sha256": "7aab6eedb57920f17017136df5414bf390168274cb67c17c0fec10e7387a755c",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c02.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c02.apn",
+      "bytes": 4012,
+      "sha256": "53e0b39c105932192d7729e486b481f8e8d64729c3de4d84cc5a6e80fbc2e6d4",
+      "upstream_sha256": "53e0b39c105932192d7729e486b481f8e8d64729c3de4d84cc5a6e80fbc2e6d4",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c02.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c02.dat",
+      "bytes": 6014000,
+      "sha256": "d515319e3d3e8c6198ca186acf1128176ad57504d108e256c38ddba42eda0e22",
+      "upstream_sha256": "d515319e3d3e8c6198ca186acf1128176ad57504d108e256c38ddba42eda0e22",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c02.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c02.hea",
+      "bytes": 54,
+      "sha256": "59fd5496a19dc0a4d832f67a696c310b63106a8c7357c2bf32a33d23af4cec7a",
+      "upstream_sha256": "59fd5496a19dc0a4d832f67a696c310b63106a8c7357c2bf32a33d23af4cec7a",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c02r.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c02r.apn",
+      "bytes": 4012,
+      "sha256": "53e0b39c105932192d7729e486b481f8e8d64729c3de4d84cc5a6e80fbc2e6d4",
+      "upstream_sha256": "53e0b39c105932192d7729e486b481f8e8d64729c3de4d84cc5a6e80fbc2e6d4",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c02r.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c02r.dat",
+      "bytes": 24054368,
+      "sha256": "48cd1d39e8288d0d2f4b1185863b64112411fc91bc7403ddf86c922fff29cc99",
+      "upstream_sha256": "48cd1d39e8288d0d2f4b1185863b64112411fc91bc7403ddf86c922fff29cc99",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c02r.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c02r.hea",
+      "bytes": 189,
+      "sha256": "004a6cb8ae11980d2f1229ce16f04d1de4d1cb7a834acb763b6796deeb1b592e",
+      "upstream_sha256": "004a6cb8ae11980d2f1229ce16f04d1de4d1cb7a834acb763b6796deeb1b592e",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c03.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c03.apn",
+      "bytes": 3628,
+      "sha256": "c2e4fb5ed0dc412e1ba75bd77ef296168e0c33944eaf7103be2699eeeb11e1b5",
+      "upstream_sha256": "c2e4fb5ed0dc412e1ba75bd77ef296168e0c33944eaf7103be2699eeeb11e1b5",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c03.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c03.dat",
+      "bytes": 5440000,
+      "sha256": "937986e3f8e704025e05c1f8a500cca6ee0574b507bedb06f4307305826445cd",
+      "upstream_sha256": "937986e3f8e704025e05c1f8a500cca6ee0574b507bedb06f4307305826445cd",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c03.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c03.hea",
+      "bytes": 54,
+      "sha256": "ec50921ca7643d90553e0f92b70bf21d3be7d9340f95bf37d83e78320116e046",
+      "upstream_sha256": "ec50921ca7643d90553e0f92b70bf21d3be7d9340f95bf37d83e78320116e046",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c03r.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c03r.apn",
+      "bytes": 3628,
+      "sha256": "c2e4fb5ed0dc412e1ba75bd77ef296168e0c33944eaf7103be2699eeeb11e1b5",
+      "upstream_sha256": "c2e4fb5ed0dc412e1ba75bd77ef296168e0c33944eaf7103be2699eeeb11e1b5",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c03r.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c03r.dat",
+      "bytes": 21758368,
+      "sha256": "4b30016578e67403fb670617ccf466881deb2d7b87f76b7b359f6b5e2b8073fc",
+      "upstream_sha256": "4b30016578e67403fb670617ccf466881deb2d7b87f76b7b359f6b5e2b8073fc",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c03r.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c03r.hea",
+      "bytes": 193,
+      "sha256": "4d9a4706727bdaa59fa7051e833ffbd55c5b53b31a7a21b094145da9d215bee4",
+      "upstream_sha256": "4d9a4706727bdaa59fa7051e833ffbd55c5b53b31a7a21b094145da9d215bee4",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c04.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c04.apn",
+      "bytes": 3852,
+      "sha256": "323b3981841f62f12e7dcb541c78eacb7c099bffa39d25880176ff0274981d7a",
+      "upstream_sha256": "323b3981841f62f12e7dcb541c78eacb7c099bffa39d25880176ff0274981d7a",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c04.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c04.dat",
+      "bytes": 5774000,
+      "sha256": "b93469a2f8397878c66f83c3e051b5842d96dc61697a5c5bb215db63a106b9d3",
+      "upstream_sha256": "b93469a2f8397878c66f83c3e051b5842d96dc61697a5c5bb215db63a106b9d3",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c04.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c04.hea",
+      "bytes": 54,
+      "sha256": "9934b29ed84da559704b5939a925c613ff77187cd58aef94c02470f3385141ed",
+      "upstream_sha256": "9934b29ed84da559704b5939a925c613ff77187cd58aef94c02470f3385141ed",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c05.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c05.apn",
+      "bytes": 3724,
+      "sha256": "11833a0f60cdf385363135c0092478175ffb60e70468df5bc5ae66ab774875ee",
+      "upstream_sha256": "11833a0f60cdf385363135c0092478175ffb60e70468df5bc5ae66ab774875ee",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c05.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c05.dat",
+      "bytes": 5586000,
+      "sha256": "ff35c8fae13f565f591ee7e588d7b603ddac883b294cab3334cff446f8fe4863",
+      "upstream_sha256": "ff35c8fae13f565f591ee7e588d7b603ddac883b294cab3334cff446f8fe4863",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c05.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c05.hea",
+      "bytes": 57,
+      "sha256": "4e798d73ff0c3419325357643004292ed1d78c945c7f382242edd078005d54ce",
+      "upstream_sha256": "4e798d73ff0c3419325357643004292ed1d78c945c7f382242edd078005d54ce",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c06.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c06.apn",
+      "bytes": 3740,
+      "sha256": "d90492bee77e4078bf76f8dbe1045396df2d98f758f6b846ae2c125df3d80e14",
+      "upstream_sha256": "d90492bee77e4078bf76f8dbe1045396df2d98f758f6b846ae2c125df3d80e14",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c06.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c06.dat",
+      "bytes": 5608000,
+      "sha256": "3237b1ab7d284afe774d9bf3b6e8210451d05881830919c6b9e73d87c8e6bc8b",
+      "upstream_sha256": "3237b1ab7d284afe774d9bf3b6e8210451d05881830919c6b9e73d87c8e6bc8b",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c06.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c06.hea",
+      "bytes": 55,
+      "sha256": "f105f93707672e32e45fd38047667dcb300474fd46c0318ac218c6be6fcf1c08",
+      "upstream_sha256": "f105f93707672e32e45fd38047667dcb300474fd46c0318ac218c6be6fcf1c08",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c07.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c07.apn",
+      "bytes": 3428,
+      "sha256": "8dca58700463882c8d5da8e472b2f0e15880866b8f5aea1042099e80c2ba19b8",
+      "upstream_sha256": "8dca58700463882c8d5da8e472b2f0e15880866b8f5aea1042099e80c2ba19b8",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c07.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c07.dat",
+      "bytes": 5138000,
+      "sha256": "d093612195e10b3011b59e6fd6d38892f17c6eff71ddb5d4107288f91b495ba4",
+      "upstream_sha256": "d093612195e10b3011b59e6fd6d38892f17c6eff71ddb5d4107288f91b495ba4",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c07.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c07.hea",
+      "bytes": 56,
+      "sha256": "35130c1f7a4cb745072f3fb54410c321038fb74aca777622843a6a5b9ccaca02",
+      "upstream_sha256": "35130c1f7a4cb745072f3fb54410c321038fb74aca777622843a6a5b9ccaca02",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c08.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c08.apn",
+      "bytes": 4100,
+      "sha256": "2f1305cee721abb11c6018d8aa1f4498d84975b4c11996f3c1bf267ef70622fe",
+      "upstream_sha256": "2f1305cee721abb11c6018d8aa1f4498d84975b4c11996f3c1bf267ef70622fe",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c08.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c08.dat",
+      "bytes": 6168000,
+      "sha256": "595e38f8c18a443180c6f97a499a06c416d2209d16b936d32a631ba35a07b115",
+      "upstream_sha256": "595e38f8c18a443180c6f97a499a06c416d2209d16b936d32a631ba35a07b115",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c08.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c08.hea",
+      "bytes": 58,
+      "sha256": "b1e1693e85b650c2c0cdc33d3dec6c82b7fa1c6e12da62d8d8a578e20e55db08",
+      "upstream_sha256": "b1e1693e85b650c2c0cdc33d3dec6c82b7fa1c6e12da62d8d8a578e20e55db08",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c09.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c09.apn",
+      "bytes": 3740,
+      "sha256": "e5e9a15d39cc4bff825ef1f1589d7e002a34b00bf6a32f178257b9989a3b89f3",
+      "upstream_sha256": "e5e9a15d39cc4bff825ef1f1589d7e002a34b00bf6a32f178257b9989a3b89f3",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c09.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c09.dat",
+      "bytes": 5610000,
+      "sha256": "3114bfd4aedcede10aa0d520406c7e721e411e9fc082882eb544f4b00953a32c",
+      "upstream_sha256": "3114bfd4aedcede10aa0d520406c7e721e411e9fc082882eb544f4b00953a32c",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c09.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c09.hea",
+      "bytes": 56,
+      "sha256": "bb82cf12e7a4ab3d1c786e781bd4817ab8fd8cee59973f05a8a743f3684eb4ea",
+      "upstream_sha256": "bb82cf12e7a4ab3d1c786e781bd4817ab8fd8cee59973f05a8a743f3684eb4ea",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c10.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c10.apn",
+      "bytes": 3444,
+      "sha256": "de83ba15545ece44fe16cbd01605ae60f4b6fcadc362695361e6c6a6bef0c3b2",
+      "upstream_sha256": "de83ba15545ece44fe16cbd01605ae60f4b6fcadc362695361e6c6a6bef0c3b2",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c10.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c10.dat",
+      "bytes": 5170000,
+      "sha256": "f4b925421eec11213fa1bd18d64974d119a2d630a105a8beba76f38799993a5d",
+      "upstream_sha256": "f4b925421eec11213fa1bd18d64974d119a2d630a105a8beba76f38799993a5d",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "c10.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/c10.hea",
+      "bytes": 53,
+      "sha256": "cafbc17088b65ad698c9d47e7198f7bd3c9274f5be90bdd253c8d25b30b41923",
+      "upstream_sha256": "cafbc17088b65ad698c9d47e7198f7bd3c9274f5be90bdd253c8d25b30b41923",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "RECORDS",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/RECORDS",
+      "bytes": 368,
+      "sha256": "4094ff6241e4ef84ea818eb6356319a152e49e73094d132d442f9213514ee734",
+      "upstream_sha256": "4094ff6241e4ef84ea818eb6356319a152e49e73094d132d442f9213514ee734",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "additional-information.txt",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/additional-information.txt",
+      "bytes": 4263,
+      "sha256": "25c86153fc254cff961541ee414d8174c9b5f29e3ec989cebc1103edd02b8ec9",
+      "upstream_sha256": "25c86153fc254cff961541ee414d8174c9b5f29e3ec989cebc1103edd02b8ec9",
+      "match": true,
+      "status": "downloaded-verified"
+    }
+  ],
+  "notes": "Pilot sample only. Raw files stay on this computer; never upload or deploy them."
+}

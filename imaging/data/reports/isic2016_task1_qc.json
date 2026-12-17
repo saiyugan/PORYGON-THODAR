@@ -1,0 +1,37 @@
+{
+  "dataset_id": "isic2016_task1",
+  "generated_at_utc": "2026-12-10T10:45:25Z",
+  "images_indexed": 1279,
+  "images_decoded_ok": 1279,
+  "corrupt_or_missing_count": 0,
+  "exact_duplicate_files_count": 4,
+  "near_duplicate_pixel_hash_count": 4,
+  "formats": {
+    "JPEG": 1279
+  },
+  "pixel_modes": {
+    "RGB": 1279
+  },
+  "width_px": {
+    "min": 576,
+    "median": 1024.0,
+    "max": 4288
+  },
+  "height_px": {
+    "min": 540,
+    "median": 768.0,
+    "max": 2848
+  },
+  "groups_count": 1279,
+  "images_per_group": {
+    "max": 1,
+    "mean": 1.0
+  },
+  "mask_present_and_aligned_count": 1279,
+  "mask_missing_or_misaligned_count": 0,
+  "mask_empty_count": 0,
+  "official_split_counts": {
+    "train": 900,
+    "test": 379
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "dataset_id": "eicu_crd_demo",
+  "source": "https://physionet.org/files/eicu-crd-demo/2.0.1/",
+  "version": "2.0.1",
+  "licence": "ODbL 1.0",
+  "retrieved_at_utc": "2026-12-10T03:14:33+00:00",
+  "checksum_source": "https://physionet.org/files/eicu-crd-demo/2.0.1/SHA256SUMS.txt",
+  "checksum_file_sha256": "eadde92e7e73248ce1c70e99fa8499c61c7239d6e7b32d1b4cf4746814870e21",
+  "local_folder": "~/khacks-data/raw/eicu_crd_demo",
+  "file_count": 4,
+  "total_bytes": 22173656,
+  "files": [
+    {
+      "path": "patient.csv.gz",
+      "url": "https://physionet.org/files/eicu-crd-demo/2.0.1/patient.csv.gz",
+      "bytes": 136791,
+      "sha256": "15e1eb52169828e3cfff3b67132a087298de4d0365bbb31bb294f6043bffd474",
+      "upstream_sha256": "15e1eb52169828e3cfff3b67132a087298de4d0365bbb31bb294f6043bffd474",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "vitalPeriodic.csv.gz",
+      "url": "https://physionet.org/files/eicu-crd-demo/2.0.1/vitalPeriodic.csv.gz",
+      "bytes": 19391070,
+      "sha256": "04dc093a2e77cd4c52ac7f2a47a8356fbb7456c7f15deb20d5abb1ca4303231d",
+      "upstream_sha256": "04dc093a2e77cd4c52ac7f2a47a8356fbb7456c7f15deb20d5abb1ca4303231d",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "vitalAperiodic.csv.gz",
+      "url": "https://physionet.org/files/eicu-crd-demo/2.0.1/vitalAperiodic.csv.gz",
+      "bytes": 2619980,
+      "sha256": "c294f46647990cb648b3ebfa589e83f330bdc0c2c922b5e8f23aa0ef99954635",
+      "upstream_sha256": "c294f46647990cb648b3ebfa589e83f330bdc0c2c922b5e8f23aa0ef99954635",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "LICENSE.txt",
+      "url": "https://physionet.org/files/eicu-crd-demo/2.0.1/LICENSE.txt",
+      "bytes": 25815,
+      "sha256": "bcdfcd4f31c790e30fb645dc36414907172405897adff329ad379eed85d12017",
+      "upstream_sha256": "bcdfcd4f31c790e30fb645dc36414907172405897adff329ad379eed85d12017",
+      "match": true,
+      "status": "downloaded-verified"
+    }
+  ],
+  "notes": "Pilot sample only. Raw files stay on this computer; never upload or deploy them."
+}

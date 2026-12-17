@@ -1,0 +1,17 @@
+{
+  "model": "montgomery_unet_256",
+  "architecture": "U-Net, 4 levels, 16 base channels, from scratch",
+  "size": 256,
+  "mode": "L",
+  "loss": "BCE + soft Dice",
+  "optimizer": "Adam",
+  "lr": 0.001,
+  "batch": 8,
+  "augmentation": "random shift +-8 px",
+  "seed": 2026,
+  "device": "cpu",
+  "torch": "2.15.0+cpu",
+  "python": "3.12.10",
+  "train_minutes": "see run log (stopped run)",
+  "finalized_from_checkpoint": true
+}

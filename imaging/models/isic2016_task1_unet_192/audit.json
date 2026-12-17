@@ -1,0 +1,100 @@
+{
+  "model": "isic2016_task1_unet_192",
+  "audited": "2026-12-11 00:50",
+  "provenance": {
+    "model.onnx_sha256": "b34aeca92d8af957e07e168d860343abea1c176e6b86695bdc6eeed65171086a",
+    "model.pt_sha256": "d850f2b13ef3cd60222635882720c288ff4c58fd8f606fd83c0855d7bcbf3135",
+    "cache": "cache_192_RGB.npz",
+    "cache_sha256": "d34cbc563bb2c98cfd0c760c5bf4e5de7b0a254b5fb32bdcf2266927ada3087d",
+    "metrics_json_selected_epoch": 40,
+    "selection_metric": "val mean Dice"
+  },
+  "split_integrity": {
+    "cache_rows": 1279,
+    "rebuilt_rows": 1279,
+    "split_reproduced_exactly": true,
+    "groups_per_split": {
+      "train": 766,
+      "val": 134,
+      "test": 376
+    },
+    "groups_shared": {
+      "train&val": 0,
+      "train&test": 0,
+      "val&test": 0
+    },
+    "identical_model_inputs_shared": {
+      "train&test": 0,
+      "val&test": 0,
+      "train&val": 0
+    },
+    "excluded_rows": 3,
+    "identical_source_files_shared": {
+      "train&test": 0,
+      "val&test": 0,
+      "train&val": 0
+    }
+  },
+  "qc_rebuilt": {
+    "images_indexed": 1279,
+    "images_decoded_ok": 1279,
+    "exact_duplicate_files_count": 4,
+    "near_duplicate_pixel_hash_count": 4,
+    "groups_count": 1279
+  },
+  "recomputed_vs_stored": {
+    "dice.mean": {
+      "stored": 0.892847736041573,
+      "recomputed": 0.892847736041573,
+      "match": true
+    },
+    "dice.median": {
+      "stored": 0.9290692173811916,
+      "recomputed": 0.9290692173811916,
+      "match": true
+    },
+    "dice.p10": {
+      "stored": 0.8068829383576794,
+      "recomputed": 0.8068829383576794,
+      "match": true
+    },
+    "iou.mean": {
+      "stored": 0.8230425301408455,
+      "recomputed": 0.8230425301408455,
+      "match": true
+    },
+    "sensitivity.mean": {
+      "stored": 0.9055883039136875,
+      "recomputed": 0.9055883039136875,
+      "match": true
+    },
+    "specificity.mean": {
+      "stored": 0.9654942398557834,
+      "recomputed": 0.9654942398557834,
+      "match": true
+    },
+    "pooled_dice": {
+      "stored": 0.9032695274278257,
+      "recomputed": 0.9032695274278257,
+      "match": true
+    }
+  },
+  "torch_vs_onnx_all_test": {
+    "images": 376,
+    "max_abs_logit_diff": 1.284480094909668e-05,
+    "mask_pixel_disagreement": 0.0
+  },
+  "per_image": {
+    "dice_min": 0.0,
+    "dice_p5": 0.7239,
+    "dice_<0.80_count": 35,
+    "dice_<0.50_count": 9,
+    "hd95_px_median": 7.09,
+    "hd95_px_p90": 26.72,
+    "image_size_px": 192,
+    "empty_predictions": 1,
+    "foreground_fraction_mean": 0.2822
+  },
+  "note_specificity": "pixel specificity is dominated by the large background and is high for almost any mask; Dice, IoU and HD95 are the informative measures",
+  "seconds": 161.7
+}

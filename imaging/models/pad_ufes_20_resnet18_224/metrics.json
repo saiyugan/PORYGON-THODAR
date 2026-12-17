@@ -1,0 +1,213 @@
+{
+  "n": 329,
+  "accuracy": 0.6838905775075987,
+  "macro_f1": 0.5956870503377988,
+  "balanced_accuracy": 0.6586120875559377,
+  "per_class": {
+    "ACK": {
+      "support": 104,
+      "precision": 0.8625,
+      "recall_sensitivity": 0.6634615384615384,
+      "specificity": 0.9511111111111111,
+      "f1": 0.75,
+      "auroc_ovr": 0.9073076923076924,
+      "auprc_ovr": 0.8520555563725921
+    },
+    "BCC": {
+      "support": 121,
+      "precision": 0.7194244604316546,
+      "recall_sensitivity": 0.8264462809917356,
+      "specificity": 0.8125,
+      "f1": 0.7692307692307693,
+      "auroc_ovr": 0.8887078830260648,
+      "auprc_ovr": 0.7582386128436025
+    },
+    "MEL": {
+      "support": 7,
+      "precision": 0.4375,
+      "recall_sensitivity": 1.0,
+      "specificity": 0.9720496894409938,
+      "f1": 0.6086956521739131,
+      "auroc_ovr": 0.9933451641526176,
+      "auprc_ovr": 0.8159663865546218
+    },
+    "NEV": {
+      "support": 35,
+      "precision": 0.6511627906976745,
+      "recall_sensitivity": 0.8,
+      "specificity": 0.9489795918367347,
+      "f1": 0.717948717948718,
+      "auroc_ovr": 0.9654033041788144,
+      "auprc_ovr": 0.839040177177434
+    },
+    "SCC": {
+      "support": 28,
+      "precision": 0.2916666666666667,
+      "recall_sensitivity": 0.25,
+      "specificity": 0.9435215946843853,
+      "f1": 0.2692307692307692,
+      "auroc_ovr": 0.6754864736592311,
+      "auprc_ovr": 0.19385709653014355
+    },
+    "SEK": {
+      "support": 34,
+      "precision": 0.5185185185185185,
+      "recall_sensitivity": 0.4117647058823529,
+      "specificity": 0.9559322033898305,
+      "f1": 0.45901639344262296,
+      "auroc_ovr": 0.8765702891326023,
+      "auprc_ovr": 0.5483923223873753
+    }
+  },
+  "confusion_matrix": [
+    [
+      69,
+      18,
+      0,
+      2,
+      7,
+      8
+    ],
+    [
+      7,
+      100,
+      0,
+      3,
+      9,
+      2
+    ],
+    [
+      0,
+      0,
+      7,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      5,
+      28,
+      0,
+      2
+    ],
+    [
+      1,
+      18,
+      1,
+      0,
+      7,
+      1
+    ],
+    [
+      3,
+      3,
+      3,
+      10,
+      1,
+      14
+    ]
+  ],
+  "confusion_matrix_labels": [
+    "ACK",
+    "BCC",
+    "MEL",
+    "NEV",
+    "SCC",
+    "SEK"
+  ],
+  "auroc_macro_ovr": 0.8844701344095037,
+  "calibration": {
+    "expected_calibration_error": 0.07469802297719709,
+    "bins": [
+      {
+        "bin": [
+          0.30000000000000004,
+          0.4
+        ],
+        "count": 16,
+        "mean_confidence": 0.3542798850685358,
+        "accuracy": 0.4375
+      },
+      {
+        "bin": [
+          0.4,
+          0.5
+        ],
+        "count": 44,
+        "mean_confidence": 0.45496542142196134,
+        "accuracy": 0.5681818181818182
+      },
+      {
+        "bin": [
+          0.5,
+          0.6000000000000001
+        ],
+        "count": 58,
+        "mean_confidence": 0.5514595395532148,
+        "accuracy": 0.5344827586206896
+      },
+      {
+        "bin": [
+          0.6000000000000001,
+          0.7000000000000001
+        ],
+        "count": 42,
+        "mean_confidence": 0.6481054822603861,
+        "accuracy": 0.5952380952380952
+      },
+      {
+        "bin": [
+          0.7000000000000001,
+          0.8
+        ],
+        "count": 38,
+        "mean_confidence": 0.7481611496523807,
+        "accuracy": 0.7894736842105263
+      },
+      {
+        "bin": [
+          0.8,
+          0.9
+        ],
+        "count": 48,
+        "mean_confidence": 0.8497503896554311,
+        "accuracy": 0.7916666666666666
+      },
+      {
+        "bin": [
+          0.9,
+          1.0
+        ],
+        "count": 83,
+        "mean_confidence": 0.9602364782827446,
+        "accuracy": 0.8313253012048193
+      }
+    ]
+  },
+  "ci95_bootstrap": {
+    "accuracy": [
+      0.6352583586626139,
+      0.7355623100303952
+    ],
+    "macro_f1": [
+      0.5236164694005602,
+      0.6587751482252207
+    ],
+    "auroc": [
+      0.8574615315149331,
+      0.9107000996055282
+    ],
+    "resamples": 1000
+  },
+  "model": "pad_ufes_20_resnet18_224",
+  "selected_epoch": 2,
+  "selection_metric": "val macro-F1",
+  "split_counts": {
+    "train": 1640,
+    "val": 329,
+    "test": 329
+  },
+  "test_set": "held-out, group-aware split; never used for training or model selection"
+}

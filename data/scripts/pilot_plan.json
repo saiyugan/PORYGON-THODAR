@@ -1,0 +1,157 @@
+{
+  "_comment": "Tier 2 pilot plan. Small open-access samples only, from the original PhysioNet URLs. Every file must appear in the project's own SHA256SUMS.txt unless marked optional. Hard caps: 200 MB per file, 500 MB per dataset, 500 MB for the whole pilot.",
+  "limits": {
+    "max_file_bytes": 209715200,
+    "max_dataset_bytes": 524288000,
+    "max_total_bytes": 524288000
+  },
+  "datasets": [
+    {
+      "id": "mitbih_arrhythmia",
+      "base_url": "https://physionet.org/files/mitdb/1.0.0/",
+      "version": "1.0.0",
+      "licence": "ODC-By 1.0",
+      "files": [
+        "100.hea",
+        "100.dat",
+        "100.atr",
+        "101.hea",
+        "101.dat",
+        "101.atr",
+        "103.hea",
+        "103.dat",
+        "103.atr"
+      ],
+      "optional": [
+        "LICENSE.txt"
+      ]
+    },
+    {
+      "id": "apnea_ecg",
+      "base_url": "https://physionet.org/files/apnea-ecg/1.0.0/",
+      "version": "1.0.0",
+      "licence": "ODC-By 1.0",
+      "files": [
+        "a01.hea",
+        "a01.dat",
+        "a01.apn",
+        "a01r.hea",
+        "a01r.dat",
+        "additional-information.txt"
+      ],
+      "optional": [
+        "a01r.apn",
+        "LICENSE.txt"
+      ]
+    },
+    {
+      "id": "bidmc",
+      "base_url": "https://physionet.org/files/bidmc/1.0.0/",
+      "version": "1.0.0",
+      "licence": "ODC-By 1.0",
+      "files": [
+        "bidmc_csv/bidmc_01_Signals.csv",
+        "bidmc_csv/bidmc_01_Numerics.csv",
+        "bidmc_csv/bidmc_01_Breaths.csv",
+        "bidmc_csv/bidmc_01_Fix.txt",
+        "bidmc_csv/bidmc_02_Signals.csv",
+        "bidmc_csv/bidmc_02_Numerics.csv",
+        "bidmc_csv/bidmc_02_Breaths.csv",
+        "bidmc_csv/bidmc_02_Fix.txt",
+        "bidmc_csv/bidmc_03_Signals.csv",
+        "bidmc_csv/bidmc_03_Numerics.csv",
+        "bidmc_csv/bidmc_03_Breaths.csv",
+        "bidmc_csv/bidmc_03_Fix.txt"
+      ],
+      "optional": [
+        "LICENSE.txt",
+        "LICENSE",
+        "README"
+      ]
+    },
+    {
+      "id": "challenge2019",
+      "base_url": "https://physionet.org/files/challenge-2019/1.0.0/",
+      "version": "1.0.0",
+      "licence": "UNRESOLVED: CC BY 4.0 (project page) vs ODbL 1.0 (distributed LICENSE.txt)",
+      "files": [
+        "training/training_setA/p000001.psv",
+        "training/training_setA/p000002.psv",
+        "training/training_setA/p000003.psv",
+        "training/training_setA/p000004.psv",
+        "training/training_setA/p000005.psv",
+        "training/training_setA/p000006.psv",
+        "training/training_setA/p000007.psv",
+        "training/training_setA/p000008.psv",
+        "training/training_setA/p000009.psv",
+        "training/training_setA/p000010.psv",
+        "training/training_setA/p000011.psv",
+        "training/training_setA/p000012.psv",
+        "training/training_setA/p000013.psv",
+        "training/training_setA/p000014.psv",
+        "training/training_setA/p000015.psv",
+        "training/training_setA/p000016.psv",
+        "training/training_setA/p000017.psv",
+        "training/training_setA/p000018.psv",
+        "training/training_setA/p000019.psv",
+        "training/training_setA/p000020.psv"
+      ],
+      "optional": [
+        "LICENSE.txt"
+      ],
+      "allow_unlisted_required": true,
+      "_note": "PhysioNet's SHA256SUMS.txt for this project lists only top-level files, not training/*.psv. Local SHA-256 is recorded; upstream verification is not possible."
+    },
+    {
+      "id": "ptbxl",
+      "base_url": "https://physionet.org/files/ptb-xl/1.0.3/",
+      "version": "1.0.3",
+      "licence": "CC BY 4.0",
+      "files": [
+        "ptbxl_database.csv",
+        "scp_statements.csv",
+        "records100/00000/00001_lr.hea",
+        "records100/00000/00001_lr.dat",
+        "records100/00000/00002_lr.hea",
+        "records100/00000/00002_lr.dat",
+        "records100/00000/00003_lr.hea",
+        "records100/00000/00003_lr.dat"
+      ],
+      "optional": [
+        "LICENSE.txt"
+      ]
+    },
+    {
+      "id": "mimic_iv_demo",
+      "base_url": "https://physionet.org/files/mimic-iv-demo/2.2/",
+      "version": "2.2",
+      "licence": "ODbL 1.0",
+      "files": [
+        "demo_subject_id.csv",
+        "hosp/patients.csv.gz",
+        "hosp/admissions.csv.gz",
+        "icu/icustays.csv.gz",
+        "icu/d_items.csv.gz",
+        "icu/chartevents.csv.gz"
+      ],
+      "optional": [
+        "LICENSE.txt",
+        "README.txt"
+      ]
+    },
+    {
+      "id": "eicu_crd_demo",
+      "base_url": "https://physionet.org/files/eicu-crd-demo/2.0.1/",
+      "version": "2.0.1",
+      "licence": "ODbL 1.0",
+      "files": [
+        "patient.csv.gz",
+        "vitalPeriodic.csv.gz",
+        "vitalAperiodic.csv.gz"
+      ],
+      "optional": [
+        "LICENSE.txt"
+      ]
+    }
+  ]
+}

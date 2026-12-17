@@ -1,0 +1,55 @@
+# THODAR / K! Hacks 4.0 — local Git only (no remote).
+
+# --- Secrets and local credentials (never commit) ---
+.env
+.env.*
+!.env.example
+dashboard/.env.local
+.vercel/
+*.pem
+*.key
+secrets/
+
+# --- Python environments and caches ---
+venv/
+.venv/
+venv-*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Node / Electron build output ---
+node_modules/
+desktop/dist/
+desktop/out/
+*.blockmap
+
+# --- Local databases (synthetic or not, they stay on this laptop) ---
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+backend/var/
+
+# --- Large or patient-level data (lives in C:\Users\9a34s\khacks-data) ---
+data/raw/*
+!data/raw/README.txt
+data/processed/*
+!data/processed/README.txt
+imaging/data/raw/
+imaging/data/processed/
+*.onnx
+*.pt
+*.npy
+*.npz
+
+# --- Logs and temporary files ---
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db

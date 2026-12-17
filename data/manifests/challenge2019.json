@@ -1,0 +1,205 @@
+{
+  "dataset_id": "challenge2019",
+  "source": "https://physionet.org/files/challenge-2019/1.0.0/",
+  "version": "1.0.0",
+  "licence": "UNRESOLVED: CC BY 4.0 (project page) vs ODbL 1.0 (distributed LICENSE.txt)",
+  "retrieved_at_utc": "2026-12-10T00:07:26+00:00",
+  "checksum_source": "https://physionet.org/files/challenge-2019/1.0.0/SHA256SUMS.txt",
+  "checksum_file_sha256": "ba025b2702297c202592a01d4eb31532938a2f6b3aab3afe125e75a52bd281a5",
+  "local_folder": "~/khacks-data/raw/challenge2019",
+  "file_count": 21,
+  "total_bytes": 189441,
+  "files": [
+    {
+      "path": "training/training_setA/p000001.psv",
+      "url": "https://physionet.org/files/challenge-2019/1.0.0/training/training_setA/p000001.psv",
+      "bytes": 9062,
+      "sha256": "63f11ce1bf106141297aa1df4afc25ad30dfb0332ba8ae25dc72669f92fbc680",
+      "upstream_sha256": null,
+      "match": null,
+      "status": "downloaded-no-upstream-checksum"
+    },
+    {
+      "path": "training/training_setA/p000002.psv",
+      "url": "https://physionet.org/files/challenge-2019/1.0.0/training/training_setA/p000002.psv",
+      "bytes": 3864,
+      "sha256": "fe070c41ddcbc04213ee93d54657069aa5ff08ea51eafada496443cc9f380a1c",
+      "upstream_sha256": null,
+      "match": null,
+      "status": "downloaded-no-upstream-checksum"
+    },
+    {
+      "path": "training/training_setA/p000003.psv",
+      "url": "https://physionet.org/files/challenge-2019/1.0.0/training/training_setA/p000003.psv",
+      "bytes": 7928,
+      "sha256": "3d95af34c315ec42c81e3734df714faede149955edf72e50472fccfcdee5a594",
+      "upstream_sha256": null,
+      "match": null,
+      "status": "downloaded-no-upstream-checksum"
+    },
+    {
+      "path": "training/training_setA/p000004.psv",
+      "url": "https://physionet.org/files/challenge-2019/1.0.0/training/training_setA/p000004.psv",
+      "bytes": 4870,
+      "sha256": "0110a34c85fcd6749d3acc7382e4f0f9f0408ccaded4450f68e1cd674e07e4a6",
+      "upstream_sha256": null,
+      "match": null,
+      "status": "downloaded-no-upstream-checksum"
+    },
+    {
+      "path": "training/training_setA/p000005.psv",
+      "url": "https://physionet.org/files/challenge-2019/1.0.0/training/training_setA/p000005.psv",
+      "bytes": 7850,
+      "sha256": "dbd354e0a7c3c759f34b8decdbe43d766899b524ad8be50c5ac78e92447ac3ae",
+      "upstream_sha256": null,
+      "match": null,
+      "status": "downloaded-no-upstream-checksum"
+    },
+    {
+      "path": "training/training_setA/p000006.psv",
+      "url": "https://physionet.org/files/challenge-2019/1.0.0/training/training_setA/p000006.psv",
+      "bytes": 2982,
+      "sha256": "204cc0b7f800b2912ad650f72fa299c78479642d3c2a77214a6754efa467bd8d",
+      "upstream_sha256": null,
+      "match": null,
+      "status": "downloaded-no-upstream-checksum"
+    },
+    {
+      "path": "training/training_setA/p000007.psv",
+      "url": "https://physionet.org/files/challenge-2019/1.0.0/training/training_setA/p000007.psv",
+      "bytes": 7330,
+      "sha256": "b8a62fed4cb782fa982d31d4b74f202e2e30be7c1d99c9e98898704049d12a4b",
+      "upstream_sha256": null,
+      "match": null,
+      "status": "downloaded-no-upstream-checksum"
+    },
+    {
+      "path": "training/training_setA/p000008.psv",
+      "url": "https://physionet.org/files/challenge-2019/1.0.0/training/training_setA/p000008.psv",
+      "bytes": 6640,
+      "sha256": "7a7f0dafbf119133e4fabbe94bbe03c34b3f5cd652d2e2710e688994a9dded8f",
+      "upstream_sha256": null,
+      "match": null,
+      "status": "downloaded-no-upstream-checksum"
+    },
+    {
+      "path": "training/training_setA/p000009.psv",
+      "url": "https://physionet.org/files/challenge-2019/1.0.0/training/training_setA/p000009.psv",
+      "bytes": 41796,
+      "sha256": "e8ab3041c3bc120d2f37b1e071717afb4323c6661c42e0e91100d6599227673c",
+      "upstream_sha256": null,
+      "match": null,
+      "status": "downloaded-no-upstream-checksum"
+    },
+    {
+      "path": "training/training_setA/p000010.psv",
+      "url": "https://physionet.org/files/challenge-2019/1.0.0/training/training_setA/p000010.psv",
+      "bytes": 3842,
+      "sha256": "d4fe8eafff5109175608441ccff990b3e1ef7a3ea1a0ece7b739ad70c9c1df4e",
+      "upstream_sha256": null,
+      "match": null,
+      "status": "downloaded-no-upstream-checksum"
+    },
+    {
+      "path": "training/training_setA/p000011.psv",
+      "url": "https://physionet.org/files/challenge-2019/1.0.0/training/training_setA/p000011.psv",
+      "bytes": 5739,
+      "sha256": "4303021a35d87a9b74db3590ad0061416a46b0fc2036627b7ae7bb1becbaae2e",
+      "upstream_sha256": null,
+      "match": null,
+      "status": "downloaded-no-upstream-checksum"
+    },
+    {
+      "path": "training/training_setA/p000012.psv",
+      "url": "https://physionet.org/files/challenge-2019/1.0.0/training/training_setA/p000012.psv",
+      "bytes": 3628,
+      "sha256": "62fe0d98e63625335cb898868dbd0d18330fb8e614aba581d91f6c05f8e9b36e",
+      "upstream_sha256": null,
+      "match": null,
+      "status": "downloaded-no-upstream-checksum"
+    },
+    {
+      "path": "training/training_setA/p000013.psv",
+      "url": "https://physionet.org/files/challenge-2019/1.0.0/training/training_setA/p000013.psv",
+      "bytes": 6606,
+      "sha256": "8227d9ca334d773341226f4f938f323cc280655b92b1fd0b243c3f65fad3d578",
+      "upstream_sha256": null,
+      "match": null,
+      "status": "downloaded-no-upstream-checksum"
+    },
+    {
+      "path": "training/training_setA/p000014.psv",
+      "url": "https://physionet.org/files/challenge-2019/1.0.0/training/training_setA/p000014.psv",
+      "bytes": 6849,
+      "sha256": "91b0db75b980640fb569a0c49946b70cb4c2f2dca9d339be8e0080c0b5f19c3c",
+      "upstream_sha256": null,
+      "match": null,
+      "status": "downloaded-no-upstream-checksum"
+    },
+    {
+      "path": "training/training_setA/p000015.psv",
+      "url": "https://physionet.org/files/challenge-2019/1.0.0/training/training_setA/p000015.psv",
+      "bytes": 2736,
+      "sha256": "b3ce631d8f7ffe24e0019ad9018659cd107ee035481491c916d24fb031d9091f",
+      "upstream_sha256": null,
+      "match": null,
+      "status": "downloaded-no-upstream-checksum"
+    },
+    {
+      "path": "training/training_setA/p000016.psv",
+      "url": "https://physionet.org/files/challenge-2019/1.0.0/training/training_setA/p000016.psv",
+      "bytes": 3194,
+      "sha256": "888e02cc384d47d4e734559056877d9eb3c2a54e3d0c0b388b9bc6e087ab8575",
+      "upstream_sha256": null,
+      "match": null,
+      "status": "downloaded-no-upstream-checksum"
+    },
+    {
+      "path": "training/training_setA/p000017.psv",
+      "url": "https://physionet.org/files/challenge-2019/1.0.0/training/training_setA/p000017.psv",
+      "bytes": 6135,
+      "sha256": "e1f94e7b27cdc47985c3ab4a68888e3ee1b281b3352254c0fac0d8d2535bcce1",
+      "upstream_sha256": null,
+      "match": null,
+      "status": "downloaded-no-upstream-checksum"
+    },
+    {
+      "path": "training/training_setA/p000018.psv",
+      "url": "https://physionet.org/files/challenge-2019/1.0.0/training/training_setA/p000018.psv",
+      "bytes": 21260,
+      "sha256": "9afef582075f7790746cbdac4ff0077518c8875ed881d756ffefcf6c60366c47",
+      "upstream_sha256": null,
+      "match": null,
+      "status": "downloaded-no-upstream-checksum"
+    },
+    {
+      "path": "training/training_setA/p000019.psv",
+      "url": "https://physionet.org/files/challenge-2019/1.0.0/training/training_setA/p000019.psv",
+      "bytes": 7982,
+      "sha256": "c3fd7c7054ee1bca60b87035d6912f656c25862e7be67b7bcbd58798ef558c94",
+      "upstream_sha256": null,
+      "match": null,
+      "status": "downloaded-no-upstream-checksum"
+    },
+    {
+      "path": "training/training_setA/p000020.psv",
+      "url": "https://physionet.org/files/challenge-2019/1.0.0/training/training_setA/p000020.psv",
+      "bytes": 3333,
+      "sha256": "ccf826b1fa27fec29b5565aa5e66ed3bfad6a70a83d61409667b4e52bb099864",
+      "upstream_sha256": null,
+      "match": null,
+      "status": "downloaded-no-upstream-checksum"
+    },
+    {
+      "path": "LICENSE.txt",
+      "url": "https://physionet.org/files/challenge-2019/1.0.0/LICENSE.txt",
+      "bytes": 25815,
+      "sha256": "bcdfcd4f31c790e30fb645dc36414907172405897adff329ad379eed85d12017",
+      "upstream_sha256": "bcdfcd4f31c790e30fb645dc36414907172405897adff329ad379eed85d12017",
+      "match": true,
+      "status": "downloaded-verified"
+    }
+  ],
+  "notes": "Pilot sample only. Raw files stay on this computer; never upload or deploy them. Licence UNRESOLVED: the project page states CC BY 4.0, the distributed LICENSE.txt is ODbL 1.0; treat both as applying until PhysioNet clarifies. Official SHA256SUMS.txt covers only 3 top-level files (LICENSE.txt and two .svg diagrams); the 20 .psv files are verified by the locally computed SHA-256 in this manifest, not by the publisher.",
+  "licence_status": "UNRESOLVED (not verified)"
+}

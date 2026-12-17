@@ -1,0 +1,39 @@
+{
+  "dataset_id": "pad_ufes_20",
+  "size": 224,
+  "mode": "RGB",
+  "mask_mode": null,
+  "images_count": 2298,
+  "split_counts": {
+    "test": {
+      "ACK": 104,
+      "BCC": 121,
+      "MEL": 7,
+      "NEV": 35,
+      "SCC": 28,
+      "SEK": 34
+    },
+    "train": {
+      "ACK": 521,
+      "BCC": 604,
+      "MEL": 37,
+      "NEV": 174,
+      "SCC": 137,
+      "SEK": 167
+    },
+    "val": {
+      "ACK": 105,
+      "BCC": 120,
+      "MEL": 8,
+      "NEV": 35,
+      "SCC": 27,
+      "SEK": 34
+    }
+  },
+  "split_groups_count": {
+    "train": 980,
+    "val": 197,
+    "test": 196
+  },
+  "split_rule": "group-aware stratified (StratifiedGroupKFold, seed 2026); near-duplicate pixel hashes share a group"
+}

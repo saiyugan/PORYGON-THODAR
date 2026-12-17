@@ -1,0 +1,39 @@
+{
+  "dataset_id": "montgomery",
+  "generated_at_utc": "2026-12-10T08:38:16Z",
+  "images_indexed": 138,
+  "images_decoded_ok": 138,
+  "corrupt_or_missing_count": 0,
+  "exact_duplicate_files_count": 0,
+  "near_duplicate_pixel_hash_count": 0,
+  "formats": {
+    "PNG": 138
+  },
+  "pixel_modes": {
+    "L": 138
+  },
+  "width_px": {
+    "min": 4020,
+    "median": 4020.0,
+    "max": 4892
+  },
+  "height_px": {
+    "min": 4020,
+    "median": 4892.0,
+    "max": 4892
+  },
+  "groups_count": 138,
+  "images_per_group": {
+    "max": 1,
+    "mean": 1.0
+  },
+  "class_counts": {
+    "normal": 80,
+    "tuberculosis": 58
+  },
+  "missing_label_count": 0,
+  "imbalance_ratio_max_to_min": 1.3793103448275863,
+  "mask_present_and_aligned_count": 138,
+  "mask_missing_or_misaligned_count": 0,
+  "mask_empty_count": 0
+}

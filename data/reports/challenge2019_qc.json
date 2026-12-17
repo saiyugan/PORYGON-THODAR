@@ -1,0 +1,453 @@
+{
+  "schema": "khacks-qc-aggregate/2",
+  "dataset_id": "challenge2019",
+  "generated_at_utc": "2026-12-10T01:00:20+00:00",
+  "manifest_check": {
+    "manifest": "data/manifests/challenge2019.json",
+    "files_count": 21,
+    "matched_count": 21,
+    "mismatched_or_missing_count": 0,
+    "all_hashes_match": true,
+    "official_checksum_files_count": 1,
+    "local_hash_only_files_count": 20,
+    "version": "1.0.0",
+    "licence": "UNRESOLVED: CC BY 4.0 (project page) vs ODbL 1.0 (distributed LICENSE.txt)",
+    "licence_status": "UNRESOLVED (not verified)",
+    "total_bytes": 189441
+  },
+  "qc": {
+    "kind": "psv",
+    "units_source": "https://physionet.org/content/challenge-2019/1.0.0/ (Data Description table)",
+    "stay_files_count": 20,
+    "header_consistent": true,
+    "columns_count": 41,
+    "hourly_rows_total": 993,
+    "stay_length_hours": {
+      "min": 15,
+      "median": 38.0,
+      "max": 258
+    },
+    "iculos_step_hours": [
+      [
+        1,
+        973
+      ]
+    ],
+    "stays_with_any_sepsis_label_count": 4,
+    "variables": {
+      "HR": {
+        "rows": 993,
+        "present": 918,
+        "missing_fraction": 0.0755,
+        "non_numeric": 0,
+        "min": 54.0,
+        "max": 155.5,
+        "mean": 95.1204,
+        "documented_unit": "beats per minute"
+      },
+      "O2Sat": {
+        "rows": 993,
+        "present": 882,
+        "missing_fraction": 0.1118,
+        "non_numeric": 0,
+        "min": 79.0,
+        "max": 100.0,
+        "mean": 97.2602,
+        "documented_unit": "%"
+      },
+      "Temp": {
+        "rows": 993,
+        "present": 428,
+        "missing_fraction": 0.569,
+        "non_numeric": 0,
+        "min": 35.33,
+        "max": 40.11,
+        "mean": 37.4576,
+        "documented_unit": "Deg C"
+      },
+      "SBP": {
+        "rows": 993,
+        "present": 819,
+        "missing_fraction": 0.1752,
+        "non_numeric": 0,
+        "min": 77.5,
+        "max": 200.0,
+        "mean": 122.9107,
+        "documented_unit": "mm Hg"
+      },
+      "MAP": {
+        "rows": 993,
+        "present": 893,
+        "missing_fraction": 0.1007,
+        "non_numeric": 0,
+        "min": 20.0,
+        "max": 219.0,
+        "mean": 78.8247,
+        "documented_unit": "mm Hg"
+      },
+      "DBP": {
+        "rows": 993,
+        "present": 592,
+        "missing_fraction": 0.4038,
+        "non_numeric": 0,
+        "min": 36.0,
+        "max": 120.0,
+        "mean": 61.5541,
+        "documented_unit": "mm Hg"
+      },
+      "Resp": {
+        "rows": 993,
+        "present": 871,
+        "missing_fraction": 0.1229,
+        "non_numeric": 0,
+        "min": 4.0,
+        "max": 55.5,
+        "mean": 20.4314,
+        "documented_unit": "breaths per minute"
+      },
+      "EtCO2": {
+        "rows": 993,
+        "present": 0,
+        "missing_fraction": 1.0,
+        "non_numeric": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "documented_unit": "mm Hg"
+      },
+      "BaseExcess": {
+        "rows": 993,
+        "present": 132,
+        "missing_fraction": 0.8671,
+        "non_numeric": 0,
+        "min": -12.0,
+        "max": 24.0,
+        "mean": -0.1894,
+        "documented_unit": "mmol/L"
+      },
+      "HCO3": {
+        "rows": 993,
+        "present": 90,
+        "missing_fraction": 0.9094,
+        "non_numeric": 0,
+        "min": 13.0,
+        "max": 48.0,
+        "mean": 24.2167,
+        "documented_unit": "mmol/L"
+      },
+      "FiO2": {
+        "rows": 993,
+        "present": 190,
+        "missing_fraction": 0.8087,
+        "non_numeric": 0,
+        "min": 0.25,
+        "max": 1.0,
+        "mean": 0.4631,
+        "documented_unit": "% (as documented)"
+      },
+      "pH": {
+        "rows": 993,
+        "present": 139,
+        "missing_fraction": 0.86,
+        "non_numeric": 0,
+        "min": 7.13,
+        "max": 7.51,
+        "mean": 7.3613,
+        "documented_unit": "none given"
+      },
+      "PaCO2": {
+        "rows": 993,
+        "present": 118,
+        "missing_fraction": 0.8812,
+        "non_numeric": 0,
+        "min": 22.0,
+        "max": 100.0,
+        "mean": 44.8008,
+        "documented_unit": "mm Hg"
+      },
+      "SaO2": {
+        "rows": 993,
+        "present": 46,
+        "missing_fraction": 0.9537,
+        "non_numeric": 0,
+        "min": 62.0,
+        "max": 99.0,
+        "mean": 92.6304,
+        "documented_unit": "%"
+      },
+      "AST": {
+        "rows": 993,
+        "present": 11,
+        "missing_fraction": 0.9889,
+        "non_numeric": 0,
+        "min": 8.0,
+        "max": 452.0,
+        "mean": 70.2727,
+        "documented_unit": "IU/L"
+      },
+      "BUN": {
+        "rows": 993,
+        "present": 92,
+        "missing_fraction": 0.9074,
+        "non_numeric": 0,
+        "min": 6.0,
+        "max": 100.0,
+        "mean": 29.1087,
+        "documented_unit": "mg/dL"
+      },
+      "Alkalinephos": {
+        "rows": 993,
+        "present": 11,
+        "missing_fraction": 0.9889,
+        "non_numeric": 0,
+        "min": 62.0,
+        "max": 98.0,
+        "mean": 78.3636,
+        "documented_unit": "IU/L"
+      },
+      "Calcium": {
+        "rows": 993,
+        "present": 55,
+        "missing_fraction": 0.9446,
+        "non_numeric": 0,
+        "min": 5.9,
+        "max": 11.1,
+        "mean": 8.1727,
+        "documented_unit": "mg/dL"
+      },
+      "Chloride": {
+        "rows": 993,
+        "present": 87,
+        "missing_fraction": 0.9124,
+        "non_numeric": 0,
+        "min": 85.0,
+        "max": 123.0,
+        "mean": 105.954,
+        "documented_unit": "mmol/L"
+      },
+      "Creatinine": {
+        "rows": 993,
+        "present": 80,
+        "missing_fraction": 0.9194,
+        "non_numeric": 0,
+        "min": 0.3,
+        "max": 8.8,
+        "mean": 2.215,
+        "documented_unit": "mg/dL"
+      },
+      "Bilirubin_direct": {
+        "rows": 993,
+        "present": 0,
+        "missing_fraction": 1.0,
+        "non_numeric": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "documented_unit": "mg/dL"
+      },
+      "Glucose": {
+        "rows": 993,
+        "present": 127,
+        "missing_fraction": 0.8721,
+        "non_numeric": 0,
+        "min": 51.0,
+        "max": 305.0,
+        "mean": 123.4528,
+        "documented_unit": "mg/dL"
+      },
+      "Lactate": {
+        "rows": 993,
+        "present": 53,
+        "missing_fraction": 0.9466,
+        "non_numeric": 0,
+        "min": 0.8,
+        "max": 3.8,
+        "mean": 1.8811,
+        "documented_unit": "mg/dL"
+      },
+      "Magnesium": {
+        "rows": 993,
+        "present": 80,
+        "missing_fraction": 0.9194,
+        "non_numeric": 0,
+        "min": 1.1,
+        "max": 2.5,
+        "mean": 2.0175,
+        "documented_unit": "mmol/dL"
+      },
+      "Phosphate": {
+        "rows": 993,
+        "present": 57,
+        "missing_fraction": 0.9426,
+        "non_numeric": 0,
+        "min": 0.9,
+        "max": 5.4,
+        "mean": 3.1649,
+        "documented_unit": "mg/dL"
+      },
+      "Potassium": {
+        "rows": 993,
+        "present": 121,
+        "missing_fraction": 0.8781,
+        "non_numeric": 0,
+        "min": 2.8,
+        "max": 6.2,
+        "mean": 4.0988,
+        "documented_unit": "mmol/L"
+      },
+      "Bilirubin_total": {
+        "rows": 993,
+        "present": 9,
+        "missing_fraction": 0.9909,
+        "non_numeric": 0,
+        "min": 0.3,
+        "max": 1.5,
+        "mean": 0.7778,
+        "documented_unit": "mg/dL"
+      },
+      "TroponinI": {
+        "rows": 993,
+        "present": 2,
+        "missing_fraction": 0.998,
+        "non_numeric": 0,
+        "min": 0.3,
+        "max": 0.7,
+        "mean": 0.5,
+        "documented_unit": "ng/mL"
+      },
+      "Hct": {
+        "rows": 993,
+        "present": 109,
+        "missing_fraction": 0.8902,
+        "non_numeric": 0,
+        "min": 21.8,
+        "max": 46.0,
+        "mean": 30.4725,
+        "documented_unit": "%"
+      },
+      "Hgb": {
+        "rows": 993,
+        "present": 91,
+        "missing_fraction": 0.9084,
+        "non_numeric": 0,
+        "min": 7.3,
+        "max": 16.4,
+        "mean": 10.4951,
+        "documented_unit": "g/dL"
+      },
+      "PTT": {
+        "rows": 993,
+        "present": 43,
+        "missing_fraction": 0.9567,
+        "non_numeric": 0,
+        "min": 21.3,
+        "max": 72.1,
+        "mean": 33.6965,
+        "documented_unit": "seconds"
+      },
+      "WBC": {
+        "rows": 993,
+        "present": 76,
+        "missing_fraction": 0.9235,
+        "non_numeric": 0,
+        "min": 2.1,
+        "max": 17.7,
+        "mean": 10.2329,
+        "documented_unit": "count*10^3/uL"
+      },
+      "Fibrinogen": {
+        "rows": 993,
+        "present": 6,
+        "missing_fraction": 0.994,
+        "non_numeric": 0,
+        "min": 124.0,
+        "max": 804.0,
+        "mean": 341.75,
+        "documented_unit": "mg/dL"
+      },
+      "Platelets": {
+        "rows": 993,
+        "present": 70,
+        "missing_fraction": 0.9295,
+        "non_numeric": 0,
+        "min": 26.0,
+        "max": 759.0,
+        "mean": 254.4143,
+        "documented_unit": "count*10^3/uL"
+      },
+      "Age": {
+        "rows": 993,
+        "present": 993,
+        "missing_fraction": 0.0,
+        "non_numeric": 0,
+        "min": 27.92,
+        "max": 87.08,
+        "mean": 50.0231,
+        "documented_unit": "years"
+      },
+      "Gender": {
+        "rows": 993,
+        "present": 993,
+        "missing_fraction": 0.0,
+        "non_numeric": 0,
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.7694,
+        "documented_unit": "0=F, 1=M"
+      },
+      "Unit1": {
+        "rows": 993,
+        "present": 486,
+        "missing_fraction": 0.5106,
+        "non_numeric": 0,
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.7202,
+        "documented_unit": "flag"
+      },
+      "Unit2": {
+        "rows": 993,
+        "present": 486,
+        "missing_fraction": 0.5106,
+        "non_numeric": 0,
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.2798,
+        "documented_unit": "flag"
+      },
+      "HospAdmTime": {
+        "rows": 993,
+        "present": 993,
+        "missing_fraction": 0.0,
+        "non_numeric": 0,
+        "min": -1195.71,
+        "max": 0.94,
+        "mean": -67.6747,
+        "documented_unit": "hours"
+      },
+      "ICULOS": {
+        "rows": 993,
+        "present": 993,
+        "missing_fraction": 0.0,
+        "non_numeric": 0,
+        "min": 1.0,
+        "max": 258.0,
+        "mean": 54.9204,
+        "documented_unit": "hours"
+      },
+      "SepsisLabel": {
+        "rows": 993,
+        "present": 993,
+        "missing_fraction": 0.0,
+        "non_numeric": 0,
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.0393,
+        "documented_unit": "0/1"
+      }
+    }
+  },
+  "flags": [
+    "FiO2 values are all <= 1.0: stored as a fraction (0-1), although the page lists '%'. Convert before use."
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "dataset_id": "mimic_iv_demo",
+  "source": "https://physionet.org/files/mimic-iv-demo/2.2/",
+  "version": "2.2",
+  "licence": "ODbL 1.0",
+  "retrieved_at_utc": "2026-12-10T03:09:53+00:00",
+  "checksum_source": "https://physionet.org/files/mimic-iv-demo/2.2/SHA256SUMS.txt",
+  "checksum_file_sha256": "19dfd55fac45035ba8e9f4c7e59180ee5184e877504f098e517a434d2646366a",
+  "local_folder": "~/khacks-data/raw/mimic_iv_demo",
+  "file_count": 8,
+  "total_bytes": 5651988,
+  "files": [
+    {
+      "path": "demo_subject_id.csv",
+      "url": "https://physionet.org/files/mimic-iv-demo/2.2/demo_subject_id.csv",
+      "bytes": 911,
+      "sha256": "6e9ba177eefc70617ccc1782b9af716b23fbcf36c4c5143e275149d78ee83624",
+      "upstream_sha256": "6e9ba177eefc70617ccc1782b9af716b23fbcf36c4c5143e275149d78ee83624",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "hosp/patients.csv.gz",
+      "url": "https://physionet.org/files/mimic-iv-demo/2.2/hosp/patients.csv.gz",
+      "bytes": 1083,
+      "sha256": "59dcc6cd8450ddf03ad32cc7d76e41caa4c9633541715987f590c74835cf6fae",
+      "upstream_sha256": "59dcc6cd8450ddf03ad32cc7d76e41caa4c9633541715987f590c74835cf6fae",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "hosp/admissions.csv.gz",
+      "url": "https://physionet.org/files/mimic-iv-demo/2.2/hosp/admissions.csv.gz",
+      "bytes": 11072,
+      "sha256": "910b9f160ffdf1e08ea673585393f347c773ccc87d66875c627584a903ae8493",
+      "upstream_sha256": "910b9f160ffdf1e08ea673585393f347c773ccc87d66875c627584a903ae8493",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "icu/icustays.csv.gz",
+      "url": "https://physionet.org/files/mimic-iv-demo/2.2/icu/icustays.csv.gz",
+      "bytes": 5667,
+      "sha256": "e05e81aa52a3022e522b6832a898101a69b84e64c17bb344d819e458d5bc21b3",
+      "upstream_sha256": "e05e81aa52a3022e522b6832a898101a69b84e64c17bb344d819e458d5bc21b3",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "icu/d_items.csv.gz",
+      "url": "https://physionet.org/files/mimic-iv-demo/2.2/icu/d_items.csv.gz",
+      "bytes": 57073,
+      "sha256": "1690467a822345226a041c1149237c418aa60098c6b699fb4cef64d73588a01f",
+      "upstream_sha256": "1690467a822345226a041c1149237c418aa60098c6b699fb4cef64d73588a01f",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "icu/chartevents.csv.gz",
+      "url": "https://physionet.org/files/mimic-iv-demo/2.2/icu/chartevents.csv.gz",
+      "bytes": 5549389,
+      "sha256": "90f096ad3db847ed1aaec073f8d86053c51fea7b616d3b046410e030f083d560",
+      "upstream_sha256": "90f096ad3db847ed1aaec073f8d86053c51fea7b616d3b046410e030f083d560",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "LICENSE.txt",
+      "url": "https://physionet.org/files/mimic-iv-demo/2.2/LICENSE.txt",
+      "bytes": 25815,
+      "sha256": "bcdfcd4f31c790e30fb645dc36414907172405897adff329ad379eed85d12017",
+      "upstream_sha256": "bcdfcd4f31c790e30fb645dc36414907172405897adff329ad379eed85d12017",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "README.txt",
+      "url": "https://physionet.org/files/mimic-iv-demo/2.2/README.txt",
+      "bytes": 978,
+      "sha256": "4eaae533164245e59e5eb70b52695c061900cdc067cebe508105706b4d10e393",
+      "upstream_sha256": "4eaae533164245e59e5eb70b52695c061900cdc067cebe508105706b4d10e393",
+      "match": true,
+      "status": "downloaded-verified"
+    }
+  ],
+  "notes": "Pilot sample only. Raw files stay on this computer; never upload or deploy them."
+}

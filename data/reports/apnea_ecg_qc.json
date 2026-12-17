@@ -1,0 +1,126 @@
+{
+  "schema": "khacks-qc-aggregate/2",
+  "dataset_id": "apnea_ecg",
+  "generated_at_utc": "2026-12-10T01:00:19+00:00",
+  "manifest_check": {
+    "manifest": "data/manifests/apnea_ecg.json",
+    "files_count": 7,
+    "matched_count": 7,
+    "mismatched_or_missing_count": 0,
+    "all_hashes_match": true,
+    "official_checksum_files_count": 7,
+    "local_hash_only_files_count": 0,
+    "version": "1.0.0",
+    "licence": "ODC-By 1.0",
+    "licence_status": "see data/dataset_registry.json",
+    "total_bytes": 29580695
+  },
+  "qc": {
+    "kind": "wfdb",
+    "units_source": "WFDB header files",
+    "wfdb_summary": {
+      "records_checked_count": 2,
+      "sampling_rates_hz": [
+        100.0
+      ],
+      "signal_count_distribution": {
+        "min": 1,
+        "median": 2.5,
+        "max": 4
+      },
+      "duration_s": {
+        "min": 29567.96,
+        "median": 29568.98,
+        "max": 29570.0
+      },
+      "storage_formats": {
+        "format_16": 5
+      },
+      "declared_units": {},
+      "channels_without_declared_units_count": 5,
+      "dat_size_matches_header_count": 2,
+      "dat_files_checked_count": 2,
+      "signal_types": {
+        "ECG": {
+          "channels": 1,
+          "samples_total": 2957000,
+          "invalid_fraction": 0.0,
+          "physical_range": [
+            -1.655,
+            2.44
+          ],
+          "units": [
+            "not stated in header (WFDB default would be mV)"
+          ]
+        },
+        "Resp A": {
+          "channels": 1,
+          "samples_total": 2956796,
+          "invalid_fraction": 0.000186,
+          "physical_range": [
+            -1.6382,
+            1.6381
+          ],
+          "units": [
+            "not stated in header (WFDB default would be mV)"
+          ]
+        },
+        "Resp C": {
+          "channels": 1,
+          "samples_total": 2956796,
+          "invalid_fraction": 7e-06,
+          "physical_range": [
+            -1.6364,
+            1.6182
+          ],
+          "units": [
+            "not stated in header (WFDB default would be mV)"
+          ]
+        },
+        "Resp N": {
+          "channels": 1,
+          "samples_total": 2956796,
+          "invalid_fraction": 0.0,
+          "physical_range": [
+            -1.5574,
+            1.0307
+          ],
+          "units": [
+            "not stated in header (WFDB default would be mV)"
+          ]
+        },
+        "SpO2": {
+          "channels": 1,
+          "samples_total": 2956796,
+          "invalid_fraction": 0.0,
+          "physical_range": [
+            0.0,
+            100.0
+          ],
+          "units": [
+            "not stated in header (WFDB default would be mV)"
+          ]
+        }
+      },
+      "annotations": {
+        "annotation_files_count": 2,
+        "annotations_total": 978,
+        "by_label_total": {
+          "A": 940,
+          "N": 38
+        },
+        "annotations_within_signal_length": true,
+        "note": "Per-minute labels: N = normal minute, A = apnoea/hypopnoea minute.",
+        "recording_minutes": {
+          "min": 492.8,
+          "median": 492.8,
+          "max": 492.8
+        }
+      }
+    }
+  },
+  "flags": [
+    "One or more records: header gives no units for ECG (WFDB would assume mV).",
+    "One or more records: header gives no units for Resp C, Resp A, Resp N, SpO2 (WFDB would assume mV). SpO2 values span 0-100, consistent with %. Treat respiration channels as uncalibrated amplitude."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "file": "~\\khacks-data\\processed\\K_Hacks_Physiological_Dataset_Features_and_QC.xlsx",
+  "checks": {
+    "sheets_in_order": true,
+    "fifteen_datasets": true,
+    "ready_means_processed": true,
+    "summary_numbers_trace_to_outputs": true,
+    "processing_status_agrees": true,
+    "availability_vocabulary": true,
+    "no_patient_level_ids": true
+  },
+  "availability_counts": {
+    "READY": 6,
+    "LEGAL HOLD": 4,
+    "ACCESS REQUIRED": 2,
+    "UNAVAILABLE": 1,
+    "DOWNLOADED": 1,
+    "NOT DOWNLOADED": 1
+  },
+  "ready_not_processed": [],
+  "summary_numbers_checked": 301,
+  "summary_mismatches": [],
+  "processing_status_mismatch": [],
+  "availability_values": [
+    "ACCESS REQUIRED",
+    "CALCULATED",
+    "DOWNLOAD REQUIRED",
+    "LEGAL HOLD",
+    "NOT AVAILABLE"
+  ],
+  "feature_status_counts": {
+    "NOT AVAILABLE": 62,
+    "LEGAL HOLD": 56,
+    "CALCULATED": 36,
+    "ACCESS REQUIRED": 28,
+    "DOWNLOAD REQUIRED": 28
+  },
+  "salted_ids_scanned": 2664,
+  "salted_id_hits": [],
+  "identifier_column_name_mentions": [],
+  "ok": true
+}

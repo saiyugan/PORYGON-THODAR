@@ -1,0 +1,141 @@
+{
+  "dataset_id": "bidmc",
+  "source": "https://physionet.org/files/bidmc/1.0.0/",
+  "version": "1.0.0",
+  "licence": "ODC-By 1.0",
+  "retrieved_at_utc": "2026-12-10T03:05:15+00:00",
+  "checksum_source": "https://physionet.org/files/bidmc/1.0.0/SHA256SUMS.txt",
+  "checksum_file_sha256": "e28756681318a18d9c682a68cdff65efcaccb3ece40cfccd380540b77a3fdd6d",
+  "local_folder": "~/khacks-data/raw/bidmc",
+  "file_count": 14,
+  "total_bytes": 8641872,
+  "files": [
+    {
+      "path": "bidmc_csv/bidmc_01_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_01_Signals.csv",
+      "bytes": 2678552,
+      "sha256": "21495169cc36e82352d8e12cc6430927946d02d240b030715088d02396ea2d5c",
+      "upstream_sha256": "21495169cc36e82352d8e12cc6430927946d02d240b030715088d02396ea2d5c",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_01_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_01_Numerics.csv",
+      "bytes": 7644,
+      "sha256": "27d43794cf2e7150db10e8bfe61d2bfdb26873a8f1629ffc5fbee5c9a4eb6ef5",
+      "upstream_sha256": "27d43794cf2e7150db10e8bfe61d2bfdb26873a8f1629ffc5fbee5c9a4eb6ef5",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_01_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_01_Breaths.csv",
+      "bytes": 2039,
+      "sha256": "698846517e27e7789d855875bae9774db3c189900efae8e486c300ed5ce58037",
+      "upstream_sha256": "698846517e27e7789d855875bae9774db3c189900efae8e486c300ed5ce58037",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_01_Fix.txt",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_01_Fix.txt",
+      "bytes": 830,
+      "sha256": "5acedc860fdf03ac117b333bc0ef6b6579fe066382ba89abfd14ccc863b83831",
+      "upstream_sha256": "5acedc860fdf03ac117b333bc0ef6b6579fe066382ba89abfd14ccc863b83831",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_02_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_02_Signals.csv",
+      "bytes": 2771917,
+      "sha256": "cbe4cc6532df50aaa56382cc6348effc76ed2347f6562a590876a0dfb747e2ea",
+      "upstream_sha256": "cbe4cc6532df50aaa56382cc6348effc76ed2347f6562a590876a0dfb747e2ea",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_02_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_02_Numerics.csv",
+      "bytes": 8094,
+      "sha256": "99aef20b2846815d45ecde184da753de58c8a85b7dd7af74a2f4c5282013704d",
+      "upstream_sha256": "99aef20b2846815d45ecde184da753de58c8a85b7dd7af74a2f4c5282013704d",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_02_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_02_Breaths.csv",
+      "bytes": 1483,
+      "sha256": "b17230d3a2b3f7063b3a2e9b4dc94e46bf02c1dc7b3f71ee0507e0598d6609ac",
+      "upstream_sha256": "b17230d3a2b3f7063b3a2e9b4dc94e46bf02c1dc7b3f71ee0507e0598d6609ac",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_02_Fix.txt",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_02_Fix.txt",
+      "bytes": 830,
+      "sha256": "d201db17781166b11c865c64bfc0c2a2f292d66462f9f5ff5a666a25aa7ecb24",
+      "upstream_sha256": "d201db17781166b11c865c64bfc0c2a2f292d66462f9f5ff5a666a25aa7ecb24",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_03_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_03_Signals.csv",
+      "bytes": 3155425,
+      "sha256": "c8a642b9d5c0054d401489a96b050f8977890fa45c7ffe1f778bd32ce7086c53",
+      "upstream_sha256": "c8a642b9d5c0054d401489a96b050f8977890fa45c7ffe1f778bd32ce7086c53",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_03_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_03_Numerics.csv",
+      "bytes": 7619,
+      "sha256": "6666475c072fe079f35f1fffe0890a97b56d1086985f8a5d76a23b88eb6c6036",
+      "upstream_sha256": "6666475c072fe079f35f1fffe0890a97b56d1086985f8a5d76a23b88eb6c6036",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_03_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_03_Breaths.csv",
+      "bytes": 1717,
+      "sha256": "13369112102198ee51b291164c61614a06c73cc9edfa66af6b7070b786dded5f",
+      "upstream_sha256": "13369112102198ee51b291164c61614a06c73cc9edfa66af6b7070b786dded5f",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_03_Fix.txt",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_03_Fix.txt",
+      "bytes": 835,
+      "sha256": "1dabc778bfd78ca9507e2090a8a3dd64ea431a2b400df947c5f36185ccc70c71",
+      "upstream_sha256": "1dabc778bfd78ca9507e2090a8a3dd64ea431a2b400df947c5f36185ccc70c71",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "LICENSE",
+      "url": "https://physionet.org/files/bidmc/1.0.0/LICENSE",
+      "bytes": 939,
+      "sha256": "76576a17b505dce71773415a18e965982bc8c0c9a60da71f1adb9df7644332a0",
+      "upstream_sha256": "76576a17b505dce71773415a18e965982bc8c0c9a60da71f1adb9df7644332a0",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "README",
+      "url": "https://physionet.org/files/bidmc/1.0.0/README",
+      "bytes": 3948,
+      "sha256": "866f7ea4c3eca75e748620782752dc9e19aabc1a33f790dc962abc74a6f15456",
+      "upstream_sha256": "866f7ea4c3eca75e748620782752dc9e19aabc1a33f790dc962abc74a6f15456",
+      "match": true,
+      "status": "downloaded-verified"
+    }
+  ],
+  "notes": "Pilot sample only. Raw files stay on this computer; never upload or deploy them."
+}

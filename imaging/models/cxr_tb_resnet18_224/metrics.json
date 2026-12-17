@@ -1,0 +1,116 @@
+{
+  "n": 114,
+  "accuracy": 0.8245614035087719,
+  "macro_f1": 0.821875,
+  "balanced_accuracy": 0.8226600985221675,
+  "per_class": {
+    "normal": {
+      "support": 58,
+      "precision": 0.7714285714285715,
+      "recall_sensitivity": 0.9310344827586207,
+      "specificity": 0.7142857142857143,
+      "f1": 0.84375,
+      "auroc_ovr": 0.9202586206896551,
+      "auprc_ovr": 0.9229250733970131
+    },
+    "tuberculosis": {
+      "support": 56,
+      "precision": 0.9090909090909091,
+      "recall_sensitivity": 0.7142857142857143,
+      "specificity": 0.9310344827586207,
+      "f1": 0.8,
+      "auroc_ovr": 0.9202586206896551,
+      "auprc_ovr": 0.9306848448645748
+    }
+  },
+  "confusion_matrix": [
+    [
+      54,
+      4
+    ],
+    [
+      16,
+      40
+    ]
+  ],
+  "confusion_matrix_labels": [
+    "normal",
+    "tuberculosis"
+  ],
+  "auroc": 0.9202586206896551,
+  "auprc": 0.9306848448645748,
+  "calibration": {
+    "expected_calibration_error": 0.10190860430399575,
+    "bins": [
+      {
+        "bin": [
+          0.5,
+          0.6000000000000001
+        ],
+        "count": 3,
+        "mean_confidence": 0.5599883397420248,
+        "accuracy": 0.6666666666666666
+      },
+      {
+        "bin": [
+          0.6000000000000001,
+          0.7000000000000001
+        ],
+        "count": 5,
+        "mean_confidence": 0.6350807070732116,
+        "accuracy": 0.6
+      },
+      {
+        "bin": [
+          0.7000000000000001,
+          0.8
+        ],
+        "count": 9,
+        "mean_confidence": 0.7591312991248237,
+        "accuracy": 0.4444444444444444
+      },
+      {
+        "bin": [
+          0.8,
+          0.9
+        ],
+        "count": 13,
+        "mean_confidence": 0.8554238768724295,
+        "accuracy": 0.6923076923076923
+      },
+      {
+        "bin": [
+          0.9,
+          1.0
+        ],
+        "count": 84,
+        "mean_confidence": 0.9782077414648873,
+        "accuracy": 0.9047619047619048
+      }
+    ]
+  },
+  "ci95_bootstrap": {
+    "accuracy": [
+      0.7543859649122807,
+      0.8947368421052632
+    ],
+    "macro_f1": [
+      0.7516229448694844,
+      0.8859798525989849
+    ],
+    "auroc": [
+      0.86786570183629,
+      0.9591825273553689
+    ],
+    "resamples": 1000
+  },
+  "model": "cxr_tb_resnet18_224",
+  "selected_epoch": 4,
+  "selection_metric": "val AUROC",
+  "split_counts": {
+    "train": 572,
+    "val": 114,
+    "test": 114
+  },
+  "test_set": "held-out, group-aware split; never used for training or model selection"
+}

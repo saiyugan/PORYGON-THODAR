@@ -1,0 +1,754 @@
+{
+  "schema_version": "1.0",
+  "generated": "2026-12-10",
+  "statuses": {
+    "RESEARCHED": "Found and described from secondary information only.",
+    "SOURCE_VERIFIED": "Official page read; facts checked against it.",
+    "LICENSE_VERIFIED": "Licence read on an official/managed page.",
+    "PILOT_READY": "Licence verified and a small sample download is planned.",
+    "PREPARED": "Pilot sample downloaded locally with SHA-256 manifest and QC report.",
+    "RESTRICTED": "Credentialed/DUA access; not usable by the team for the hackathon.",
+    "NOT_SUITABLE": "Checked and rejected for this project.",
+    "NEEDS_FURTHER_RESEARCH": "A key fact (often the licence) is still unknown."
+  },
+  "rules": [
+    "Licence names are recorded only when read on an official or publisher-managed page; otherwise 'UNKNOWN'.",
+    "Unknown facts are written as 'UNKNOWN' and listed under 'unknowns'.",
+    "Raw data stays on the local machine (outside cloud-synced folders) and is never deployed or uploaded.",
+    "Healthy-volunteer datasets are never presented as patient data.",
+    "A licence shown as 'UNRESOLVED' has conflicting official statements; it is not verified and must list the candidates."
+  ],
+  "datasets": [
+    {
+      "id": "vitaldb",
+      "name": "VitalDB (high-fidelity multi-parameter vital signs in surgical patients)",
+      "version": "1.0.0",
+      "category": "perioperative_monitor",
+      "population": "patients",
+      "setting": "Non-cardiac surgery under anaesthesia, Seoul National University Hospital",
+      "access": "open",
+      "licence": {
+        "name": "CC BY 4.0",
+        "verified": true,
+        "source": "https://physionet.org/content/vitaldb/1.0.0/"
+      },
+      "official_urls": [
+        "https://physionet.org/content/vitaldb/1.0.0/",
+        "https://vitaldb.net/dataset"
+      ],
+      "doi": "10.13026/czw8-9p62",
+      "size": {
+        "value": "95.4 GB uncompressed",
+        "verified": true
+      },
+      "subjects": "6,388 cases",
+      "signals": {
+        "numerics": "HR, SpO2, BT (temperature), RR, NIBP and arterial BP among 196 parameters; device-dependent 1-7 s",
+        "waveforms": "62.5-500 Hz (ECG, PPG, ABP, CO2 ...)"
+      },
+      "has": {
+        "hr": true,
+        "spo2": true,
+        "resp_rate": true,
+        "temperature": true,
+        "blood_pressure": true,
+        "waveforms": true
+      },
+      "status": "LICENSE_VERIFIED",
+      "pilot": {
+        "done": false,
+        "reason": "Not downloaded yet. A per-case pilot needs the vitaldb Python package (or its web API) on the laptop; metadata counts come first. Never download the whole dataset."
+      },
+      "unknowns": [
+        "Per-track case counts (how many cases have HR+SpO2+BT+RR together)",
+        "Temperature measurement site"
+      ],
+      "restrictions": [
+        "Do not attempt re-identification (vitaldb.net terms)",
+        "Never download all 95 GB"
+      ],
+      "use_in_project": "Primary candidate for realistic perioperative replay (HR/SpO2/temp/RR/BP).",
+      "last_checked": "2026-12-10"
+    },
+    {
+      "id": "bidmc",
+      "name": "BIDMC PPG and Respiration Dataset",
+      "version": "1.0.0",
+      "category": "icu_waveform_rr",
+      "population": "patients",
+      "setting": "ICU (from MIMIC II matched waveform database), BIDMC Boston",
+      "access": "open",
+      "licence": {
+        "name": "ODC-By 1.0",
+        "verified": true,
+        "source": "https://physionet.org/content/bidmc/"
+      },
+      "official_urls": [
+        "https://physionet.org/content/bidmc/1.0.0/"
+      ],
+      "doi": "10.13026/C2208R",
+      "size": {
+        "value": "207.7 MB uncompressed",
+        "verified": true
+      },
+      "subjects": "53 recordings x 8 min",
+      "signals": {
+        "waveforms": "PPG, impedance respiration, ECG at 125 Hz",
+        "numerics": "HR, PULSE, RESP, SpO2 at 1 Hz"
+      },
+      "has": {
+        "hr": true,
+        "spo2": true,
+        "resp_rate": true,
+        "temperature": false,
+        "blood_pressure": false,
+        "waveforms": true
+      },
+      "status": "PREPARED",
+      "pilot": {
+        "done": true,
+        "records": "bidmc_01-03 CSV (Signals, Numerics, Breaths, Fix)",
+        "manifest": "data/manifests/bidmc.json"
+      },
+      "unknowns": [],
+      "restrictions": [
+        "Modified PhysioNet files: keep attribution"
+      ],
+      "use_in_project": "Short realistic 1 Hz HR/SpO2/RR replay; respiratory-rate algorithm checks.",
+      "last_checked": "2026-12-10"
+    },
+    {
+      "id": "challenge2019",
+      "name": "PhysioNet/CinC Challenge 2019: Early Prediction of Sepsis from Clinical Data",
+      "version": "1.0.0",
+      "category": "icu_ehr_hourly",
+      "population": "patients",
+      "setting": "ICU, two US hospital systems (not named on page)",
+      "access": "open",
+      "licence": {
+        "name": "UNRESOLVED",
+        "verified": false,
+        "conflict": true,
+        "candidates": [
+          "CC BY 4.0 (stated on https://physionet.org/content/challenge-2019/1.0.0/)",
+          "ODbL 1.0 (full text in the LICENSE.txt distributed with the files)"
+        ],
+        "source": "https://physionet.org/content/challenge-2019/1.0.0/",
+        "note": "Neither licence is treated as authoritative until PhysioNet confirms. Redistribution and any public use of the data or derived databases stay subject to BOTH sets of conditions (attribution + ODbL share-alike/attribution) until resolved. Checked 2026-12-10."
+      },
+      "official_urls": [
+        "https://physionet.org/content/challenge-2019/1.0.0/"
+      ],
+      "doi": "10.13026/v64v-d857",
+      "size": {
+        "value": "about 42 MB (training sets)",
+        "verified": false
+      },
+      "subjects": "40,336 patients (set A 20,336; set B 20,000)",
+      "signals": {
+        "numerics": "41 hourly columns: 8 vitals (HR, O2Sat, Temp, SBP, MAP, DBP, Resp, EtCO2), 26 labs, 6 demographics/admin, SepsisLabel"
+      },
+      "has": {
+        "hr": true,
+        "spo2": true,
+        "resp_rate": true,
+        "temperature": true,
+        "blood_pressure": true,
+        "waveforms": false
+      },
+      "status": "PREPARED",
+      "pilot": {
+        "done": true,
+        "records": "20 files from training_setA",
+        "manifest": "data/manifests/challenge2019.json",
+        "note": "Publisher SHA256SUMS.txt does not cover training/*.psv, so only local SHA-256 is recorded."
+      },
+      "unknowns": [
+        "Hospital identities",
+        "Exact total size (not re-measured)",
+        "Which licence governs: CC BY 4.0 (project page) or ODbL 1.0 (LICENSE.txt)"
+      ],
+      "restrictions": [
+        "Do not present SepsisLabel or any sepsis prediction in the demo",
+        "Licence UNRESOLVED: no redistribution or public release of the data or derived databases until clarified"
+      ],
+      "use_in_project": "Hourly multi-vital trends incl. temperature and BP; derived-parameter demonstrations.",
+      "last_checked": "2026-12-10"
+    },
+    {
+      "id": "mimic_iv",
+      "name": "MIMIC-IV",
+      "version": "3.1",
+      "category": "hospital_ehr",
+      "population": "patients",
+      "setting": "BIDMC Boston, ED/ICU/hospital, 2008-2022",
+      "access": "credentialed",
+      "licence": {
+        "name": "PhysioNet Credentialed Health Data License 1.5.0",
+        "verified": true,
+        "source": "https://physionet.org/content/mimiciv/3.1/"
+      },
+      "official_urls": [
+        "https://physionet.org/content/mimiciv/3.1/"
+      ],
+      "doi": "UNKNOWN",
+      "size": {
+        "value": "UNKNOWN",
+        "verified": false
+      },
+      "subjects": "364,627 patients (65,366 ICU)",
+      "signals": {
+        "numerics": "charted vitals in icu/chartevents (mostly hourly)"
+      },
+      "has": {
+        "hr": true,
+        "spo2": true,
+        "resp_rate": true,
+        "temperature": true,
+        "blood_pressure": true,
+        "waveforms": false
+      },
+      "status": "RESTRICTED",
+      "pilot": {
+        "done": false,
+        "reason": "Credentialed access, individual DUA; no team sharing; no online LLM use."
+      },
+      "unknowns": [
+        "Total download size"
+      ],
+      "restrictions": [
+        "Each user needs own credentialing + CITI + DUA",
+        "Never send to online AI services",
+        "Never download in full for this project"
+      ],
+      "use_in_project": "Not for the hackathon. Use the open demo instead.",
+      "last_checked": "2026-12-10"
+    },
+    {
+      "id": "mimic_iv_demo",
+      "name": "MIMIC-IV Clinical Database Demo",
+      "version": "2.2",
+      "category": "hospital_ehr",
+      "population": "patients",
+      "setting": "BIDMC Boston (100-patient subset)",
+      "access": "open",
+      "licence": {
+        "name": "ODbL 1.0",
+        "verified": true,
+        "source": "https://www.physionet.org/content/mimic-iv-demo/"
+      },
+      "official_urls": [
+        "https://physionet.org/content/mimic-iv-demo/2.2/"
+      ],
+      "doi": "10.13026/dp1f-ex47",
+      "size": {
+        "value": "15.5 MB uncompressed",
+        "verified": true
+      },
+      "subjects": "100 patients",
+      "signals": {
+        "numerics": "charted vitals in icu/chartevents with valueuom"
+      },
+      "has": {
+        "hr": true,
+        "spo2": true,
+        "resp_rate": true,
+        "temperature": true,
+        "blood_pressure": true,
+        "waveforms": false
+      },
+      "status": "PREPARED",
+      "pilot": {
+        "done": true,
+        "records": "patients, admissions, icustays, d_items, chartevents, demo_subject_id",
+        "manifest": "data/manifests/mimic_iv_demo.json"
+      },
+      "unknowns": [],
+      "restrictions": [
+        "ODbL share-alike applies to derived databases we publish"
+      ],
+      "use_in_project": "Schema practice for MIMIC-style charted vitals; unit-handling tests.",
+      "last_checked": "2026-12-10"
+    },
+    {
+      "id": "eicu_crd",
+      "name": "eICU Collaborative Research Database",
+      "version": "2.0",
+      "category": "icu_ehr",
+      "population": "patients",
+      "setting": "208 US hospitals, 2014-2015",
+      "access": "credentialed",
+      "licence": {
+        "name": "PhysioNet Credentialed Health Data License 1.5.0",
+        "verified": true,
+        "source": "https://physionet.org/content/eicu-crd/"
+      },
+      "official_urls": [
+        "https://physionet.org/content/eicu-crd/2.0/"
+      ],
+      "doi": "10.13026/C2WM1R",
+      "size": {
+        "value": "UNKNOWN",
+        "verified": false
+      },
+      "subjects": ">200,000 unit stays",
+      "signals": {
+        "numerics": "vitalPeriodic 5-min medians; vitalAperiodic NIBP"
+      },
+      "has": {
+        "hr": true,
+        "spo2": true,
+        "resp_rate": true,
+        "temperature": true,
+        "blood_pressure": true,
+        "waveforms": false
+      },
+      "status": "RESTRICTED",
+      "pilot": {
+        "done": false,
+        "reason": "Credentialed access."
+      },
+      "unknowns": [
+        "Total download size"
+      ],
+      "restrictions": [
+        "Same credentialing/DUA rules as MIMIC-IV"
+      ],
+      "use_in_project": "Not for the hackathon. Use the open demo.",
+      "last_checked": "2026-12-10"
+    },
+    {
+      "id": "eicu_crd_demo",
+      "name": "eICU Collaborative Research Database Demo",
+      "version": "2.0.1",
+      "category": "icu_ehr",
+      "population": "patients",
+      "setting": "20 US hospitals (subset)",
+      "access": "open",
+      "licence": {
+        "name": "ODbL 1.0",
+        "verified": true,
+        "source": "https://www.physionet.org/content/eicu-crd-demo/2.0.1/"
+      },
+      "official_urls": [
+        "https://physionet.org/content/eicu-crd-demo/2.0.1/"
+      ],
+      "doi": "10.13026/4mxk-na84",
+      "size": {
+        "value": "130.6 MB uncompressed",
+        "verified": true
+      },
+      "subjects": ">2,500 unit stays",
+      "signals": {
+        "numerics": "vitalPeriodic (5-minute medians: heartrate, sao2, respiration, temperature, systemic BP...), vitalAperiodic (NIBP)"
+      },
+      "has": {
+        "hr": true,
+        "spo2": true,
+        "resp_rate": true,
+        "temperature": true,
+        "blood_pressure": true,
+        "waveforms": false
+      },
+      "status": "PREPARED",
+      "pilot": {
+        "done": true,
+        "records": "patient, vitalPeriodic, vitalAperiodic",
+        "manifest": "data/manifests/eicu_crd_demo.json"
+      },
+      "unknowns": [],
+      "restrictions": [
+        "ODbL share-alike for derived databases",
+        "Temperature only when a rectal/intravascular probe was interfaced"
+      ],
+      "use_in_project": "5-minute ICU vital trends incl. BP for derived parameters (PP, MAP, SI, MSI).",
+      "last_checked": "2026-12-10"
+    },
+    {
+      "id": "barcelona_sicu",
+      "name": "Continuous high-density physiological signals from a surgical ICU at Hospital Clinic de Barcelona",
+      "version": "1.0.0",
+      "category": "icu_monitor",
+      "population": "patients",
+      "setting": "13-bed surgical ICU, Hospital Clinic de Barcelona",
+      "access": "open",
+      "licence": {
+        "name": "CC BY 4.0",
+        "verified": true,
+        "source": "https://physionet.org/content/barcelona-sicu-signals/"
+      },
+      "official_urls": [
+        "https://physionet.org/content/barcelona-sicu-signals/"
+      ],
+      "doi": "10.13026/hgz9-s056",
+      "size": {
+        "value": "about 80 GB",
+        "verified": false
+      },
+      "subjects": "4,349 files (estimated 200-300 episodes)",
+      "signals": {
+        "numerics": "1 Hz HR, SpO2, RR; temperature in only ~2% of recordings",
+        "waveforms": "ECG 500 Hz; PPG and ABP 125 Hz"
+      },
+      "has": {
+        "hr": true,
+        "spo2": true,
+        "resp_rate": true,
+        "temperature": "rare",
+        "blood_pressure": true,
+        "waveforms": true
+      },
+      "status": "LICENSE_VERIFIED",
+      "pilot": {
+        "done": false,
+        "reason": ".vital format needs the vitaldb reader; file sizes per record not checked."
+      },
+      "unknowns": [
+        "Per-file sizes",
+        "Minor internal inconsistencies on the page (temperature, size)"
+      ],
+      "restrictions": [
+        "New release (Oct 2026): re-check page before use"
+      ],
+      "use_in_project": "Future 1 Hz ICU replay source.",
+      "last_checked": "2026-12-10"
+    },
+    {
+      "id": "uq_vital_signs",
+      "name": "University of Queensland Vital Signs Dataset",
+      "version": "UNKNOWN",
+      "category": "perioperative_monitor",
+      "population": "patients",
+      "setting": "Anaesthesia, Royal Adelaide Hospital",
+      "access": "open",
+      "licence": {
+        "name": "CC BY-NC 3.0",
+        "verified": true,
+        "source": "https://outbox.eait.uq.edu.au/uqdliu3/uqvitalsignsdataset/index.html",
+        "note": "Non-commercial"
+      },
+      "official_urls": [
+        "https://outbox.eait.uq.edu.au/uqdliu3/uqvitalsignsdataset/index.html"
+      ],
+      "doi": "UNKNOWN",
+      "size": {
+        "value": "about 1.1 GB zip (5.5 GB unpacked)",
+        "verified": false
+      },
+      "subjects": "32 cases",
+      "signals": {
+        "numerics": "1 s trend CSV",
+        "waveforms": "full-resolution files"
+      },
+      "has": {
+        "hr": true,
+        "spo2": true,
+        "resp_rate": "UNKNOWN",
+        "temperature": "UNKNOWN",
+        "blood_pressure": true,
+        "waveforms": true
+      },
+      "status": "LICENSE_VERIFIED",
+      "pilot": {
+        "done": false,
+        "reason": "Single zip > 500 MB; needs approval."
+      },
+      "unknowns": [
+        "Whether temperature is included",
+        "Whether a prize hackathon counts as commercial use",
+        "Version"
+      ],
+      "restrictions": [
+        "Non-commercial only"
+      ],
+      "use_in_project": "Backup perioperative source.",
+      "last_checked": "2026-12-10"
+    },
+    {
+      "id": "capnobase_tbme",
+      "name": "CapnoBase IEEE TBME Respiratory Rate Benchmark",
+      "version": "UNKNOWN",
+      "category": "respiratory_benchmark",
+      "population": "patients",
+      "setting": "Elective surgery / anaesthesia (29 children, 13 adults)",
+      "access": "open",
+      "licence": {
+        "name": "UNKNOWN",
+        "verified": false,
+        "source": "https://open.library.ubc.ca/collections/researchdata/items/1.0395424",
+        "note": "Licence field could not be read: UBC page returned an access-block notice on 2026-12-10."
+      },
+      "official_urls": [
+        "https://borealisdata.ca/dataverse/capnobase",
+        "https://open.library.ubc.ca/collections/researchdata/items/1.0395424"
+      ],
+      "doi": "UNKNOWN",
+      "size": {
+        "value": "UNKNOWN",
+        "verified": false
+      },
+      "subjects": "42 cases x 8 min",
+      "signals": {
+        "waveforms": "CO2, PPG, ECG at 300 Hz with expert labels"
+      },
+      "has": {
+        "hr": "UNKNOWN",
+        "spo2": "UNKNOWN",
+        "resp_rate": true,
+        "temperature": false,
+        "blood_pressure": false,
+        "waveforms": true
+      },
+      "status": "NEEDS_FURTHER_RESEARCH",
+      "pilot": {
+        "done": false,
+        "reason": "Licence unverified."
+      },
+      "unknowns": [
+        "Licence",
+        "Numeric HR/SpO2 tracks",
+        "Size"
+      ],
+      "restrictions": [
+        "Publisher: benchmark only - should not be used to train or tune algorithms"
+      ],
+      "use_in_project": "Only as an evaluation benchmark for RR-from-PPG, if ever.",
+      "last_checked": "2026-12-10"
+    },
+    {
+      "id": "apnea_ecg",
+      "name": "Apnea-ECG Database",
+      "version": "1.0.0",
+      "category": "sleep",
+      "population": "patients",
+      "setting": "Sleep laboratory recordings (PhysioNet/CinC Challenge 2000)",
+      "access": "open",
+      "licence": {
+        "name": "ODC-By 1.0",
+        "verified": true,
+        "source": "https://registry.opendata.aws/apnea-ecg/",
+        "note": "AWS Open Data Registry entry managed by PhysioNet"
+      },
+      "official_urls": [
+        "https://physionet.org/content/apnea-ecg/1.0.0/"
+      ],
+      "doi": "10.13026/C23W2R",
+      "size": {
+        "value": "583 MB (archive listing)",
+        "verified": true
+      },
+      "subjects": "70 recordings (35 learning, 35 test), ~7-10 h each",
+      "signals": {
+        "waveforms": "ECG 100 Hz; 8 records add Resp C, Resp A, Resp N, SpO2 (*r records)",
+        "annotations": "per-minute apnea labels (learning set only)"
+      },
+      "has": {
+        "hr": "derivable from ECG",
+        "spo2": "8 records",
+        "resp_rate": "derivable (8 records)",
+        "temperature": false,
+        "blood_pressure": false,
+        "waveforms": true
+      },
+      "status": "PREPARED",
+      "pilot": {
+        "done": true,
+        "records": "a01, a01r",
+        "manifest": "data/manifests/apnea_ecg.json"
+      },
+      "unknowns": [],
+      "restrictions": [],
+      "use_in_project": "Overnight SpO2 + respiration demo; sleep-apnoea scenario research.",
+      "last_checked": "2026-12-10"
+    },
+    {
+      "id": "mitbih_arrhythmia",
+      "name": "MIT-BIH Arrhythmia Database",
+      "version": "1.0.0",
+      "category": "ecg_arrhythmia",
+      "population": "patients",
+      "setting": "BIH Arrhythmia Laboratory, 1975-1979",
+      "access": "open",
+      "licence": {
+        "name": "ODC-By 1.0",
+        "verified": true,
+        "source": "https://registry.opendata.aws/mitdb/"
+      },
+      "official_urls": [
+        "https://physionet.org/content/mitdb/1.0.0/"
+      ],
+      "doi": "10.13026/C2F305",
+      "size": {
+        "value": "about 1.9 MB .dat per record (48 records)",
+        "verified": true
+      },
+      "subjects": "48 half-hour two-channel recordings, 47 subjects",
+      "signals": {
+        "waveforms": "2-lead ambulatory ECG 360 Hz, 11-bit, 10 mV range",
+        "annotations": "~110,000 beat labels"
+      },
+      "has": {
+        "hr": "derivable from ECG",
+        "spo2": false,
+        "resp_rate": false,
+        "temperature": false,
+        "blood_pressure": false,
+        "waveforms": true
+      },
+      "status": "PREPARED",
+      "pilot": {
+        "done": true,
+        "records": "100, 101, 103",
+        "manifest": "data/manifests/mitbih_arrhythmia.json"
+      },
+      "unknowns": [],
+      "restrictions": [],
+      "use_in_project": "ECG waveform/arrhythmia display; the only pilot suitable for beat-level work (HRV still out of scope).",
+      "last_checked": "2026-12-10"
+    },
+    {
+      "id": "ptbxl",
+      "name": "PTB-XL, a large publicly available electrocardiography dataset",
+      "version": "1.0.3",
+      "category": "ecg_12lead",
+      "population": "patients",
+      "setting": "Schiller devices, 1989-1996",
+      "access": "open",
+      "licence": {
+        "name": "CC BY 4.0",
+        "verified": true,
+        "source": "https://physionet.org/content/ptb-xl/1.0.3/"
+      },
+      "official_urls": [
+        "https://physionet.org/content/ptb-xl/1.0.3/"
+      ],
+      "doi": "10.13026/kfzx-aw45",
+      "size": {
+        "value": "UNKNOWN",
+        "verified": false
+      },
+      "subjects": "21,799 10-s 12-lead ECGs from 18,869 patients",
+      "signals": {
+        "waveforms": "12-lead ECG at 100 Hz (records100) and 500 Hz (records500)",
+        "labels": "SCP-ECG statements by up to two cardiologists"
+      },
+      "has": {
+        "hr": "derivable",
+        "spo2": false,
+        "resp_rate": false,
+        "temperature": false,
+        "blood_pressure": false,
+        "waveforms": true
+      },
+      "status": "PREPARED",
+      "pilot": {
+        "done": true,
+        "records": "database CSV, scp_statements, 3 records at 100 Hz",
+        "manifest": "data/manifests/ptbxl.json"
+      },
+      "unknowns": [
+        "Total size"
+      ],
+      "restrictions": [],
+      "use_in_project": "12-lead ECG snapshot display; diagnostic-label research only.",
+      "last_checked": "2026-12-10"
+    },
+    {
+      "id": "wesad",
+      "name": "WESAD: Wearable Stress and Affect Detection",
+      "version": "UNKNOWN",
+      "category": "wearable_lab",
+      "population": "healthy_volunteers",
+      "setting": "Laboratory stress/affect protocol",
+      "access": "open",
+      "licence": {
+        "name": "Custom terms: scientific, non-commercial use with credit",
+        "verified": true,
+        "source": "https://ubi29.informatik.uni-siegen.de/usi/data_wesad.html"
+      },
+      "official_urls": [
+        "https://ubi29.informatik.uni-siegen.de/usi/data_wesad.html",
+        "https://archive.ics.uci.edu/dataset/465/wesad+wearable+stress+and+affect+detection"
+      ],
+      "doi": "UNKNOWN",
+      "size": {
+        "value": "2.5 GB zip",
+        "verified": true
+      },
+      "subjects": "15",
+      "signals": {
+        "waveforms": "Chest RespiBAN 700 Hz (ECG, EDA, EMG, resp, temp, acc); wrist E4 BVP 64 Hz, EDA 4 Hz, temp 4 Hz, acc 32 Hz"
+      },
+      "has": {
+        "hr": "derivable",
+        "spo2": false,
+        "resp_rate": "derivable",
+        "temperature": "skin",
+        "blood_pressure": false,
+        "waveforms": true
+      },
+      "status": "LICENSE_VERIFIED",
+      "pilot": {
+        "done": false,
+        "reason": "Single 2.5 GB zip exceeds the 500 MB pilot cap; needs approval."
+      },
+      "unknowns": [
+        "Version number"
+      ],
+      "restrictions": [
+        "Non-commercial",
+        "Healthy volunteers: NOT patient data; never present as clinical"
+      ],
+      "use_in_project": "Wearable/skin-temperature behaviour only; not deterioration modelling.",
+      "last_checked": "2026-12-10"
+    },
+    {
+      "id": "ppg_dalia",
+      "name": "PPG-DaLiA",
+      "version": "UNKNOWN",
+      "category": "wearable_daily_life",
+      "population": "healthy_volunteers",
+      "setting": "Daily-life activities",
+      "access": "open",
+      "licence": {
+        "name": "CC BY 4.0",
+        "verified": true,
+        "source": "https://archive.ics.uci.edu/dataset/495/ppg+dalia"
+      },
+      "official_urls": [
+        "https://archive.ics.uci.edu/dataset/495/ppg+dalia"
+      ],
+      "doi": "10.24432/C53890",
+      "size": {
+        "value": "2.7 GB data.zip",
+        "verified": true
+      },
+      "subjects": "15",
+      "signals": {
+        "waveforms": "Chest RespiBAN ECG/resp/acc 700 Hz; wrist E4 BVP 64 Hz, EDA 4 Hz, temp 4 Hz, acc 32 Hz"
+      },
+      "has": {
+        "hr": "ECG-derived reference",
+        "spo2": false,
+        "resp_rate": "derivable",
+        "temperature": "skin",
+        "blood_pressure": false,
+        "waveforms": true
+      },
+      "status": "LICENSE_VERIFIED",
+      "pilot": {
+        "done": false,
+        "reason": "Single 2.7 GB zip exceeds the 500 MB pilot cap; needs approval."
+      },
+      "unknowns": [
+        "Version number",
+        "Total recording duration (page lists instances without units)"
+      ],
+      "restrictions": [
+        "Healthy volunteers: NOT patient data"
+      ],
+      "use_in_project": "PPG motion-artefact research for the ESP32 wearable.",
+      "last_checked": "2026-12-10"
+    }
+  ]
+}

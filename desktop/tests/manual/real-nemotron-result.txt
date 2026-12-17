@@ -1,0 +1,35 @@
+Engineering demonstration. The model describes synthetic test data. Its text can be wrong and is never a diagnosis, triage or treatment advice.
+Local model
+Completed
+
+Analysis finished. Check again any time.
+
+Stream to analyse
+Engine Live
+Browser Preview
+Analyse last 60 s
+Check connection
+
+Only a bounded numeric summary (first, last, min, max, mean and trend per measurement) is sent to Nemotron on this computer through the app. Nothing is sent to the internet. On a laptop CPU an analysis takes about 30–60 s; you can switch pages meanwhile.
+
+Observed values
+Engine Live (synthetic Engine telemetry) · 60 s window
+Measurement	First	Last	Min	Max	Trend
+Heart rate	81	83	80	84	rose
+SpO₂	97	97	96	97	unchanged
+Temperature	36.5	36.4	36.4	36.5	fell
+Respiratory rate	16	16	14	17	unchanged
+AI interpretation · Nemotron 3 Nano 4B (local)
+59.0 s · 621 prompt / 149 output tokens
+SUMMARY
+
+heart_rate rose from 81 to 83 bpm, spo2 unchanged at 97%, temperature fell from 36.5 to 36.4 degC, resp_rate unchanged at 16 breaths/min.
+
+OBSERVATIONS
+heart_rate rose from 81 to 83 bpm
+spo2 unchanged at 97%
+temperature fell from 36.5 to 36.4 degC
+resp_rate unchanged at 16 breaths/min
+Numerical consistency check passed. Every trend word the model used matches the observed values.
+DATA LIMITATIONS
+values are synthetic (simulated), not measured from a patient or sensor

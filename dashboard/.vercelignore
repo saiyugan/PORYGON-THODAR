@@ -1,0 +1,11 @@
+# Only the static dashboard files are published to Vercel.
+# Tests, notes, local secrets and Python caches stay on this computer.
+tests/
+README.md
+__pycache__/
+*.py
+*.log
+.env
+.env.*
+.gitignore
+.vercel/

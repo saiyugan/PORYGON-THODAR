@@ -1,0 +1,27 @@
+{
+  "dataset_id": "isic2016_task1",
+  "size": 192,
+  "mode": "RGB",
+  "mask_mode": "single",
+  "images_count": 1279,
+  "split_counts": {
+    "excluded": {
+      "(segmentation)": 3
+    },
+    "test": {
+      "(segmentation)": 376
+    },
+    "train": {
+      "(segmentation)": 766
+    },
+    "val": {
+      "(segmentation)": 134
+    }
+  },
+  "split_groups_count": {
+    "train": 766,
+    "val": 134,
+    "test": 376
+  },
+  "split_rule": "official ISIC train/test; 15 % of training images held out as validation (seed 2026); official test images that duplicate a training image are excluded from test"
+}

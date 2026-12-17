@@ -1,0 +1,27 @@
+{
+  "dataset_id": "cxr_tb",
+  "size": 224,
+  "mode": "L",
+  "mask_mode": null,
+  "images_count": 800,
+  "split_counts": {
+    "test": {
+      "normal": 58,
+      "tuberculosis": 56
+    },
+    "train": {
+      "normal": 290,
+      "tuberculosis": 282
+    },
+    "val": {
+      "normal": 58,
+      "tuberculosis": 56
+    }
+  },
+  "split_groups_count": {
+    "train": 572,
+    "val": 114,
+    "test": 114
+  },
+  "split_rule": "group-aware stratified (StratifiedGroupKFold, seed 2026); near-duplicate pixel hashes share a group"
+}

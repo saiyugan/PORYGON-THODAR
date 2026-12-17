@@ -1,0 +1,64 @@
+{
+  "dataset_id": "vitaldb",
+  "source": "https://api.vitaldb.net/trks (official VitalDB API)",
+  "generated_at_utc": "2026-12-10T07:54:07Z",
+  "cases_total": 6388,
+  "cases_with_any_track": 6388,
+  "cases_with_track_group": {
+    "hr": 6387,
+    "spo2": 6386,
+    "temp": 5917,
+    "rr": 6356,
+    "nibp_sbp": 5751,
+    "nibp_dbp": 5751,
+    "nibp_mbp": 5763,
+    "art_sbp": 3725,
+    "art_dbp": 3725,
+    "art_mbp": 3724,
+    "fio2": 6361
+  },
+  "cases_with_hr_spo2_temp_rr": 5912,
+  "cases_with_hr_spo2_temp_rr_and_nibp": 5355,
+  "cases_with_all_above_and_arterial_line": 3035,
+  "cases_with_fio2_track": 6361,
+  "track_names_used": {
+    "hr": [
+      "Solar8000/HR"
+    ],
+    "spo2": [
+      "Solar8000/PLETH_SPO2"
+    ],
+    "temp": [
+      "Solar8000/BT"
+    ],
+    "rr": [
+      "Solar8000/RR_CO2",
+      "Solar8000/RR",
+      "Primus/RR_CO2",
+      "Solar8000/VENT_RR"
+    ],
+    "nibp_sbp": [
+      "Solar8000/NIBP_SBP"
+    ],
+    "nibp_dbp": [
+      "Solar8000/NIBP_DBP"
+    ],
+    "nibp_mbp": [
+      "Solar8000/NIBP_MBP"
+    ],
+    "art_sbp": [
+      "Solar8000/ART_SBP"
+    ],
+    "art_dbp": [
+      "Solar8000/ART_DBP"
+    ],
+    "art_mbp": [
+      "Solar8000/ART_MBP"
+    ],
+    "fio2": [
+      "Primus/FIO2",
+      "Solar8000/FIO2"
+    ]
+  },
+  "note": "Metadata only (track presence per case). Presence does not guarantee coverage over the whole case."
+}

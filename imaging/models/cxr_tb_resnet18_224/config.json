@@ -1,0 +1,24 @@
+{
+  "model": "cxr_tb_resnet18_224",
+  "architecture": "torchvision resnet18, ImageNet weights, new linear head",
+  "dataset": "cxr_tb",
+  "size": 224,
+  "mode": "L",
+  "epochs_max": 15,
+  "batch": 24,
+  "lr": 0.0003,
+  "optimizer": "AdamW wd 1e-4, cosine schedule",
+  "loss": "class-weighted cross-entropy",
+  "class_weights": [
+    0.9862068891525269,
+    1.0141843557357788
+  ],
+  "augmentation": "Compose(\n      RandomAffine(degrees=[-7.0, 7.0], translate=(0.05, 0.05), scale=(0.93, 1.07), interpolation=nearest, fill=0)\n      ColorJitter(brightness=(0.85, 1.15), contrast=(0.85, 1.15))\n)",
+  "seed": 2026,
+  "device": "cpu",
+  "torch": "2.15.0+cpu",
+  "python": "3.12.10",
+  "threads": 10,
+  "train_minutes": 6.5,
+  "weights_local_path": "~\\khacks-data\\imaging_processed\\models\\cxr_tb_resnet18_224"
+}

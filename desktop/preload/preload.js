@@ -1,0 +1,54 @@
+"use strict";
+/**
+ * The ONLY bridge between the sandboxed pages and the main process.
+ * Exposes a fixed set of functions; no raw ipcRenderer, no Node APIs.
+ * Arguments are validated again in main/validate.js.
+ */
+const { contextBridge, ipcRenderer } = require("electron");
+
+const listeners = new Map();
+function on(channel, allowed) {
+  return (fn) => {
+    if (!allowed.includes(channel) || typeof fn !== "function") return () => {};
+    const wrapped = (_event, payload) => fn(payload);
+    ipcRenderer.on(channel, wrapped);
+    listeners.set(fn, wrapped);
+    return () => ipcRenderer.removeListener(channel, wrapped);
+  };
+}
+const EVENTS = ["prefs:changed", "unity:changed", "theme:system"];
+
+contextBridge.exposeInMainWorld("khacks", Object.freeze({
+  desktop: true,
+  prefs: Object.freeze({
+    get: () => ipcRenderer.invoke("prefs:get"),
+    set: (patch) => ipcRenderer.invoke("prefs:set", patch),
+    reset: () => ipcRenderer.invoke("prefs:reset"),
+    onChange: on("prefs:changed", EVENTS),
+  }),
+  windows: Object.freeze({
+    openLab: () => ipcRenderer.invoke("win:open", "lab"),
+    openUnity: () => ipcRenderer.invoke("win:open", "unity"),
+  }),
+  nemotron: Object.freeze({
+    request: (req) => ipcRenderer.invoke("nemotron:request", req),
+    cancel: (id) => ipcRenderer.invoke("nemotron:cancel", id),
+  }),
+  unity: Object.freeze({
+    status: () => ipcRenderer.invoke("unity:status"),
+    launch: () => ipcRenderer.invoke("unity:launch"),
+    stop: () => ipcRenderer.invoke("unity:stop"),
+    chooseFolder: () => ipcRenderer.invoke("unity:chooseFolder"),
+    onChange: on("unity:changed", EVENTS),
+  }),
+  imaging: Object.freeze({
+    list: () => ipcRenderer.invoke("imaging:list"),
+    load: (name) => ipcRenderer.invoke("imaging:load", name),
+    chooseFolder: () => ipcRenderer.invoke("imaging:chooseFolder"),
+  }),
+  system: Object.freeze({
+    info: () => ipcRenderer.invoke("app:info"),
+    diagnostics: () => ipcRenderer.invoke("diag:get"),
+    onThemeChange: on("theme:system", EVENTS),
+  }),
+}));

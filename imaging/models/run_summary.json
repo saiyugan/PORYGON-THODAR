@@ -1,0 +1,20 @@
+{
+  "pad_cls": {
+    "status": "COMPLETED",
+    "minutes": 26.9,
+    "at": "2026-12-10 16:03",
+    "log": "~/khacks-data/logs/baselines_pad_cls.log"
+  },
+  "cxr_tb_cls": {
+    "status": "COMPLETED",
+    "minutes": 10.9,
+    "at": "2026-12-10 16:14",
+    "log": "~/khacks-data/logs/baselines_cxr_tb_cls.log"
+  },
+  "isic_seg": {
+    "status": "COMPLETED",
+    "minutes": 63.8,
+    "at": "2026-12-10 17:17",
+    "log": "~/khacks-data/logs/baselines_isic_seg.log"
+  }
+}

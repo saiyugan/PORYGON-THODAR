@@ -1,0 +1,288 @@
+{
+  "schema": "khacks-qc-aggregate/2",
+  "dataset_id": "eicu_crd_demo",
+  "generated_at_utc": "2026-12-10T01:00:37+00:00",
+  "manifest_check": {
+    "manifest": "data/manifests/eicu_crd_demo.json",
+    "files_count": 4,
+    "matched_count": 4,
+    "mismatched_or_missing_count": 0,
+    "all_hashes_match": true,
+    "official_checksum_files_count": 4,
+    "local_hash_only_files_count": 0,
+    "version": "2.0.1",
+    "licence": "ODbL 1.0",
+    "licence_status": "see data/dataset_registry.json",
+    "total_bytes": 22173656
+  },
+  "qc": {
+    "kind": "csv.gz",
+    "units_source": "eICU-CRD documentation (column names); not carried in files",
+    "patient_table": {
+      "rows_count": 2520,
+      "columns_count": 29,
+      "hospitals_count": 186
+    },
+    "vitalPeriodic": {
+      "rows_count": 1634960,
+      "unit_stays_count": 2375,
+      "columns_count": 19,
+      "offset_step_minutes_top5": [
+        [
+          5,
+          1628400
+        ],
+        [
+          10,
+          1266
+        ],
+        [
+          15,
+          635
+        ],
+        [
+          20,
+          395
+        ],
+        [
+          25,
+          262
+        ]
+      ],
+      "variables": {
+        "temperature": {
+          "rows": 1634960,
+          "present": 112820,
+          "missing_fraction": 0.931,
+          "non_numeric": 0,
+          "min": 0.5,
+          "max": 103.0,
+          "mean": 38.678
+        },
+        "sao2": {
+          "rows": 1634960,
+          "present": 1441700,
+          "missing_fraction": 0.1182,
+          "non_numeric": 0,
+          "min": 0.0,
+          "max": 100.0,
+          "mean": 96.4552
+        },
+        "heartrate": {
+          "rows": 1634960,
+          "present": 1627894,
+          "missing_fraction": 0.0043,
+          "non_numeric": 0,
+          "min": 0.0,
+          "max": 257.0,
+          "mean": 85.4643
+        },
+        "respiration": {
+          "rows": 1634960,
+          "present": 1381351,
+          "missing_fraction": 0.1551,
+          "non_numeric": 0,
+          "min": 0.0,
+          "max": 188.0,
+          "mean": 20.1189
+        },
+        "cvp": {
+          "rows": 1634960,
+          "present": 202284,
+          "missing_fraction": 0.8763,
+          "non_numeric": 0,
+          "min": -50.0,
+          "max": 400.0,
+          "mean": 36.5304
+        },
+        "etco2": {
+          "rows": 1634960,
+          "present": 72780,
+          "missing_fraction": 0.9555,
+          "non_numeric": 0,
+          "min": 0.0,
+          "max": 194.0,
+          "mean": 29.4644
+        },
+        "systemicsystolic": {
+          "rows": 1634960,
+          "present": 226475,
+          "missing_fraction": 0.8615,
+          "non_numeric": 0,
+          "min": -44.0,
+          "max": 349.0,
+          "mean": 124.2768
+        },
+        "systemicdiastolic": {
+          "rows": 1634960,
+          "present": 226471,
+          "missing_fraction": 0.8615,
+          "non_numeric": 0,
+          "min": -76.0,
+          "max": 344.0,
+          "mean": 59.3388
+        },
+        "systemicmean": {
+          "rows": 1634960,
+          "present": 228400,
+          "missing_fraction": 0.8603,
+          "non_numeric": 0,
+          "min": -45.0,
+          "max": 353.0,
+          "mean": 80.989
+        },
+        "pasystolic": {
+          "rows": 1634960,
+          "present": 32083,
+          "missing_fraction": 0.9804,
+          "non_numeric": 0,
+          "min": -1.0,
+          "max": 316.0,
+          "mean": 37.0892
+        },
+        "padiastolic": {
+          "rows": 1634960,
+          "present": 32080,
+          "missing_fraction": 0.9804,
+          "non_numeric": 0,
+          "min": -7.0,
+          "max": 316.0,
+          "mean": 18.766
+        },
+        "pamean": {
+          "rows": 1634960,
+          "present": 32632,
+          "missing_fraction": 0.98,
+          "non_numeric": 0,
+          "min": -6.0,
+          "max": 316.0,
+          "mean": 26.2032
+        },
+        "st1": {
+          "rows": 1634960,
+          "present": 613267,
+          "missing_fraction": 0.6249,
+          "non_numeric": 0,
+          "min": -12.75,
+          "max": 520.0,
+          "mean": 1.5411
+        },
+        "st2": {
+          "rows": 1634960,
+          "present": 656963,
+          "missing_fraction": 0.5982,
+          "non_numeric": 0,
+          "min": -12.0,
+          "max": 1190.0,
+          "mean": 2.9905
+        },
+        "st3": {
+          "rows": 1634960,
+          "present": 596372,
+          "missing_fraction": 0.6352,
+          "non_numeric": 0,
+          "min": -12.6,
+          "max": 1200.0,
+          "mean": 3.1208
+        },
+        "icp": {
+          "rows": 1634960,
+          "present": 13193,
+          "missing_fraction": 0.9919,
+          "non_numeric": 0,
+          "min": -23.0,
+          "max": 276.0,
+          "mean": 7.4169
+        }
+      }
+    },
+    "vitalAperiodic": {
+      "rows_count": 274088,
+      "columns_count": 13,
+      "identifier_columns_omitted_count": 2,
+      "variables": {
+        "observationoffset": {
+          "rows": 274088,
+          "present": 274088,
+          "missing_fraction": 0.0
+        },
+        "noninvasivesystolic": {
+          "rows": 274088,
+          "present": 241808,
+          "missing_fraction": 0.1178,
+          "non_numeric": 0,
+          "min": 0.0,
+          "max": 269.0,
+          "mean": 120.8485
+        },
+        "noninvasivediastolic": {
+          "rows": 274088,
+          "present": 241823,
+          "missing_fraction": 0.1177,
+          "non_numeric": 0,
+          "min": 0.0,
+          "max": 244.0,
+          "mean": 65.288
+        },
+        "noninvasivemean": {
+          "rows": 274088,
+          "present": 243178,
+          "missing_fraction": 0.1128,
+          "non_numeric": 0,
+          "min": 0.0,
+          "max": 248.0,
+          "mean": 81.1047
+        },
+        "paop": {
+          "rows": 274088,
+          "present": 169,
+          "missing_fraction": 0.9994
+        },
+        "cardiacoutput": {
+          "rows": 274088,
+          "present": 14235,
+          "missing_fraction": 0.9481,
+          "non_numeric": 0,
+          "min": 0.0,
+          "max": 13.4,
+          "mean": 1.1219
+        },
+        "cardiacinput": {
+          "rows": 274088,
+          "present": 11865,
+          "missing_fraction": 0.9567,
+          "non_numeric": 0,
+          "min": 0.0,
+          "max": 4.97,
+          "mean": 0.0859
+        },
+        "svr": {
+          "rows": 274088,
+          "present": 17789,
+          "missing_fraction": 0.9351
+        },
+        "svri": {
+          "rows": 274088,
+          "present": 3440,
+          "missing_fraction": 0.9874
+        },
+        "pvr": {
+          "rows": 274088,
+          "present": 169,
+          "missing_fraction": 0.9994
+        },
+        "pvri": {
+          "rows": 274088,
+          "present": 168,
+          "missing_fraction": 0.9994
+        }
+      }
+    }
+  },
+  "flags": [
+    "vitalPeriodic temperature has values above 45 (likely Fahrenheit entries) and below 25 (artefacts). Convert/clean before use.",
+    "vitalPeriodic systemicsystolic has negative values (arterial-line artefacts). Apply plausibility limits.",
+    "vitalPeriodic systemicdiastolic has negative values (arterial-line artefacts). Apply plausibility limits.",
+    "vitalPeriodic systemicmean has negative values (arterial-line artefacts). Apply plausibility limits."
+  ]
+}

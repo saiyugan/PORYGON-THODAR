@@ -1,0 +1,17 @@
+{
+  "model": "isic2016_task1_unet_192",
+  "architecture": "U-Net, 4 levels, 16 base channels, from scratch",
+  "size": 192,
+  "mode": "RGB",
+  "loss": "BCE + soft Dice",
+  "optimizer": "Adam",
+  "lr": 0.001,
+  "batch": 8,
+  "augmentation": "random shift +-8 px + flips",
+  "seed": 2026,
+  "device": "cpu",
+  "torch": "2.15.0+cpu",
+  "python": "3.12.10",
+  "train_minutes": 61.3,
+  "finalized_from_checkpoint": false
+}

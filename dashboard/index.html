@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>K! Hacks Telemetry Dashboard v0.2</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="titles">
+      <h1>K! Hacks Telemetry Dashboard</h1>
+      <p class="subtitle">v0.2 &middot; read-only viewer for Engine telemetry (schema 0.1)</p>
+    </div>
+    <nav class="toolbar" aria-label="Tools">
+      <button type="button" class="tool-button" id="open-lab" aria-haspopup="dialog" aria-controls="lab">Simulation</button>
+      <button type="button" class="tool-button" id="open-ai" aria-haspopup="dialog" aria-controls="lab">
+        Nemotron AI <span class="ai-chip" id="ai-chip" data-state="unknown">not checked</span>
+      </button>
+    </nav>
+    <div class="status" id="status" data-state="connecting" role="status" aria-live="polite">
+      <span class="status-dot" aria-hidden="true"></span>
+      <div class="status-text">
+        <span class="status-label" id="status-label">Connecting</span>
+        <span class="status-detail" id="status-detail">Opening connection&hellip;</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <p class="stream-label" id="stream-label">Main view shows: <strong>Engine Live</strong> (WebSocket <span id="stream-url">&mdash;</span>). Browser previews stay inside the Simulation Lab.</p>
+
+    <section class="lna-help" id="lna-help" hidden>
+      <strong>Using the online (Vercel) version?</strong>
+      <span>This page connects to the Engine and Nemotron on <em>this</em> computer. Chrome asks once whether the site may reach apps on your device (Local Network Access). Choose <strong>Allow</strong>. If you chose Block: click the site-settings icon to the left of the address bar, set <strong>Loopback network</strong> (or Local network access) to <strong>Allow</strong>, then reload.
+      Current permission: <code id="lna-state">unknown</code>.</span>
+    </section>
+
+    <section class="source-banner" id="source-banner" data-kind="unknown">
+      <strong id="source-title">Waiting for data</strong>
+      <span id="source-text">The data source will be shown here once the first message arrives.</span>
+    </section>
+
+    <section class="cards" aria-label="Latest measurements">
+      <article class="card" data-key="heart_rate">
+        <h2 class="card-label">Heart rate</h2>
+        <p class="card-reading"><span class="card-value">&mdash;</span> <span class="card-unit"></span></p>
+        <p class="card-meta">
+          <span class="tag" data-field="source">source: &mdash;</span>
+          <span class="tag" data-field="quality">quality: &mdash;</span>
+        </p>
+        <p class="card-note"></p>
+      </article>
+      <article class="card" data-key="spo2">
+        <h2 class="card-label">SpO<sub>2</sub></h2>
+        <p class="card-reading"><span class="card-value">&mdash;</span> <span class="card-unit"></span></p>
+        <p class="card-meta">
+          <span class="tag" data-field="source">source: &mdash;</span>
+          <span class="tag" data-field="quality">quality: &mdash;</span>
+        </p>
+        <p class="card-note"></p>
+      </article>
+      <article class="card" data-key="temperature">
+        <h2 class="card-label">Temperature</h2>
+        <p class="card-reading"><span class="card-value">&mdash;</span> <span class="card-unit"></span></p>
+        <p class="card-meta">
+          <span class="tag" data-field="source">source: &mdash;</span>
+          <span class="tag" data-field="quality">quality: &mdash;</span>
+        </p>
+        <p class="card-note"></p>
+      </article>
+      <article class="card" data-key="resp_rate">
+        <h2 class="card-label">Respiratory rate</h2>
+        <p class="card-reading"><span class="card-value">&mdash;</span> <span class="card-unit"></span></p>
+        <p class="card-meta">
+          <span class="tag" data-field="source">source: &mdash;</span>
+          <span class="tag" data-field="quality">quality: &mdash;</span>
+        </p>
+        <p class="card-note"></p>
+      </article>
+    </section>
+
+    <section class="charts" aria-label="Last 60 seconds">
+      <figure class="chart-panel" data-key="heart_rate">
+        <figcaption>Heart rate (bpm) &middot; last 60 s</figcaption>
+        <canvas class="chart" aria-label="Heart rate over the last 60 seconds"></canvas>
+      </figure>
+      <figure class="chart-panel" data-key="spo2">
+        <figcaption>SpO<sub>2</sub> (%) &middot; last 60 s</figcaption>
+        <canvas class="chart" aria-label="SpO2 over the last 60 seconds"></canvas>
+      </figure>
+      <figure class="chart-panel" data-key="temperature">
+        <figcaption>Temperature (&deg;C) &middot; last 60 s</figcaption>
+        <canvas class="chart" aria-label="Temperature over the last 60 seconds"></canvas>
+      </figure>
+      <figure class="chart-panel" data-key="resp_rate">
+        <figcaption>Respiratory rate (breaths/min) &middot; last 60 s</figcaption>
+        <canvas class="chart" aria-label="Respiratory rate over the last 60 seconds"></canvas>
+      </figure>
+    </section>
+
+    <section class="tech" aria-label="Technical information">
+      <h2>Technical information</h2>
+      <dl class="tech-grid">
+        <div><dt>WebSocket</dt><dd id="t-url">&mdash;</dd></div>
+        <div><dt>Connection</dt><dd id="t-state">&mdash;</dd></div>
+        <div><dt>Latest sequence</dt><dd id="t-sequence">&mdash;</dd></div>
+        <div><dt>Latest timestamp (UTC)</dt><dd id="t-timestamp">&mdash;</dd></div>
+        <div><dt>Engine elapsed</dt><dd id="t-elapsed">&mdash;</dd></div>
+        <div><dt>Last update</dt><dd id="t-age">&mdash;</dd></div>
+        <div><dt>Message rate (last 5 s)</dt><dd id="t-rate">&mdash;</dd></div>
+        <div><dt>Schema version</dt><dd id="t-schema">&mdash;</dd></div>
+        <div><dt>Messages received</dt><dd id="t-received">0</dd></div>
+        <div><dt>Malformed / ignored</dt><dd id="t-bad">0 / 0</dd></div>
+        <div><dt>Sequence gaps (missed)</dt><dd id="t-gaps">0 (0)</dd></div>
+        <div><dt>Sequence restarts seen</dt><dd id="t-resets">0</dd></div>
+      </dl>
+      <p class="tech-warning" id="t-warning" hidden></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    This dashboard only displays the values it receives. It does not interpret them, apply clinical
+    thresholds or raise alarms, and it is not a medical device. It never sends anything to the Engine.
+    The optional Nemotron panel only talks to a model running on this computer.
+  </footer>
+
+
+  <dialog class="lab" id="lab" aria-labelledby="lab-title">
+    <div class="lab-frame">
+      <header class="lab-header">
+        <h2 id="lab-title">Simulation Lab</h2>
+        <button type="button" class="lab-close" id="lab-close" aria-label="Close Simulation Lab">Close &times;</button>
+      </header>
+
+      <div class="lab-tabs" role="tablist" aria-label="Simulation Lab sections">
+        <button type="button" role="tab" id="tab-preview" aria-controls="panel-preview" aria-selected="true">Browser Preview</button>
+        <button type="button" role="tab" id="tab-engine" aria-controls="panel-engine" aria-selected="false" tabindex="-1">Engine Live</button>
+        <button type="button" role="tab" id="tab-ai" aria-controls="panel-ai" aria-selected="false" tabindex="-1">Nemotron AI Insights</button>
+      </div>
+
+      <!-- Browser Simulation Preview -->
+      <section class="lab-panel" role="tabpanel" id="panel-preview" aria-labelledby="tab-preview">
+        <p class="synthetic-banner"><strong>BROWSER-GENERATED SYNTHETIC PREVIEW</strong>
+          <span>Generated in this browser tab. Not a real patient record, not a sensor, and not Engine WebSocket data.</span></p>
+
+        <div class="preview-controls">
+          <fieldset class="scenario-picker" id="scenario-picker">
+            <legend>Scenario</legend>
+            <label><input type="radio" name="preview-scenario" value="normal" checked> Normal</label>
+            <label><input type="radio" name="preview-scenario" value="deteriorating"> Deteriorating</label>
+            <label><input type="radio" name="preview-scenario" value="recovering"> Recovering</label>
+          </fieldset>
+          <div class="transport" role="group" aria-label="Preview playback">
+            <button type="button" id="pv-start">Start</button>
+            <button type="button" id="pv-pause" disabled>Pause</button>
+            <button type="button" id="pv-stop" disabled>Stop</button>
+            <button type="button" id="pv-reset">Reset</button>
+          </div>
+          <label class="speed">Speed
+            <select id="pv-speed">
+              <option value="1">1&times; (real time)</option>
+              <option value="5">5&times;</option>
+              <option value="10">10&times;</option>
+              <option value="30">30&times;</option>
+            </select>
+          </label>
+          <div class="pv-status" aria-live="polite">
+            <span class="pv-state" id="pv-state" data-state="stopped">Stopped</span>
+            <span>Preview time <strong id="pv-time">0:00</strong></span>
+            <span>Scenario <strong id="pv-scenario">normal</strong></span>
+          </div>
+        </div>
+
+        <div class="tiles" id="pv-tiles">
+          <div class="tile" data-key="heart_rate"><span class="tile-label">Heart rate</span><span class="tile-value">&mdash;</span><span class="tile-unit">bpm</span></div>
+          <div class="tile" data-key="spo2"><span class="tile-label">SpO<sub>2</sub></span><span class="tile-value">&mdash;</span><span class="tile-unit">%</span></div>
+          <div class="tile" data-key="temperature"><span class="tile-label">Temperature</span><span class="tile-value">&mdash;</span><span class="tile-unit">&deg;C</span></div>
+          <div class="tile" data-key="resp_rate"><span class="tile-label">Resp. rate</span><span class="tile-value">&mdash;</span><span class="tile-unit">breaths/min</span></div>
+        </div>
+        <p class="tile-note">Every value above: <code>source: browser-preview</code>, <code>quality: synthetic</code>. No sequence numbers: these are not Engine messages.</p>
+
+        <div class="lab-charts">
+          <figure data-key="heart_rate"><figcaption>Heart rate (bpm) &middot; last 60 s of preview time</figcaption><canvas class="lab-chart"></canvas></figure>
+          <figure data-key="spo2"><figcaption>SpO<sub>2</sub> (%) &middot; last 60 s of preview time</figcaption><canvas class="lab-chart"></canvas></figure>
+          <figure data-key="temperature"><figcaption>Temperature (&deg;C) &middot; last 60 s of preview time</figcaption><canvas class="lab-chart"></canvas></figure>
+          <figure data-key="resp_rate"><figcaption>Resp. rate (breaths/min) &middot; last 60 s of preview time</figcaption><canvas class="lab-chart"></canvas></figure>
+        </div>
+        <p class="tile-note">The preview follows the Engine v0.3 scenario rules (same ranges, step limits and 120-second transition) but uses its own random numbers, so it never matches the Engine value-for-value. It pauses when you close the Simulation Lab.</p>
+      </section>
+
+      <!-- Engine Live (read-only) -->
+      <section class="lab-panel" role="tabpanel" id="panel-engine" aria-labelledby="tab-engine" hidden>
+        <p class="engine-banner"><strong>ENGINE LIVE</strong> <span>Read-only view of the messages the Engine is sending right now. This dashboard never sends commands to the Engine.</span></p>
+        <dl class="engine-facts">
+          <div><dt>Connection</dt><dd id="el-connection">&mdash;</dd></div>
+          <div><dt>WebSocket</dt><dd id="el-url">&mdash;</dd></div>
+          <div><dt>Latest sequence</dt><dd id="el-sequence">&mdash;</dd></div>
+          <div><dt>Latest timestamp (UTC)</dt><dd id="el-timestamp">&mdash;</dd></div>
+          <div><dt>Message rate</dt><dd id="el-rate">&mdash;</dd></div>
+          <div><dt>Messages received</dt><dd id="el-received">0</dd></div>
+        </dl>
+        <div class="tiles" id="el-tiles">
+          <div class="tile" data-key="heart_rate"><span class="tile-label">Heart rate</span><span class="tile-value">&mdash;</span><span class="tile-unit"></span><span class="tile-meta"></span></div>
+          <div class="tile" data-key="spo2"><span class="tile-label">SpO<sub>2</sub></span><span class="tile-value">&mdash;</span><span class="tile-unit"></span><span class="tile-meta"></span></div>
+          <div class="tile" data-key="temperature"><span class="tile-label">Temperature</span><span class="tile-value">&mdash;</span><span class="tile-unit"></span><span class="tile-meta"></span></div>
+          <div class="tile" data-key="resp_rate"><span class="tile-label">Resp. rate</span><span class="tile-value">&mdash;</span><span class="tile-unit"></span><span class="tile-meta"></span></div>
+        </div>
+        <div class="howto">
+          <h3>Which scenario is the Engine running?</h3>
+          <p>The Engine chooses its scenario once, when it starts, and does not report it in its messages, so this page cannot tell. It is printed in the Engine's own window as <code>[engine] Scenario: &hellip;</code>.</p>
+          <p>To change it, stop the Engine with <kbd>Ctrl</kbd>+<kbd>C</kbd> in its Command Prompt window, then start it again:</p>
+          <pre><code>set ENGINE_SCENARIO=deteriorating
+python -B server.py</code></pre>
+          <p>Use <code>normal</code>, <code>deteriorating</code> or <code>recovering</code>. This page reconnects by itself.</p>
+        </div>
+      </section>
+
+      <!-- Nemotron AI Insights (optional, local) -->
+      <section class="lab-panel" role="tabpanel" id="panel-ai" aria-labelledby="tab-ai" hidden>
+        <p class="ai-banner"><strong>OPTIONAL LOCAL AI</strong> <span>NVIDIA Nemotron 3 Nano 4B running in llama.cpp on <em>this</em> computer. Nothing is sent to the internet. It describes synthetic data only; it does not diagnose or give medical advice, and it can be wrong.</span></p>
+
+        <div class="ai-status-row">
+          <span class="ai-state" id="ai-state" data-state="unknown">Not checked</span>
+          <span class="ai-detail" id="ai-detail">Endpoint: <code id="ai-url">&mdash;</code></span>
+          <button type="button" id="ai-check">Check connection</button>
+        </div>
+
+        <fieldset class="ai-source">
+          <legend>Analyse which stream?</legend>
+          <label><input type="radio" name="ai-stream" value="engine" checked> Engine Live (last 60 s)</label>
+          <label><input type="radio" name="ai-stream" value="preview"> Browser Preview (last 60 s of preview time)</label>
+        </fieldset>
+
+        <button type="button" class="ai-run" id="ai-run" disabled>Analyse recent readings</button>
+        <p class="ai-hint" id="ai-hint">Runs once per click. On a CPU-only laptop an answer can take 30&ndash;90 seconds.</p>
+
+        <div class="ai-output" id="ai-output" hidden>
+          <h3>Observed values <span class="muted">(calculated by this dashboard, not by the AI)</span></h3>
+          <table class="ai-table">
+            <thead><tr><th>Measurement</th><th>First</th><th>Last</th><th>Min</th><th>Max</th><th>Mean</th><th>Samples</th></tr></thead>
+            <tbody id="ai-table-body"></tbody>
+          </table>
+          <h3>Nemotron's description <span class="muted">(AI-generated text, may be wrong)</span></h3>
+          <ul class="ai-warnings" id="ai-warnings" hidden aria-label="Checks of the AI text against the measured values"></ul>
+          <p id="ai-summary"></p>
+          <ul id="ai-observations"></ul>
+          <h4>Data limitations it noted</h4>
+          <ul id="ai-limitations"></ul>
+          <p class="ai-meta" id="ai-meta"></p>
+          <p class="ai-disclaimer">Source: <span id="ai-source-label"></span>. Synthetic data, engineering demonstration only. Not a diagnosis, not medical advice, not a monitoring alarm.</p>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="telemetry.js"></script>
+  <script src="chart.js"></script>
+  <script src="app.js"></script>
+  <script src="preview_sim.js"></script>
+  <script src="ai_insights.js"></script>
+  <script src="lab.js"></script>
+</body>
+</html>

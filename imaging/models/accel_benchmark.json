@@ -1,0 +1,24 @@
+{
+  "cpu": {
+    "device": "cpu",
+    "torch": "2.15.0+cpu",
+    "threads": 10,
+    "batch": 16,
+    "image_size": 224,
+    "model": "resnet18 (random init)",
+    "seconds_per_step": 1.3194266499995138,
+    "images_per_second": 12.126479331007825,
+    "python": "3.12.10"
+  },
+  "dml": {
+    "device": "dml",
+    "torch": "2.4.1+cpu",
+    "threads": 10,
+    "batch": 16,
+    "image_size": 224,
+    "model": "resnet18 (random init)",
+    "seconds_per_step": 1.0844217499998194,
+    "images_per_second": 14.754407129885273,
+    "python": "3.12.10"
+  }
+}

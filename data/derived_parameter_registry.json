@@ -1,0 +1,261 @@
+{
+  "schema_version": "1.0",
+  "generated": "2026-12-10",
+  "statuses": {
+    "IMPLEMENTED": "In analysis/derived_features.py with tests",
+    "RESEARCH_ONLY_NOT_IMPLEMENTED": "Documented, deliberately not implemented",
+    "NOT_SUPPORTED": "Not computable from the data we have"
+  },
+  "parameters": [
+    {
+      "id": "pulse_pressure",
+      "name": "Pulse pressure",
+      "formula": "SBP - DBP",
+      "unit": "mmHg",
+      "inputs": [
+        "sbp",
+        "dbp"
+      ],
+      "is_estimate": false,
+      "status": "IMPLEMENTED",
+      "function": "analysis/derived_features.py:pulse_pressure",
+      "requirements": "SBP and DBP from the same measurement (same cuff reading or same arterial-line window).",
+      "datasets": [
+        "challenge2019",
+        "eicu_crd_demo",
+        "mimic_iv_demo",
+        "vitaldb"
+      ],
+      "caveats": [
+        "NIBP and arterial-line values are not interchangeable"
+      ]
+    },
+    {
+      "id": "map_estimated",
+      "name": "Estimated mean arterial pressure",
+      "formula": "DBP + (SBP - DBP) / 3",
+      "unit": "mmHg",
+      "inputs": [
+        "sbp",
+        "dbp"
+      ],
+      "is_estimate": true,
+      "status": "IMPLEMENTED",
+      "function": "analysis/derived_features.py:estimated_map",
+      "requirements": "Paired SBP/DBP.",
+      "datasets": [
+        "challenge2019",
+        "eicu_crd_demo",
+        "mimic_iv_demo",
+        "vitaldb"
+      ],
+      "caveats": [
+        "An ESTIMATE; always label it. Prefer a measured MAP column when present (Challenge 2019 MAP, eICU systemicmean/noninvasivemean)."
+      ]
+    },
+    {
+      "id": "shock_index",
+      "name": "Shock index",
+      "formula": "HR / SBP",
+      "unit": "bpm/mmHg",
+      "inputs": [
+        "hr",
+        "sbp"
+      ],
+      "is_estimate": false,
+      "status": "IMPLEMENTED",
+      "function": "analysis/derived_features.py:shock_index",
+      "requirements": "HR and SBP close in time (same row or aligned within the dataset's grid).",
+      "datasets": [
+        "challenge2019",
+        "eicu_crd_demo",
+        "mimic_iv_demo",
+        "vitaldb"
+      ],
+      "caveats": [
+        "Research display only; no thresholds or alerts."
+      ]
+    },
+    {
+      "id": "msi_measured_map",
+      "name": "Modified shock index (measured MAP)",
+      "formula": "HR / MAP(measured)",
+      "unit": "bpm/mmHg",
+      "inputs": [
+        "hr",
+        "map_measured"
+      ],
+      "is_estimate": false,
+      "status": "IMPLEMENTED",
+      "function": "analysis/derived_features.py:modified_shock_index",
+      "requirements": "A measured MAP value.",
+      "datasets": [
+        "challenge2019",
+        "eicu_crd_demo",
+        "vitaldb"
+      ],
+      "caveats": [
+        "Kept separate from the estimated variant."
+      ]
+    },
+    {
+      "id": "msi_estimated_map",
+      "name": "Modified shock index (estimated MAP)",
+      "formula": "HR / (DBP + (SBP - DBP) / 3)",
+      "unit": "bpm/mmHg",
+      "inputs": [
+        "hr",
+        "sbp",
+        "dbp"
+      ],
+      "is_estimate": true,
+      "status": "IMPLEMENTED",
+      "function": "analysis/derived_features.py:modified_shock_index",
+      "requirements": "Used only when no measured MAP is supplied.",
+      "datasets": [
+        "challenge2019",
+        "eicu_crd_demo",
+        "mimic_iv_demo"
+      ],
+      "caveats": [
+        "An ESTIMATE; never mixed with the measured variant in one column."
+      ]
+    },
+    {
+      "id": "rolling_stats",
+      "name": "Rolling statistics (time window)",
+      "formula": "mean, min, max, SD (n-1), count over (t - W, t]",
+      "unit": "same as input",
+      "inputs": [
+        "timestamps",
+        "values",
+        "window_s"
+      ],
+      "is_estimate": false,
+      "status": "IMPLEMENTED",
+      "function": "analysis/derived_features.py:rolling_stats",
+      "requirements": "Strictly increasing timestamps in seconds.",
+      "datasets": [
+        "all numeric streams"
+      ],
+      "caveats": [
+        "Window is by time, not sample count."
+      ]
+    },
+    {
+      "id": "trend_slope",
+      "name": "Least-squares slope over a time window",
+      "formula": "OLS slope of value vs timestamp, x 60",
+      "unit": "input unit per minute",
+      "inputs": [
+        "timestamps",
+        "values",
+        "window_s"
+      ],
+      "is_estimate": false,
+      "status": "IMPLEMENTED",
+      "function": "analysis/derived_features.py:timestamp_slope",
+      "requirements": "At least 3 points spanning half the window (configurable).",
+      "datasets": [
+        "all numeric streams"
+      ],
+      "caveats": [
+        "Hourly data gives per-minute slopes that are averages over hours; report the window."
+      ]
+    },
+    {
+      "id": "missingness_gaps",
+      "name": "Missingness and gap summary",
+      "formula": "missing fraction; time gaps > k x expected interval; runs of missing values",
+      "unit": "fraction; seconds",
+      "inputs": [
+        "timestamps",
+        "values",
+        "expected_interval_s"
+      ],
+      "is_estimate": false,
+      "status": "IMPLEMENTED",
+      "function": "analysis/derived_features.py:missingness_summary",
+      "requirements": "Expected interval from the dataset documentation (e.g. 3600 s Challenge 2019, 300 s eICU vitalPeriodic, 1 s BIDMC numerics).",
+      "datasets": [
+        "all"
+      ],
+      "caveats": []
+    },
+    {
+      "id": "hrv_from_coarse_data",
+      "name": "Heart-rate variability from coarse numeric data",
+      "formula": "n/a",
+      "unit": "n/a",
+      "inputs": [],
+      "is_estimate": false,
+      "status": "NOT_SUPPORTED",
+      "function": "analysis/derived_features.py:hrv_feasibility (guard only)",
+      "requirements": "Would need beat-to-beat intervals from >=250 Hz ECG/PPG with beat annotations.",
+      "datasets": [],
+      "caveats": [
+        "Never compute HRV from 1 Hz/hourly/10 Hz numeric HR."
+      ]
+    },
+    {
+      "id": "news2",
+      "name": "NEWS2",
+      "formula": "not implemented",
+      "unit": "points",
+      "inputs": [],
+      "is_estimate": false,
+      "status": "RESEARCH_ONLY_NOT_IMPLEMENTED",
+      "function": "",
+      "requirements": "Needs inputs not reliably present (e.g. consciousness level, supplemental O2, labs) and clinical validation.",
+      "datasets": [],
+      "caveats": [
+        "Research-only. Not to be displayed as a clinical score or used for alerts."
+      ]
+    },
+    {
+      "id": "mews",
+      "name": "MEWS",
+      "formula": "not implemented",
+      "unit": "points",
+      "inputs": [],
+      "is_estimate": false,
+      "status": "RESEARCH_ONLY_NOT_IMPLEMENTED",
+      "function": "",
+      "requirements": "Needs inputs not reliably present (e.g. consciousness level, supplemental O2, labs) and clinical validation.",
+      "datasets": [],
+      "caveats": [
+        "Research-only. Not to be displayed as a clinical score or used for alerts."
+      ]
+    },
+    {
+      "id": "qsofa",
+      "name": "qSOFA",
+      "formula": "not implemented",
+      "unit": "points",
+      "inputs": [],
+      "is_estimate": false,
+      "status": "RESEARCH_ONLY_NOT_IMPLEMENTED",
+      "function": "",
+      "requirements": "Needs inputs not reliably present (e.g. consciousness level, supplemental O2, labs) and clinical validation.",
+      "datasets": [],
+      "caveats": [
+        "Research-only. Not to be displayed as a clinical score or used for alerts."
+      ]
+    },
+    {
+      "id": "sofa",
+      "name": "SOFA",
+      "formula": "not implemented",
+      "unit": "points",
+      "inputs": [],
+      "is_estimate": false,
+      "status": "RESEARCH_ONLY_NOT_IMPLEMENTED",
+      "function": "",
+      "requirements": "Needs inputs not reliably present (e.g. consciousness level, supplemental O2, labs) and clinical validation.",
+      "datasets": [],
+      "caveats": [
+        "Research-only. Not to be displayed as a clinical score or used for alerts."
+      ]
+    }
+  ]
+}

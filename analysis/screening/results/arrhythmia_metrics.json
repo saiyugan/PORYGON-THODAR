@@ -1,0 +1,118 @@
+{
+  "task": "MIT-BIH beat classification into AAMI classes (N, S, V, F, Q)",
+  "split": "inter-patient de Chazal DS1 (train, 22 records) / DS2 (test, 22 records); paced records 102, 104, 107, 217 excluded",
+  "train_beats": 50933,
+  "test_beats": 49624,
+  "train_class_counts": {
+    "N": 45783,
+    "V": 3785,
+    "S": 943,
+    "F": 414,
+    "Q": 8
+  },
+  "test_class_counts": {
+    "N": 44179,
+    "V": 3216,
+    "S": 1834,
+    "F": 388,
+    "Q": 7
+  },
+  "accuracy": 0.8189384168950508,
+  "macro_f1": 0.3998424210092299,
+  "per_class": {
+    "N": {
+      "support": 44179,
+      "sensitivity": 0.8308245999230404,
+      "positive_predictivity": 0.9684441043771932,
+      "specificity": 0.7803489439853076,
+      "f1": 0.8943713450292398
+    },
+    "S": {
+      "support": 1834,
+      "sensitivity": 0.29171210468920394,
+      "positive_predictivity": 0.21695052716950528,
+      "specificity": 0.9595940573341704,
+      "f1": 0.24883720930232558
+    },
+    "V": {
+      "support": 3216,
+      "sensitivity": 0.9527363184079602,
+      "positive_predictivity": 0.5231347106026977,
+      "specificity": 0.939816410963627,
+      "f1": 0.6754105588008377
+    },
+    "F": {
+      "support": 388,
+      "sensitivity": 0.8634020618556701,
+      "positive_predictivity": 0.10084286574352799,
+      "specificity": 0.9393330083678609,
+      "f1": 0.18059299191374664
+    },
+    "Q": {
+      "support": 7,
+      "sensitivity": 0.0,
+      "positive_predictivity": 0.0,
+      "specificity": 0.9984279581595018,
+      "f1": 0.0
+    }
+  },
+  "auroc_one_vs_rest": {
+    "F": 0.937808162328629,
+    "N": 0.900632513222411,
+    "Q": 0.7321396180456583,
+    "S": 0.8590674326496124,
+    "V": 0.9929299984251729
+  },
+  "confusion_matrix": [
+    [
+      36705,
+      1895,
+      2615,
+      2889,
+      75
+    ],
+    [
+      1131,
+      535,
+      155,
+      13,
+      0
+    ],
+    [
+      34,
+      33,
+      3064,
+      85,
+      0
+    ],
+    [
+      29,
+      3,
+      18,
+      335,
+      3
+    ],
+    [
+      2,
+      0,
+      5,
+      0,
+      0
+    ]
+  ],
+  "confusion_matrix_labels": [
+    "N",
+    "S",
+    "V",
+    "F",
+    "Q"
+  ],
+  "model": "sklearn HistGradientBoostingClassifier (300 iterations, lr 0.08), class-balanced sample weights",
+  "features": "pre/post/local RR and ratios + 25-sample QRS morphology from reference R peaks (MLII)",
+  "fit_seconds": 14.1,
+  "limitations": "Reference R-peak positions are used (detector-derived positions would lower performance); S-class detection across patients is known to be hard; single public database; not validated for clinical use.",
+  "generated": "2026-12-10 14:22",
+  "python": "3.12.10",
+  "sklearn": "1.10.0",
+  "seed": 2026
+}

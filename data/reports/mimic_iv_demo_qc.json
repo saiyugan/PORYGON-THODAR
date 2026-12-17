@@ -1,0 +1,387 @@
+{
+  "schema": "khacks-qc-aggregate/2",
+  "dataset_id": "mimic_iv_demo",
+  "generated_at_utc": "2026-12-10T01:00:40+00:00",
+  "manifest_check": {
+    "manifest": "data/manifests/mimic_iv_demo.json",
+    "files_count": 8,
+    "matched_count": 8,
+    "mismatched_or_missing_count": 0,
+    "all_hashes_match": true,
+    "official_checksum_files_count": 8,
+    "local_hash_only_files_count": 0,
+    "version": "2.2",
+    "licence": "ODbL 1.0",
+    "licence_status": "see data/dataset_registry.json",
+    "total_bytes": 5651988
+  },
+  "qc": {
+    "kind": "csv.gz",
+    "units_source": "valueuom column in chartevents; labels from d_items",
+    "tables": {
+      "patients": {
+        "rows_count": 100,
+        "columns_count": 6
+      },
+      "admissions": {
+        "rows_count": 275,
+        "columns_count": 16
+      },
+      "icustays": {
+        "rows_count": 140,
+        "columns_count": 8
+      }
+    },
+    "chartevents": {
+      "rows_count": 668862,
+      "distinct_items_count": 1318,
+      "stays_count": 140,
+      "vital_sign_items": {
+        "itemid_220210": {
+          "label": "Respiratory Rate",
+          "rows": 13913,
+          "stays": 140,
+          "valueuom": "insp/min",
+          "d_items_unitname": "insp/min",
+          "valuenum_min": 0.0,
+          "valuenum_max": 58.0,
+          "valuenum_missing_fraction": 0.0
+        },
+        "itemid_220045": {
+          "label": "Heart Rate",
+          "rows": 13913,
+          "stays": 140,
+          "valueuom": "bpm",
+          "d_items_unitname": "bpm",
+          "valuenum_min": 0.0,
+          "valuenum_max": 200.0,
+          "valuenum_missing_fraction": 0.0
+        },
+        "itemid_220277": {
+          "label": "O2 saturation pulseoxymetry",
+          "rows": 13540,
+          "stays": 140,
+          "valueuom": "%",
+          "d_items_unitname": "%",
+          "valuenum_min": 29.0,
+          "valuenum_max": 100.0,
+          "valuenum_missing_fraction": 0.0
+        },
+        "itemid_220180": {
+          "label": "Non Invasive Blood Pressure diastolic",
+          "rows": 8349,
+          "stays": 139,
+          "valueuom": "mmHg",
+          "d_items_unitname": "mmHg",
+          "valuenum_min": 18.0,
+          "valuenum_max": 162.0,
+          "valuenum_missing_fraction": 0.0
+        },
+        "itemid_220179": {
+          "label": "Non Invasive Blood Pressure systolic",
+          "rows": 8347,
+          "stays": 139,
+          "valueuom": "mmHg",
+          "d_items_unitname": "mmHg",
+          "valuenum_min": 46.0,
+          "valuenum_max": 215.0,
+          "valuenum_missing_fraction": 0.0
+        },
+        "itemid_220181": {
+          "label": "Non Invasive Blood Pressure mean",
+          "rows": 8342,
+          "stays": 138,
+          "valueuom": "mmHg",
+          "d_items_unitname": "mmHg",
+          "valuenum_min": 22.0,
+          "valuenum_max": 171.0,
+          "valuenum_missing_fraction": 0.0
+        },
+        "itemid_220052": {
+          "label": "Arterial Blood Pressure mean",
+          "rows": 5560,
+          "stays": 65,
+          "valueuom": "mmHg",
+          "d_items_unitname": "mmHg",
+          "valuenum_min": -23.0,
+          "valuenum_max": 801.0,
+          "valuenum_missing_fraction": 0.0
+        },
+        "itemid_220050": {
+          "label": "Arterial Blood Pressure systolic",
+          "rows": 5525,
+          "stays": 65,
+          "valueuom": "mmHg",
+          "d_items_unitname": "mmHg",
+          "valuenum_min": 25.0,
+          "valuenum_max": 207.0,
+          "valuenum_missing_fraction": 0.0
+        },
+        "itemid_220051": {
+          "label": "Arterial Blood Pressure diastolic",
+          "rows": 5524,
+          "stays": 65,
+          "valueuom": "mmHg",
+          "d_items_unitname": "mmHg",
+          "valuenum_min": 21.0,
+          "valuenum_max": 165.0,
+          "valuenum_missing_fraction": 0.0
+        },
+        "itemid_224642": {
+          "label": "Temperature Site",
+          "rows": 3794,
+          "stays": 139,
+          "valueuom": "",
+          "d_items_unitname": "",
+          "valuenum_min": null,
+          "valuenum_max": null,
+          "valuenum_missing_fraction": 1.0
+        },
+        "itemid_223761": {
+          "label": "Temperature Fahrenheit",
+          "rows": 3379,
+          "stays": 138,
+          "valueuom": "°F",
+          "d_items_unitname": "°F",
+          "valuenum_min": 94.0,
+          "valuenum_max": 103.4,
+          "valuenum_missing_fraction": 0.0
+        },
+        "itemid_224027": {
+          "label": "Skin Temperature",
+          "rows": 1969,
+          "stays": 139,
+          "valueuom": "",
+          "d_items_unitname": "",
+          "valuenum_min": null,
+          "valuenum_max": null,
+          "valuenum_missing_fraction": 1.0
+        },
+        "itemid_224690": {
+          "label": "Respiratory Rate (Total)",
+          "rows": 1331,
+          "stays": 67,
+          "valueuom": "insp/min",
+          "d_items_unitname": "insp/min",
+          "valuenum_min": 0.0,
+          "valuenum_max": 44.0,
+          "valuenum_missing_fraction": 0.0
+        },
+        "itemid_224689": {
+          "label": "Respiratory Rate (spontaneous)",
+          "rows": 1314,
+          "stays": 66,
+          "valueuom": "insp/min",
+          "d_items_unitname": "insp/min",
+          "valuenum_min": 0.0,
+          "valuenum_max": 44.0,
+          "valuenum_missing_fraction": 0.0
+        },
+        "itemid_220046": {
+          "label": "Heart rate Alarm - High",
+          "rows": 1217,
+          "stays": 139,
+          "valueuom": "bpm",
+          "d_items_unitname": "bpm",
+          "valuenum_min": 13.0,
+          "valuenum_max": 170.0,
+          "valuenum_missing_fraction": 0.0
+        },
+        "itemid_223770": {
+          "label": "O2 Saturation Pulseoxymetry Alarm - Low",
+          "rows": 1212,
+          "stays": 139,
+          "valueuom": "%",
+          "d_items_unitname": "%",
+          "valuenum_min": 8.0,
+          "valuenum_max": 93.0,
+          "valuenum_missing_fraction": 0.0
+        },
+        "itemid_223769": {
+          "label": "O2 Saturation Pulseoxymetry Alarm - High",
+          "rows": 1208,
+          "stays": 139,
+          "valueuom": "%",
+          "d_items_unitname": "%",
+          "valuenum_min": 35.0,
+          "valuenum_max": 160.0,
+          "valuenum_missing_fraction": 0.0
+        },
+        "itemid_220047": {
+          "label": "Heart Rate Alarm - Low",
+          "rows": 1208,
+          "stays": 139,
+          "valueuom": "bpm",
+          "d_items_unitname": "bpm",
+          "valuenum_min": 34.0,
+          "valuenum_max": 5050.0,
+          "valuenum_missing_fraction": 0.0
+        },
+        "itemid_226253": {
+          "label": "SpO2 Desat Limit",
+          "rows": 1176,
+          "stays": 139,
+          "valueuom": "%",
+          "d_items_unitname": "%",
+          "valuenum_min": 65.0,
+          "valuenum_max": 858.0,
+          "valuenum_missing_fraction": 0.0
+        },
+        "itemid_223752": {
+          "label": "Non-Invasive Blood Pressure Alarm - Low",
+          "rows": 876,
+          "stays": 133,
+          "valueuom": "mmHg",
+          "d_items_unitname": "mmHg",
+          "valuenum_min": 40.0,
+          "valuenum_max": 190.0,
+          "valuenum_missing_fraction": 0.0
+        },
+        "itemid_223751": {
+          "label": "Non-Invasive Blood Pressure Alarm - High",
+          "rows": 876,
+          "stays": 133,
+          "valueuom": "mmHg",
+          "d_items_unitname": "mmHg",
+          "valuenum_min": 78.0,
+          "valuenum_max": 215.0,
+          "valuenum_missing_fraction": 0.0
+        },
+        "itemid_224688": {
+          "label": "Respiratory Rate (Set)",
+          "rows": 801,
+          "stays": 63,
+          "valueuom": "insp/min",
+          "d_items_unitname": "insp/min",
+          "valuenum_min": 0.0,
+          "valuenum_max": 35.0,
+          "valuenum_missing_fraction": 0.0
+        },
+        "itemid_220058": {
+          "label": "Arterial Blood Pressure Alarm - High",
+          "rows": 436,
+          "stays": 66,
+          "valueuom": "mmHg",
+          "d_items_unitname": "mmHg",
+          "valuenum_min": 55.0,
+          "valuenum_max": 110160.0,
+          "valuenum_missing_fraction": 0.0
+        },
+        "itemid_220056": {
+          "label": "Arterial Blood Pressure Alarm - Low",
+          "rows": 433,
+          "stays": 66,
+          "valueuom": "mmHg",
+          "d_items_unitname": "mmHg",
+          "valuenum_min": 45.0,
+          "valuenum_max": 160.0,
+          "valuenum_missing_fraction": 0.0
+        },
+        "itemid_223762": {
+          "label": "Temperature Celsius",
+          "rows": 391,
+          "stays": 15,
+          "valueuom": "°C",
+          "d_items_unitname": "°C",
+          "valuenum_min": 31.1,
+          "valuenum_max": 99.0,
+          "valuenum_missing_fraction": 0.0
+        },
+        "itemid_220227": {
+          "label": "Arterial O2 Saturation",
+          "rows": 104,
+          "stays": 35,
+          "valueuom": "%",
+          "d_items_unitname": "%",
+          "valuenum_min": 43.0,
+          "valuenum_max": 99.0,
+          "valuenum_missing_fraction": 0.0
+        },
+        "itemid_226329": {
+          "label": "Blood Temperature CCO (C)",
+          "rows": 95,
+          "stays": 4,
+          "valueuom": "°C",
+          "d_items_unitname": "°C",
+          "valuenum_min": 35.5,
+          "valuenum_max": 38.7,
+          "valuenum_missing_fraction": 0.0
+        },
+        "itemid_227537": {
+          "label": "ART Blood Pressure Alarm - High",
+          "rows": 55,
+          "stays": 22,
+          "valueuom": "mmHg",
+          "d_items_unitname": "mmHg",
+          "valuenum_min": 35.0,
+          "valuenum_max": 200.0,
+          "valuenum_missing_fraction": 0.0
+        },
+        "itemid_227538": {
+          "label": "ART Blood Pressure Alarm - Low",
+          "rows": 55,
+          "stays": 22,
+          "valueuom": "mmHg",
+          "d_items_unitname": "mmHg",
+          "valuenum_min": 8.0,
+          "valuenum_max": 90.0,
+          "valuenum_missing_fraction": 0.0
+        },
+        "itemid_227539": {
+          "label": "ART Blood Pressure Alarm Source",
+          "rows": 53,
+          "stays": 21,
+          "valueuom": "",
+          "d_items_unitname": "",
+          "valuenum_min": null,
+          "valuenum_max": null,
+          "valuenum_missing_fraction": 1.0
+        },
+        "itemid_227242": {
+          "label": "Manual Blood Pressure Diastolic Right",
+          "rows": 5,
+          "stays": 4,
+          "valueuom": "mmHg",
+          "d_items_unitname": "mmHg",
+          "valuenum_min": 50.0,
+          "valuenum_max": 78.0,
+          "valuenum_missing_fraction": 0.0
+        },
+        "itemid_227243": {
+          "label": "Manual Blood Pressure Systolic Right",
+          "rows": 5,
+          "stays": 4,
+          "valueuom": "mmHg",
+          "d_items_unitname": "mmHg",
+          "valuenum_min": 99.0,
+          "valuenum_max": 152.0,
+          "valuenum_missing_fraction": 0.0
+        },
+        "itemid_224643": {
+          "label": "Manual Blood Pressure Diastolic Left",
+          "rows": 3,
+          "stays": 3,
+          "valueuom": "mmHg",
+          "d_items_unitname": "mmHg",
+          "valuenum_min": 64.0,
+          "valuenum_max": 83.0,
+          "valuenum_missing_fraction": 0.0
+        },
+        "itemid_224167": {
+          "label": "Manual Blood Pressure Systolic Left",
+          "rows": 3,
+          "stays": 3,
+          "valueuom": "mmHg",
+          "d_items_unitname": "mmHg",
+          "valuenum_min": 99.0,
+          "valuenum_max": 138.0,
+          "valuenum_missing_fraction": 0.0
+        }
+      }
+    }
+  },
+  "flags": [
+    "Arterial Blood Pressure mean (220052) spans -23.0 to 801.0 mmHg: artefacts present; apply plausibility limits.",
+    "Arterial Blood Pressure Alarm - High (220058) spans 55.0 to 110160.0 mmHg: artefacts present; apply plausibility limits."
+  ]
+}

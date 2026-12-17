@@ -1,0 +1,96 @@
+{
+  "dataset_id": "mitbih_arrhythmia",
+  "source": "https://physionet.org/files/mitdb/1.0.0/",
+  "version": "1.0.0",
+  "licence": "ODC-By 1.0",
+  "retrieved_at_utc": "2026-12-10T03:02:34+00:00",
+  "checksum_source": "https://physionet.org/files/mitdb/1.0.0/SHA256SUMS.txt",
+  "checksum_file_sha256": "b61158a96d5f2ca80edfb354a9a66a6324836c390a84e1966dcee2b907d6be43",
+  "local_folder": "~/khacks-data/raw/mitbih_arrhythmia",
+  "file_count": 9,
+  "total_bytes": 5862938,
+  "files": [
+    {
+      "path": "100.hea",
+      "url": "https://physionet.org/files/mitdb/1.0.0/100.hea",
+      "bytes": 143,
+      "sha256": "60ebc904c7bf3e04d142638d3fd5c903e8dc9f10f1ea3264e07926aa089ee75e",
+      "upstream_sha256": "60ebc904c7bf3e04d142638d3fd5c903e8dc9f10f1ea3264e07926aa089ee75e",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "100.dat",
+      "url": "https://physionet.org/files/mitdb/1.0.0/100.dat",
+      "bytes": 1950000,
+      "sha256": "b2ea3c250e56e48f4b7b90697832b8ecd1afa1e0bb31f2dcfea4ed6e1075a639",
+      "upstream_sha256": "b2ea3c250e56e48f4b7b90697832b8ecd1afa1e0bb31f2dcfea4ed6e1075a639",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "100.atr",
+      "url": "https://physionet.org/files/mitdb/1.0.0/100.atr",
+      "bytes": 4558,
+      "sha256": "8d8a5349fb16638ebbf649f1779d12e96d91b736b2aafe59db43719ae583d471",
+      "upstream_sha256": "8d8a5349fb16638ebbf649f1779d12e96d91b736b2aafe59db43719ae583d471",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "101.hea",
+      "url": "https://physionet.org/files/mitdb/1.0.0/101.hea",
+      "bytes": 131,
+      "sha256": "d5f02fbe8673fa05465442191b98ca0d28a1670e7ef0e83fb9ef8723113a311c",
+      "upstream_sha256": "d5f02fbe8673fa05465442191b98ca0d28a1670e7ef0e83fb9ef8723113a311c",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "101.dat",
+      "url": "https://physionet.org/files/mitdb/1.0.0/101.dat",
+      "bytes": 1950000,
+      "sha256": "698d1ea6f472d23ca50317c72c96cda2698badd8578220ed0380cdf241e39006",
+      "upstream_sha256": "698d1ea6f472d23ca50317c72c96cda2698badd8578220ed0380cdf241e39006",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "101.atr",
+      "url": "https://physionet.org/files/mitdb/1.0.0/101.atr",
+      "bytes": 3768,
+      "sha256": "441cdd6486cfdf4c53e344d1048ab81296773e7058d53069022adc68543a0663",
+      "upstream_sha256": "441cdd6486cfdf4c53e344d1048ab81296773e7058d53069022adc68543a0663",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "103.hea",
+      "url": "https://physionet.org/files/mitdb/1.0.0/103.hea",
+      "bytes": 142,
+      "sha256": "3da9706fc27cc5d627a31b04b74b908ac0b6e061843a87cbd57801e5ea0fed7b",
+      "upstream_sha256": "3da9706fc27cc5d627a31b04b74b908ac0b6e061843a87cbd57801e5ea0fed7b",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "103.dat",
+      "url": "https://physionet.org/files/mitdb/1.0.0/103.dat",
+      "bytes": 1950000,
+      "sha256": "f7994f0bd196730779998b4bddf26cb47f396599fb370a08b5cb29a3ac4d555d",
+      "upstream_sha256": "f7994f0bd196730779998b4bddf26cb47f396599fb370a08b5cb29a3ac4d555d",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "103.atr",
+      "url": "https://physionet.org/files/mitdb/1.0.0/103.atr",
+      "bytes": 4196,
+      "sha256": "392ce37fbc7e89b3f14998e197a844f23cce6a3db6edaa71b4b49bf3ca5b6596",
+      "upstream_sha256": "392ce37fbc7e89b3f14998e197a844f23cce6a3db6edaa71b4b49bf3ca5b6596",
+      "match": true,
+      "status": "downloaded-verified"
+    }
+  ],
+  "notes": "Pilot sample only. Raw files stay on this computer; never upload or deploy them."
+}

@@ -1,0 +1,205 @@
+{
+  "generated": "2026-12-10 17:21",
+  "python": "3.12.10",
+  "ready": true,
+  "required_failures": 0,
+  "results": [
+    {
+      "check": "import websockets",
+      "ok": true,
+      "required": true,
+      "detail": "15.0.1"
+    },
+    {
+      "check": "import numpy",
+      "ok": true,
+      "required": true,
+      "detail": "2.5.4"
+    },
+    {
+      "check": "import pandas",
+      "ok": true,
+      "required": true,
+      "detail": "3.1.2"
+    },
+    {
+      "check": "import pyarrow",
+      "ok": true,
+      "required": true,
+      "detail": "26.0.1"
+    },
+    {
+      "check": "import scipy",
+      "ok": true,
+      "required": true,
+      "detail": "1.18.1"
+    },
+    {
+      "check": "import sklearn",
+      "ok": true,
+      "required": true,
+      "detail": "1.10.0"
+    },
+    {
+      "check": "import openpyxl",
+      "ok": true,
+      "required": true,
+      "detail": "3.1.5"
+    },
+    {
+      "check": "import wfdb",
+      "ok": true,
+      "required": true,
+      "detail": "6.2.0"
+    },
+    {
+      "check": "import torch",
+      "ok": true,
+      "required": true,
+      "detail": "2.15.0+cpu"
+    },
+    {
+      "check": "import torchvision",
+      "ok": true,
+      "required": true,
+      "detail": "0.29.2+cpu"
+    },
+    {
+      "check": "import onnxruntime",
+      "ok": true,
+      "required": true,
+      "detail": "1.32.0"
+    },
+    {
+      "check": "import PIL",
+      "ok": true,
+      "required": true,
+      "detail": "13.0.0"
+    },
+    {
+      "check": "import matplotlib",
+      "ok": true,
+      "required": true,
+      "detail": "3.11.2"
+    },
+    {
+      "check": "import nbformat",
+      "ok": true,
+      "required": true,
+      "detail": "5.11.1"
+    },
+    {
+      "check": "import nbclient",
+      "ok": true,
+      "required": true,
+      "detail": "0.11.0"
+    },
+    {
+      "check": "import joblib",
+      "ok": true,
+      "required": true,
+      "detail": "1.6.0"
+    },
+    {
+      "check": "Engine files unchanged (7 SHA-256)",
+      "ok": true,
+      "required": true,
+      "detail": "7/7 match"
+    },
+    {
+      "check": "Engine streams on loopback",
+      "ok": true,
+      "required": true,
+      "detail": "30 telemetry frames in 3 s (~10.0 Hz)"
+    },
+    {
+      "check": "Replay adapter starts on loopback",
+      "ok": true,
+      "required": true,
+      "detail": "['replay_catalog', 'replay_status']"
+    },
+    {
+      "check": "ESP32 bridge starts (no device: status only, no telemetry)",
+      "ok": true,
+      "required": true,
+      "detail": "['bridge_status']"
+    },
+    {
+      "check": "Renderer CSP: default-src none/self, connect-src loopback only",
+      "ok": true,
+      "required": true,
+      "detail": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' ws://127.0.0.1:* ws://localhost:*; base-uri 'none'; form-action 'n"
+    },
+    {
+      "check": "No remote scripts/styles/fonts/fetches in the renderer",
+      "ok": true,
+      "required": true,
+      "detail": "none"
+    },
+    {
+      "check": "Bundled vendor/ort/ort.wasm.min.js (local WebAssembly runtime)",
+      "ok": true,
+      "required": true,
+      "detail": "build copy"
+    },
+    {
+      "check": "Bundled vendor/ort/ort-wasm-simd-threaded.wasm (local WebAssembly runtime)",
+      "ok": true,
+      "required": true,
+      "detail": "build copy"
+    },
+    {
+      "check": "Bundled vendor/ort/ort-wasm-simd-threaded.mjs (local WebAssembly runtime)",
+      "ok": true,
+      "required": true,
+      "detail": "build copy"
+    },
+    {
+      "check": "Physiology workbook present",
+      "ok": true,
+      "required": true,
+      "detail": ""
+    },
+    {
+      "check": "Workbook verification ok",
+      "ok": true,
+      "required": true,
+      "detail": ""
+    },
+    {
+      "check": "Processed time series for replay",
+      "ok": true,
+      "required": true,
+      "detail": "bidmc_full, eicu_crd_demo, mimic_iv_demo, vitaldb_subset"
+    },
+    {
+      "check": "Imaging models (ONNX) for the Imaging Lab",
+      "ok": true,
+      "required": false,
+      "detail": "cxr_tb_resnet18_224, isic2016_task1_unet_192, montgomery_unet_256, pad_ufes_20_resnet18_224"
+    },
+    {
+      "check": "Screening models (arrhythmia, apnea)",
+      "ok": true,
+      "required": false,
+      "detail": "screening_apnea_hgb.joblib, screening_arrhythmia_hgb.joblib"
+    },
+    {
+      "check": "Packaged desktop app v0.4.0",
+      "ok": true,
+      "required": true,
+      "detail": "KHacks-Monitor-0.4.0-portable.exe 3514AA987CD43557\u2026; KHacks-Monitor-Setup-0.4.0.exe 0BDDC1AB1D967497\u2026"
+    },
+    {
+      "check": "Local Nemotron (llama-server) /health",
+      "ok": false,
+      "required": false,
+      "detail": "not running now (URLError); start it with the C:\\AI launcher before the demo"
+    }
+  ],
+  "not_checkable_here": [
+    "venue Wi-Fi behaviour (client isolation)",
+    "ESP32 hardware itself",
+    "Unity build (not in this repo)"
+  ]
+}

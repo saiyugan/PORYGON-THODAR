@@ -1,0 +1,41 @@
+{
+  "dataset_id": "cxr_tb",
+  "generated_at_utc": "2026-12-10T10:36:04Z",
+  "images_indexed": 800,
+  "images_decoded_ok": 800,
+  "corrupt_or_missing_count": 0,
+  "exact_duplicate_files_count": 0,
+  "near_duplicate_pixel_hash_count": 0,
+  "formats": {
+    "PNG": 800
+  },
+  "pixel_modes": {
+    "P": 635,
+    "L": 138,
+    "RGB": 27
+  },
+  "width_px": {
+    "min": 1130,
+    "median": 2986.0,
+    "max": 4892
+  },
+  "height_px": {
+    "min": 948,
+    "median": 2944.0,
+    "max": 4892
+  },
+  "groups_count": 800,
+  "images_per_group": {
+    "max": 1,
+    "mean": 1.0
+  },
+  "class_counts": {
+    "normal": 406,
+    "tuberculosis": 394
+  },
+  "missing_label_count": 0,
+  "imbalance_ratio_max_to_min": 1.0304568527918783,
+  "mask_present_and_aligned_count": 138,
+  "mask_missing_or_misaligned_count": 662,
+  "mask_empty_count": 0
+}

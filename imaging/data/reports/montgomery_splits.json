@@ -1,0 +1,27 @@
+{
+  "dataset_id": "montgomery",
+  "size": 256,
+  "mode": "L",
+  "mask_mode": "lungs",
+  "images_count": 138,
+  "split_counts": {
+    "test": {
+      "normal": 11,
+      "tuberculosis": 9
+    },
+    "train": {
+      "normal": 58,
+      "tuberculosis": 40
+    },
+    "val": {
+      "normal": 11,
+      "tuberculosis": 9
+    }
+  },
+  "split_groups_count": {
+    "train": 98,
+    "val": 20,
+    "test": 20
+  },
+  "split_rule": "group-aware stratified (StratifiedGroupKFold, seed 2026); near-duplicate pixel hashes share a group"
+}

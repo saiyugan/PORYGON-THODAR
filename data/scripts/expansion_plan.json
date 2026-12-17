@@ -1,0 +1,34 @@
+{
+  "_comment": "Expansion of Tier 2 pilots to full open-access record sets (10 Dec 2026). Original PhysioNet URLs only; every file must be listed in the project's SHA256SUMS.txt. Separate *_full folders and manifests: pilot data is never overwritten.",
+  "limits": {
+    "max_file_bytes": 209715200,
+    "max_dataset_bytes": 734003200,
+    "max_total_bytes": 1610612736
+  },
+  "datasets": [
+    {
+      "id": "mitbih_arrhythmia_full",
+      "base_url": "https://physionet.org/files/mitdb/1.0.0/",
+      "version": "1.0.0",
+      "licence": "ODC-By 1.0",
+      "include_regex": "^\\d{3}\\.(hea|dat|atr)$",
+      "optional": ["LICENSE.txt", "RECORDS"]
+    },
+    {
+      "id": "apnea_ecg_full",
+      "base_url": "https://physionet.org/files/apnea-ecg/1.0.0/",
+      "version": "1.0.0",
+      "licence": "ODC-By 1.0",
+      "include_regex": "^[abc]\\d{2}r?\\.(hea|dat|apn)$",
+      "optional": ["LICENSE.txt", "RECORDS", "additional-information.txt"]
+    },
+    {
+      "id": "bidmc_full",
+      "base_url": "https://physionet.org/files/bidmc/1.0.0/",
+      "version": "1.0.0",
+      "licence": "ODC-By 1.0",
+      "include_regex": "^bidmc_csv/bidmc_\\d{2}_(Numerics|Signals|Breaths)\\.csv$",
+      "optional": ["LICENSE.txt"]
+    }
+  ]
+}

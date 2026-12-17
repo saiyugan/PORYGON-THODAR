@@ -1,0 +1,668 @@
+{
+  "dataset_id": "vitaldb_subset",
+  "source": "https://api.vitaldb.net (official vitaldb package ?)",
+  "licence": "CC BY 4.0",
+  "retrieved_at_utc": "2026-12-10T07:54:59Z",
+  "selection": "40 cases, numpy default_rng(2026) choice among 5355 cases with ['hr', 'spo2', 'temp', 'rr', 'nibp_sbp', 'nibp_dbp', 'nibp_mbp']",
+  "interval_s": 2.0,
+  "local_folder": "~/khacks-data/raw/vitaldb_subset",
+  "checksum_basis": "local SHA-256 of stored Parquet (API has no upstream checksum)",
+  "file_count": 40,
+  "total_bytes": 2224517,
+  "files": [
+    {
+      "path": "case_0172.parquet",
+      "bytes": 33106,
+      "sha256": "e5abce19866985ea21e454a86975549c46db95b9d0f1026ef3d05cf93c4ae866",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "art_sbp": "Solar8000/ART_SBP",
+        "art_dbp": "Solar8000/ART_DBP",
+        "art_mbp": "Solar8000/ART_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_0498.parquet",
+      "bytes": 54525,
+      "sha256": "60253741a0559b495d8a64e974bcc7587c41a6fb40dc7200d12e62aa10c1b5fd",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_0611.parquet",
+      "bytes": 87647,
+      "sha256": "b0668c742dd27da631c9a7ed90dbc98507c44ad26ec1db0ab23c9cc3ec01af91",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "art_sbp": "Solar8000/ART_SBP",
+        "art_dbp": "Solar8000/ART_DBP",
+        "art_mbp": "Solar8000/ART_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_0733.parquet",
+      "bytes": 81343,
+      "sha256": "7019886ebf84b68493f966b6b74ad5d1c0fc506ceef7b7ce7e32fdc418394dea",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "art_sbp": "Solar8000/ART_SBP",
+        "art_dbp": "Solar8000/ART_DBP",
+        "art_mbp": "Solar8000/ART_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_0912.parquet",
+      "bytes": 43294,
+      "sha256": "9c95667c1369ec442c72525e515acb4837dcac5675aa35b230068b0e8b4ac227",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "art_sbp": "Solar8000/ART_SBP",
+        "art_dbp": "Solar8000/ART_DBP",
+        "art_mbp": "Solar8000/ART_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_0978.parquet",
+      "bytes": 46210,
+      "sha256": "d6f4fbda71302133ec136362e7a85de452cca563df427bdfe0d712bb87ab8acf",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_1024.parquet",
+      "bytes": 66693,
+      "sha256": "e415e39f22cd79db9cf1d863063a8a2315294e4e4e90d855e9220aef12ae5e0b",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "art_sbp": "Solar8000/ART_SBP",
+        "art_dbp": "Solar8000/ART_DBP",
+        "art_mbp": "Solar8000/ART_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_1101.parquet",
+      "bytes": 29873,
+      "sha256": "de261a4b055a9ae57a2b6cd067765b849fc3a51d9236023cd0ea4633561e4854",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_1107.parquet",
+      "bytes": 35129,
+      "sha256": "65bc84d229676baa33d1de4d779cc89213dfe369d65d8e4e9fe6d5be6eac7f54",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_1423.parquet",
+      "bytes": 27388,
+      "sha256": "877d821e4a15ff02eeb8b7e0d9c57b31ad6eed28ce702d956f72a36d30b9626a",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_1763.parquet",
+      "bytes": 42590,
+      "sha256": "e4ec8b216c597a73b4bdecbd1a2e402947a0b1742241e06b1fdd512c403b6692",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "art_sbp": "Solar8000/ART_SBP",
+        "art_dbp": "Solar8000/ART_DBP",
+        "art_mbp": "Solar8000/ART_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_1788.parquet",
+      "bytes": 32193,
+      "sha256": "e41877c094a653f4a0c1a28ccb7da31a5f42ae18a000054827bf2b8bdda70e48",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_1884.parquet",
+      "bytes": 94696,
+      "sha256": "88dbd8fa89b194f944f6d6d857b6f1c6bc5dcf9779e493ee0e6a353ba36bdc75",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "art_sbp": "Solar8000/ART_SBP",
+        "art_dbp": "Solar8000/ART_DBP",
+        "art_mbp": "Solar8000/ART_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_2144.parquet",
+      "bytes": 43396,
+      "sha256": "06b655e66e30858d94a6cbe65dad9193a248910bf4f94d34de9b7508badb8a98",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_2229.parquet",
+      "bytes": 57417,
+      "sha256": "4798443beac2fc20249d8d2e195152d4c197b61500c653a307e6cbb66d1cb14f",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "art_sbp": "Solar8000/ART_SBP",
+        "art_dbp": "Solar8000/ART_DBP",
+        "art_mbp": "Solar8000/ART_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_2294.parquet",
+      "bytes": 22821,
+      "sha256": "81b1c99f9571f59baa371ddba16512407a580d54086322b089cb93197d6a70f0",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_2329.parquet",
+      "bytes": 25267,
+      "sha256": "fb242110effcb251f139ba19bc44f9593987187386a001d8f9ad2d8af2bbd882",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_2842.parquet",
+      "bytes": 65407,
+      "sha256": "51ec066bb0fd393a72d19cf4794cc8323543a18cfad2249fbec16b9523cbb4ee",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_2920.parquet",
+      "bytes": 45297,
+      "sha256": "2ee4516fd910d9c1ebfd4c5ce8ff0ae7bd4d32753661fbb89be97ccce8c165a8",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_2947.parquet",
+      "bytes": 96176,
+      "sha256": "84cf1699ec1049ddab95d71ceed46565bc4ac2a6a4623e78599fb99d5bcb9280",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "art_sbp": "Solar8000/ART_SBP",
+        "art_dbp": "Solar8000/ART_DBP",
+        "art_mbp": "Solar8000/ART_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_3262.parquet",
+      "bytes": 24757,
+      "sha256": "66b5fe90111a10f307b0c70cf6c322aef77c15a888db2886b5ab43d876216cec",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_3840.parquet",
+      "bytes": 60665,
+      "sha256": "4469e630a72189ffe65290d93d4a996704e8086b88a208b3dac5c44fc7091cb9",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "art_sbp": "Solar8000/ART_SBP",
+        "art_dbp": "Solar8000/ART_DBP",
+        "art_mbp": "Solar8000/ART_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_4046.parquet",
+      "bytes": 103607,
+      "sha256": "76a26389784c8b3554160a3aee97debb6585f413bca660d51e427a3dcd7e8ef5",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "art_sbp": "Solar8000/ART_SBP",
+        "art_dbp": "Solar8000/ART_DBP",
+        "art_mbp": "Solar8000/ART_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_4054.parquet",
+      "bytes": 124239,
+      "sha256": "69b066a2b03eecbc03793ab521bc464ff43eb68c069446a2e1fe1e5e481aa5e2",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "art_sbp": "Solar8000/ART_SBP",
+        "art_dbp": "Solar8000/ART_DBP",
+        "art_mbp": "Solar8000/ART_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_4081.parquet",
+      "bytes": 63599,
+      "sha256": "5304380d9aa3d302aaef3cecaf3c746922be8a012329a80b589570e56571e702",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_4104.parquet",
+      "bytes": 30280,
+      "sha256": "4c984ac0c0dfc49e939921e9a811dfbf9016776e74f7ce2b36484c0230f9c516",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_4149.parquet",
+      "bytes": 74752,
+      "sha256": "4a613b1e7b5eb82727dfbbb269b84e468228e16bd661cbcea676a536918dbfea",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "art_sbp": "Solar8000/ART_SBP",
+        "art_dbp": "Solar8000/ART_DBP",
+        "art_mbp": "Solar8000/ART_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_4181.parquet",
+      "bytes": 49782,
+      "sha256": "07f7c4d2b11fbb0a1543a61000651bae501b8062eaaf43994bd9277cf60f6e07",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "art_sbp": "Solar8000/ART_SBP",
+        "art_dbp": "Solar8000/ART_DBP",
+        "art_mbp": "Solar8000/ART_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_4470.parquet",
+      "bytes": 60844,
+      "sha256": "e8840d9c3e6075000caaf2a262c94644b329973e07d4111f7458d0d587ddbbbc",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "art_sbp": "Solar8000/ART_SBP",
+        "art_dbp": "Solar8000/ART_DBP",
+        "art_mbp": "Solar8000/ART_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_4592.parquet",
+      "bytes": 53476,
+      "sha256": "a07eb3754c2ce8b6eaa8c88041d3f9f73a7ad8f6057ed341cd8a958f8af2b22b",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_4641.parquet",
+      "bytes": 16794,
+      "sha256": "5e17713fba4ccc6fc0317c6024463909da3cee26c1a64884f70803d83c9504db",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_4801.parquet",
+      "bytes": 229034,
+      "sha256": "f1c0b617c6a3a54c48e208f806bc9f633468e0ac8182d23a51e5e137c15267ed",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "art_sbp": "Solar8000/ART_SBP",
+        "art_dbp": "Solar8000/ART_DBP",
+        "art_mbp": "Solar8000/ART_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_5013.parquet",
+      "bytes": 32176,
+      "sha256": "99242d0b3f74043641a1bb351ba29022804fe10282654ad3f7267650cecdef10",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_5260.parquet",
+      "bytes": 55821,
+      "sha256": "e00b6af16631c066a82dcfbd170cfa42eecd43283a5ef70cd64cbf692e1ef495",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_5273.parquet",
+      "bytes": 24149,
+      "sha256": "92847cd0a1dea6ca4e557ce6c7a2ee9d01ef3860ca9ea1ba519cb49cf58f76d7",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_5386.parquet",
+      "bytes": 26331,
+      "sha256": "53a075098c71711c7e4282fd3d49414b82593f84bc66e060eb2757481c9e675b",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_5441.parquet",
+      "bytes": 23828,
+      "sha256": "74965aa83b39b4de7168e0ffd417af383cd928208cd2a71e4d5d7c349bf181d6",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_5743.parquet",
+      "bytes": 61286,
+      "sha256": "0a3a02cd22017586ac7b190654fa068ff0caf4c71917ca76bbd728cd1a7a0e97",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "art_sbp": "Solar8000/ART_SBP",
+        "art_dbp": "Solar8000/ART_DBP",
+        "art_mbp": "Solar8000/ART_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_5848.parquet",
+      "bytes": 42233,
+      "sha256": "fb09d89ca0ee9bc4a0da158b0551b07cbdb73140526f3d6a4600e5137b58552a",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "art_sbp": "Solar8000/ART_SBP",
+        "art_dbp": "Solar8000/ART_DBP",
+        "art_mbp": "Solar8000/ART_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    },
+    {
+      "path": "case_6155.parquet",
+      "bytes": 36396,
+      "sha256": "f16a72dd3668b582ff05bb7341fa48bdf135b84154d80e0ada1c5ff9469eb78a",
+      "tracks": {
+        "hr": "Solar8000/HR",
+        "spo2": "Solar8000/PLETH_SPO2",
+        "temp": "Solar8000/BT",
+        "rr": "Solar8000/RR_CO2",
+        "nibp_sbp": "Solar8000/NIBP_SBP",
+        "nibp_dbp": "Solar8000/NIBP_DBP",
+        "nibp_mbp": "Solar8000/NIBP_MBP",
+        "fio2": "Primus/FIO2"
+      }
+    }
+  ]
+}

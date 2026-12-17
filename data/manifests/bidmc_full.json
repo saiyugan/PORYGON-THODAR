@@ -1,0 +1,1446 @@
+{
+  "dataset_id": "bidmc_full",
+  "source": "https://physionet.org/files/bidmc/1.0.0/",
+  "version": "1.0.0",
+  "licence": "ODC-By 1.0",
+  "retrieved_at_utc": "2026-12-10T08:32:50+00:00",
+  "checksum_source": "https://physionet.org/files/bidmc/1.0.0/SHA256SUMS.txt",
+  "checksum_file_sha256": "e28756681318a18d9c682a68cdff65efcaccb3ece40cfccd380540b77a3fdd6d",
+  "local_folder": "~/khacks-data/raw/bidmc_full",
+  "file_count": 159,
+  "total_bytes": 153328190,
+  "files": [
+    {
+      "path": "bidmc_csv/bidmc_01_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_01_Breaths.csv",
+      "bytes": 2039,
+      "sha256": "698846517e27e7789d855875bae9774db3c189900efae8e486c300ed5ce58037",
+      "upstream_sha256": "698846517e27e7789d855875bae9774db3c189900efae8e486c300ed5ce58037",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_01_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_01_Numerics.csv",
+      "bytes": 7644,
+      "sha256": "27d43794cf2e7150db10e8bfe61d2bfdb26873a8f1629ffc5fbee5c9a4eb6ef5",
+      "upstream_sha256": "27d43794cf2e7150db10e8bfe61d2bfdb26873a8f1629ffc5fbee5c9a4eb6ef5",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_01_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_01_Signals.csv",
+      "bytes": 2678552,
+      "sha256": "21495169cc36e82352d8e12cc6430927946d02d240b030715088d02396ea2d5c",
+      "upstream_sha256": "21495169cc36e82352d8e12cc6430927946d02d240b030715088d02396ea2d5c",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_02_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_02_Breaths.csv",
+      "bytes": 1483,
+      "sha256": "b17230d3a2b3f7063b3a2e9b4dc94e46bf02c1dc7b3f71ee0507e0598d6609ac",
+      "upstream_sha256": "b17230d3a2b3f7063b3a2e9b4dc94e46bf02c1dc7b3f71ee0507e0598d6609ac",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_02_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_02_Numerics.csv",
+      "bytes": 8094,
+      "sha256": "99aef20b2846815d45ecde184da753de58c8a85b7dd7af74a2f4c5282013704d",
+      "upstream_sha256": "99aef20b2846815d45ecde184da753de58c8a85b7dd7af74a2f4c5282013704d",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_02_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_02_Signals.csv",
+      "bytes": 2771917,
+      "sha256": "cbe4cc6532df50aaa56382cc6348effc76ed2347f6562a590876a0dfb747e2ea",
+      "upstream_sha256": "cbe4cc6532df50aaa56382cc6348effc76ed2347f6562a590876a0dfb747e2ea",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_03_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_03_Breaths.csv",
+      "bytes": 1717,
+      "sha256": "13369112102198ee51b291164c61614a06c73cc9edfa66af6b7070b786dded5f",
+      "upstream_sha256": "13369112102198ee51b291164c61614a06c73cc9edfa66af6b7070b786dded5f",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_03_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_03_Numerics.csv",
+      "bytes": 7619,
+      "sha256": "6666475c072fe079f35f1fffe0890a97b56d1086985f8a5d76a23b88eb6c6036",
+      "upstream_sha256": "6666475c072fe079f35f1fffe0890a97b56d1086985f8a5d76a23b88eb6c6036",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_03_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_03_Signals.csv",
+      "bytes": 3155425,
+      "sha256": "c8a642b9d5c0054d401489a96b050f8977890fa45c7ffe1f778bd32ce7086c53",
+      "upstream_sha256": "c8a642b9d5c0054d401489a96b050f8977890fa45c7ffe1f778bd32ce7086c53",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_04_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_04_Breaths.csv",
+      "bytes": 1611,
+      "sha256": "ffbdd1b8bcd1047e45cca343487a2f3bc74fcf4b0a8c09a1d0951bc83c710d17",
+      "upstream_sha256": "ffbdd1b8bcd1047e45cca343487a2f3bc74fcf4b0a8c09a1d0951bc83c710d17",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_04_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_04_Numerics.csv",
+      "bytes": 7618,
+      "sha256": "2d3f34558f11ae5ff4170793942c86fd76ecc9c11a3868fd9dbaabf3249ee121",
+      "upstream_sha256": "2d3f34558f11ae5ff4170793942c86fd76ecc9c11a3868fd9dbaabf3249ee121",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_04_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_04_Signals.csv",
+      "bytes": 3305980,
+      "sha256": "46363e8552709b13b0ff35fc81914f441ac84e1ee656a5f5dbbf66cf7bcfea59",
+      "upstream_sha256": "46363e8552709b13b0ff35fc81914f441ac84e1ee656a5f5dbbf66cf7bcfea59",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_05_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_05_Breaths.csv",
+      "bytes": 621,
+      "sha256": "a3e0d2c3e4d7f999e448fe98eecaa7cf4db3ae3946197045505c7f9821cd25f7",
+      "upstream_sha256": "a3e0d2c3e4d7f999e448fe98eecaa7cf4db3ae3946197045505c7f9821cd25f7",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_05_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_05_Numerics.csv",
+      "bytes": 7836,
+      "sha256": "b26e17895c9961bf36c0172e0da2fd58120e30ab6df5c21a3cfc56665630c308",
+      "upstream_sha256": "b26e17895c9961bf36c0172e0da2fd58120e30ab6df5c21a3cfc56665630c308",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_05_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_05_Signals.csv",
+      "bytes": 2628692,
+      "sha256": "1963671232fca4962400f660bcb437db3d53a414de2f9538ca423a67212112cf",
+      "upstream_sha256": "1963671232fca4962400f660bcb437db3d53a414de2f9538ca423a67212112cf",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_06_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_06_Breaths.csv",
+      "bytes": 1939,
+      "sha256": "b7675b1d7a5633f602e3aa5060853487be818193d044e3b340907a1738d53f89",
+      "upstream_sha256": "b7675b1d7a5633f602e3aa5060853487be818193d044e3b340907a1738d53f89",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_06_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_06_Numerics.csv",
+      "bytes": 7619,
+      "sha256": "d7b221639fe1baa3360544ac6507af78871ec190ac79a44f122ddde119c22d05",
+      "upstream_sha256": "d7b221639fe1baa3360544ac6507af78871ec190ac79a44f122ddde119c22d05",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_06_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_06_Signals.csv",
+      "bytes": 3515832,
+      "sha256": "fd82ddab95eb5c0d83b5e68f787809f29f8c3d2e3c02f6798d8630bc093e1a51",
+      "upstream_sha256": "fd82ddab95eb5c0d83b5e68f787809f29f8c3d2e3c02f6798d8630bc093e1a51",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_07_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_07_Breaths.csv",
+      "bytes": 1925,
+      "sha256": "855dba26b1e3f3389bfab2ebde74d4ad3ba0ab8a4d6480ea6f6fdb95b7454354",
+      "upstream_sha256": "855dba26b1e3f3389bfab2ebde74d4ad3ba0ab8a4d6480ea6f6fdb95b7454354",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_07_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_07_Numerics.csv",
+      "bytes": 7619,
+      "sha256": "ea43103b33f9cb4d5b99076d642f79819b971a5b177dae8e30718f32bd240d00",
+      "upstream_sha256": "ea43103b33f9cb4d5b99076d642f79819b971a5b177dae8e30718f32bd240d00",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_07_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_07_Signals.csv",
+      "bytes": 3502846,
+      "sha256": "eb58108883ba819b26eb80e1984e395b31b4cb7fb4c3341c84b733bff97d090f",
+      "upstream_sha256": "eb58108883ba819b26eb80e1984e395b31b4cb7fb4c3341c84b733bff97d090f",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_08_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_08_Breaths.csv",
+      "bytes": 2043,
+      "sha256": "d587152a09d862378484bb3ce6d9a148cce4f6cf788df9248c10666acbc6bbed",
+      "upstream_sha256": "d587152a09d862378484bb3ce6d9a148cce4f6cf788df9248c10666acbc6bbed",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_08_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_08_Numerics.csv",
+      "bytes": 8304,
+      "sha256": "a2d66b1e07d2845a3a9e50329bdea1288fa98f7adaca5cd8077cb091104c96f2",
+      "upstream_sha256": "a2d66b1e07d2845a3a9e50329bdea1288fa98f7adaca5cd8077cb091104c96f2",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_08_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_08_Signals.csv",
+      "bytes": 3583173,
+      "sha256": "3f2d0e9711ef2225e3ad3f25544140270ed88e34409ea456eb7c95a765ca69fc",
+      "upstream_sha256": "3f2d0e9711ef2225e3ad3f25544140270ed88e34409ea456eb7c95a765ca69fc",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_09_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_09_Breaths.csv",
+      "bytes": 1939,
+      "sha256": "1f112207036b4a7c496e25204c834d3c785edde313443656af1edbb971e020e2",
+      "upstream_sha256": "1f112207036b4a7c496e25204c834d3c785edde313443656af1edbb971e020e2",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_09_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_09_Numerics.csv",
+      "bytes": 7618,
+      "sha256": "f73d989891d2eed70868750aa9529c148bd90d771b4c8b199e815c68f00f7932",
+      "upstream_sha256": "f73d989891d2eed70868750aa9529c148bd90d771b4c8b199e815c68f00f7932",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_09_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_09_Signals.csv",
+      "bytes": 3265636,
+      "sha256": "512173b79872d29d3b572bcd3a7b91f69d331eb78fe580d82e3faecfda8dd04b",
+      "upstream_sha256": "512173b79872d29d3b572bcd3a7b91f69d331eb78fe580d82e3faecfda8dd04b",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_10_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_10_Breaths.csv",
+      "bytes": 1821,
+      "sha256": "f57b75c32d95ba4dd1b340d04b2a1e1881ff273e983f37a21dc18959a585eec6",
+      "upstream_sha256": "f57b75c32d95ba4dd1b340d04b2a1e1881ff273e983f37a21dc18959a585eec6",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_10_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_10_Numerics.csv",
+      "bytes": 7638,
+      "sha256": "fc697ba7af8bb74eed871ab0eba10f4913ad14633e9e6b6337cdc19d03fb6df0",
+      "upstream_sha256": "fc697ba7af8bb74eed871ab0eba10f4913ad14633e9e6b6337cdc19d03fb6df0",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_10_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_10_Signals.csv",
+      "bytes": 3197147,
+      "sha256": "36b50117c1445d929f551ecdd1cb1d4f243ec78f687a253dea27a5046693d662",
+      "upstream_sha256": "36b50117c1445d929f551ecdd1cb1d4f243ec78f687a253dea27a5046693d662",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_11_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_11_Breaths.csv",
+      "bytes": 1455,
+      "sha256": "c3b7ba78919895566d6134649bf8b5c7c572d11f32a8845cb1b269d45ec329ca",
+      "upstream_sha256": "c3b7ba78919895566d6134649bf8b5c7c572d11f32a8845cb1b269d45ec329ca",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_11_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_11_Numerics.csv",
+      "bytes": 7760,
+      "sha256": "8adf747b0c52ea69cea47a8562149b68cb900b9b99215e6e17a33f88ad62f664",
+      "upstream_sha256": "8adf747b0c52ea69cea47a8562149b68cb900b9b99215e6e17a33f88ad62f664",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_11_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_11_Signals.csv",
+      "bytes": 2762383,
+      "sha256": "64b931ccd9f6b94b293a8ff0558eca000d32a8c5c790247c04e5a883b259200f",
+      "upstream_sha256": "64b931ccd9f6b94b293a8ff0558eca000d32a8c5c790247c04e5a883b259200f",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_12_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_12_Breaths.csv",
+      "bytes": 1831,
+      "sha256": "754d147e4073d840e2cb668660cf7894debf9995143998e34c136f71d983f19c",
+      "upstream_sha256": "754d147e4073d840e2cb668660cf7894debf9995143998e34c136f71d983f19c",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_12_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_12_Numerics.csv",
+      "bytes": 7618,
+      "sha256": "9add05d655e275b955bd8462be9c65433eb9c6433d0c567f25b6f984ccdbd8d4",
+      "upstream_sha256": "9add05d655e275b955bd8462be9c65433eb9c6433d0c567f25b6f984ccdbd8d4",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_12_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_12_Signals.csv",
+      "bytes": 2799995,
+      "sha256": "12b32c92e49c243ce8921b96ff25ac5fa0e6b22c7d1da289336893a3f7f6b32a",
+      "upstream_sha256": "12b32c92e49c243ce8921b96ff25ac5fa0e6b22c7d1da289336893a3f7f6b32a",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_13_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_13_Breaths.csv",
+      "bytes": 1973,
+      "sha256": "a5aa67976df1a2fc338b67aa99677e2560cc22aaeb877bc5cac35e9803f15ef6",
+      "upstream_sha256": "a5aa67976df1a2fc338b67aa99677e2560cc22aaeb877bc5cac35e9803f15ef6",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_13_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_13_Numerics.csv",
+      "bytes": 7953,
+      "sha256": "62602513f381e50b3e7692ba3757995ea348f0896c5242b701cb105471addac1",
+      "upstream_sha256": "62602513f381e50b3e7692ba3757995ea348f0896c5242b701cb105471addac1",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_13_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_13_Signals.csv",
+      "bytes": 2760574,
+      "sha256": "a8edeba2345203812c8983175998c270642b6fa143a46c13d24dc678050cd35d",
+      "upstream_sha256": "a8edeba2345203812c8983175998c270642b6fa143a46c13d24dc678050cd35d",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_14_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_14_Breaths.csv",
+      "bytes": 1339,
+      "sha256": "49654e35bf41cf668cd661491556242c17b83cf19453320d291666db859a4174",
+      "upstream_sha256": "49654e35bf41cf668cd661491556242c17b83cf19453320d291666db859a4174",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_14_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_14_Numerics.csv",
+      "bytes": 7671,
+      "sha256": "773a11554b7e4f1038bb02d8c3587c762a5e6d7ff28a08c76462800681d2ec14",
+      "upstream_sha256": "773a11554b7e4f1038bb02d8c3587c762a5e6d7ff28a08c76462800681d2ec14",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_14_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_14_Signals.csv",
+      "bytes": 2840388,
+      "sha256": "715637c6c00309746a57933d0074c3565257716521b46aa1810e0e2d91a8db93",
+      "upstream_sha256": "715637c6c00309746a57933d0074c3565257716521b46aa1810e0e2d91a8db93",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_15_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_15_Breaths.csv",
+      "bytes": 1480,
+      "sha256": "ca90ae89f4f0d8a6f42f0edf5d84a687731d31c3b235ca7c718793db078978aa",
+      "upstream_sha256": "ca90ae89f4f0d8a6f42f0edf5d84a687731d31c3b235ca7c718793db078978aa",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_15_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_15_Numerics.csv",
+      "bytes": 8578,
+      "sha256": "6091ee8d95ecdec37b150391a02bde9a60da56f76fb41f7ebbd5e15482b0fb4d",
+      "upstream_sha256": "6091ee8d95ecdec37b150391a02bde9a60da56f76fb41f7ebbd5e15482b0fb4d",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_15_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_15_Signals.csv",
+      "bytes": 2762890,
+      "sha256": "61497ee21946cbef61bec9fe3fde83ea6299a73f675c6b7d9d9dac00e287abdd",
+      "upstream_sha256": "61497ee21946cbef61bec9fe3fde83ea6299a73f675c6b7d9d9dac00e287abdd",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_16_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_16_Breaths.csv",
+      "bytes": 1881,
+      "sha256": "a3bb8a50dc5c5bde24eed8c2cd88c026251c67584f61f8ed650ce0c5e31eb9cf",
+      "upstream_sha256": "a3bb8a50dc5c5bde24eed8c2cd88c026251c67584f61f8ed650ce0c5e31eb9cf",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_16_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_16_Numerics.csv",
+      "bytes": 8600,
+      "sha256": "678d1272874fdb6bea78981556729589ac2a56d055d95b980e1972a2a0f1ca26",
+      "upstream_sha256": "678d1272874fdb6bea78981556729589ac2a56d055d95b980e1972a2a0f1ca26",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_16_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_16_Signals.csv",
+      "bytes": 2591123,
+      "sha256": "cb2a73645b4e6ae9c7bbaad2edb2811664f1a66b51630e2111e1245422c6d0d5",
+      "upstream_sha256": "cb2a73645b4e6ae9c7bbaad2edb2811664f1a66b51630e2111e1245422c6d0d5",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_17_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_17_Breaths.csv",
+      "bytes": 1661,
+      "sha256": "66ff32a2e47e618ea09385be2518a54126b00c675ffa8e9d6f2ae82e2cdba111",
+      "upstream_sha256": "66ff32a2e47e618ea09385be2518a54126b00c675ffa8e9d6f2ae82e2cdba111",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_17_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_17_Numerics.csv",
+      "bytes": 7618,
+      "sha256": "8dae48b1f0e48f105e0d838db6aff307ac24d2b403753e3f716b093190054b11",
+      "upstream_sha256": "8dae48b1f0e48f105e0d838db6aff307ac24d2b403753e3f716b093190054b11",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_17_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_17_Signals.csv",
+      "bytes": 2613799,
+      "sha256": "35ee803bafd453f7d57756f0b7a3717367be84c986d20256240c11c81a68fa08",
+      "upstream_sha256": "35ee803bafd453f7d57756f0b7a3717367be84c986d20256240c11c81a68fa08",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_18_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_18_Breaths.csv",
+      "bytes": 1737,
+      "sha256": "2eb7bc017f9a90977a8dc48542aca72f35b63a9bd7d394140fe10de24b05edf4",
+      "upstream_sha256": "2eb7bc017f9a90977a8dc48542aca72f35b63a9bd7d394140fe10de24b05edf4",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_18_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_18_Numerics.csv",
+      "bytes": 7618,
+      "sha256": "4febc6cb99d1552096a299b4b17a1c6f1691028b4a11f29f55a6b8947045694d",
+      "upstream_sha256": "4febc6cb99d1552096a299b4b17a1c6f1691028b4a11f29f55a6b8947045694d",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_18_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_18_Signals.csv",
+      "bytes": 2793119,
+      "sha256": "2efa8c0a284ea51cbb0eec3e39187ba1b3fa5e989c2414691057b4a43a2f9763",
+      "upstream_sha256": "2efa8c0a284ea51cbb0eec3e39187ba1b3fa5e989c2414691057b4a43a2f9763",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_19_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_19_Breaths.csv",
+      "bytes": 1540,
+      "sha256": "ccd976749bc94fe88ae09fe4a3ed404c5633169e95d341420bb3ac0c3a5c51c9",
+      "upstream_sha256": "ccd976749bc94fe88ae09fe4a3ed404c5633169e95d341420bb3ac0c3a5c51c9",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_19_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_19_Numerics.csv",
+      "bytes": 8165,
+      "sha256": "13175fb31a4aca05077f7bb322fd0cee4266e0f5a6354db3bb16a5c9606b3dbb",
+      "upstream_sha256": "13175fb31a4aca05077f7bb322fd0cee4266e0f5a6354db3bb16a5c9606b3dbb",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_19_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_19_Signals.csv",
+      "bytes": 2751994,
+      "sha256": "7a7750aec599b6e08406a823f30a1d4f3c3f1c88c7e9179790411e2e530b42e4",
+      "upstream_sha256": "7a7750aec599b6e08406a823f30a1d4f3c3f1c88c7e9179790411e2e530b42e4",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_20_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_20_Breaths.csv",
+      "bytes": 1477,
+      "sha256": "4ce661a7c6fa9835552ec9b81ba5c1ce3866ced7a03f7da2af9ca46d50e88d86",
+      "upstream_sha256": "4ce661a7c6fa9835552ec9b81ba5c1ce3866ced7a03f7da2af9ca46d50e88d86",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_20_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_20_Numerics.csv",
+      "bytes": 8015,
+      "sha256": "2ea4edae03abe216a3625ac94e668dd41691e39cc1fa543f3da08dbb50df0d1e",
+      "upstream_sha256": "2ea4edae03abe216a3625ac94e668dd41691e39cc1fa543f3da08dbb50df0d1e",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_20_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_20_Signals.csv",
+      "bytes": 2659532,
+      "sha256": "d26c85f5e25222ee0afe722df808e3dd4bdc95e41ac51e4ef819dde8ad374603",
+      "upstream_sha256": "d26c85f5e25222ee0afe722df808e3dd4bdc95e41ac51e4ef819dde8ad374603",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_21_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_21_Breaths.csv",
+      "bytes": 1745,
+      "sha256": "d94036563f2b5de3bf7f51e547f80e3e28be0db0702fc142ad404e4b3920780c",
+      "upstream_sha256": "d94036563f2b5de3bf7f51e547f80e3e28be0db0702fc142ad404e4b3920780c",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_21_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_21_Numerics.csv",
+      "bytes": 9061,
+      "sha256": "be4102f8b9aad57f2c286b0a3d7fbef55474234ea2c5ab769232dd6fd13e51f6",
+      "upstream_sha256": "be4102f8b9aad57f2c286b0a3d7fbef55474234ea2c5ab769232dd6fd13e51f6",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_21_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_21_Signals.csv",
+      "bytes": 2660119,
+      "sha256": "3c36c96d58803596222a1639d1c338fc758b4cfeb3ac75420ceea520fd30a206",
+      "upstream_sha256": "3c36c96d58803596222a1639d1c338fc758b4cfeb3ac75420ceea520fd30a206",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_22_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_22_Breaths.csv",
+      "bytes": 1807,
+      "sha256": "43b7a624f33110a0e429ed2c10850da0b1fb4e25cb1296f10559146cb4181850",
+      "upstream_sha256": "43b7a624f33110a0e429ed2c10850da0b1fb4e25cb1296f10559146cb4181850",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_22_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_22_Numerics.csv",
+      "bytes": 7618,
+      "sha256": "13237e200810c0738d1ab09d47a078cf5b410b5ba0f831257396ddd19fdc9e46",
+      "upstream_sha256": "13237e200810c0738d1ab09d47a078cf5b410b5ba0f831257396ddd19fdc9e46",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_22_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_22_Signals.csv",
+      "bytes": 3485803,
+      "sha256": "3e40bf7b43a15c247023cce4ca02beff72b5e463b2680bd1f6c2e391de147f89",
+      "upstream_sha256": "3e40bf7b43a15c247023cce4ca02beff72b5e463b2680bd1f6c2e391de147f89",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_23_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_23_Breaths.csv",
+      "bytes": 1737,
+      "sha256": "335f5d7f3bcb29c0ccb8de05f1b71db64bf3120e658b26d6013140718681e73c",
+      "upstream_sha256": "335f5d7f3bcb29c0ccb8de05f1b71db64bf3120e658b26d6013140718681e73c",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_23_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_23_Numerics.csv",
+      "bytes": 7640,
+      "sha256": "cd5f93648fc417c7bdf31c23e23d0fdfb08f06dce2dd0ae8d1111ed370eaeeca",
+      "upstream_sha256": "cd5f93648fc417c7bdf31c23e23d0fdfb08f06dce2dd0ae8d1111ed370eaeeca",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_23_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_23_Signals.csv",
+      "bytes": 3133890,
+      "sha256": "3cedad370183b86759024c4c8c02d317a04fd91291fd5470e8e18268349674a6",
+      "upstream_sha256": "3cedad370183b86759024c4c8c02d317a04fd91291fd5470e8e18268349674a6",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_24_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_24_Breaths.csv",
+      "bytes": 2156,
+      "sha256": "9386936d53a599f18f69e9182ca48300dbdd036b61e43b0fd58c968309828fae",
+      "upstream_sha256": "9386936d53a599f18f69e9182ca48300dbdd036b61e43b0fd58c968309828fae",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_24_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_24_Numerics.csv",
+      "bytes": 7799,
+      "sha256": "48b2d49f3f22fc9a156590a4366e29654b79ca03be19bb17b8250c89b6ff113a",
+      "upstream_sha256": "48b2d49f3f22fc9a156590a4366e29654b79ca03be19bb17b8250c89b6ff113a",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_24_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_24_Signals.csv",
+      "bytes": 3546115,
+      "sha256": "c7e6e56af3c822521c90769c427e97ebf98121cd1801f6f4dea3d09d963746e7",
+      "upstream_sha256": "c7e6e56af3c822521c90769c427e97ebf98121cd1801f6f4dea3d09d963746e7",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_25_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_25_Breaths.csv",
+      "bytes": 1565,
+      "sha256": "8c809581417fda4a087c38e8360879726ec6e642c4186afab605ec11272abb67",
+      "upstream_sha256": "8c809581417fda4a087c38e8360879726ec6e642c4186afab605ec11272abb67",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_25_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_25_Numerics.csv",
+      "bytes": 8581,
+      "sha256": "215ab08fc17791af1c0391d9ee7554d825518195c9dfb12f8e03135a06808c46",
+      "upstream_sha256": "215ab08fc17791af1c0391d9ee7554d825518195c9dfb12f8e03135a06808c46",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_25_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_25_Signals.csv",
+      "bytes": 2765128,
+      "sha256": "d6a98ad4acb9ca578e3b377d094b6a7892294e7e26c1d3c0135bd88520c6b755",
+      "upstream_sha256": "d6a98ad4acb9ca578e3b377d094b6a7892294e7e26c1d3c0135bd88520c6b755",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_26_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_26_Breaths.csv",
+      "bytes": 1642,
+      "sha256": "3fd2da8fd6d846abf289b2af20db3d58d322abed4f37bbda8dfc7e52dcd90e32",
+      "upstream_sha256": "3fd2da8fd6d846abf289b2af20db3d58d322abed4f37bbda8dfc7e52dcd90e32",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_26_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_26_Numerics.csv",
+      "bytes": 7618,
+      "sha256": "d7ff9690fc6662cfb7a1cb1f66c99d3af71984cc6a6c42d5c3e242bb23b2f314",
+      "upstream_sha256": "d7ff9690fc6662cfb7a1cb1f66c99d3af71984cc6a6c42d5c3e242bb23b2f314",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_26_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_26_Signals.csv",
+      "bytes": 2695152,
+      "sha256": "97873512194c7ac28c9acf9a5574effbe1c52661ed15d70254956e6ce0790c69",
+      "upstream_sha256": "97873512194c7ac28c9acf9a5574effbe1c52661ed15d70254956e6ce0790c69",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_27_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_27_Breaths.csv",
+      "bytes": 1087,
+      "sha256": "ab74abb38757ffa006f998530615dd95bffda3d5590d4b6d94c3f6c7a5a97e1f",
+      "upstream_sha256": "ab74abb38757ffa006f998530615dd95bffda3d5590d4b6d94c3f6c7a5a97e1f",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_27_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_27_Numerics.csv",
+      "bytes": 7530,
+      "sha256": "5edb8cbfbc401f4a9ee67cd4e2933c4fdc0d3f83325cb8b51f1839f644e36a82",
+      "upstream_sha256": "5edb8cbfbc401f4a9ee67cd4e2933c4fdc0d3f83325cb8b51f1839f644e36a82",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_27_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_27_Signals.csv",
+      "bytes": 2830063,
+      "sha256": "161c7e5e03b146a25439db10364cdee262dc74f08509a8eedca397815c2bff64",
+      "upstream_sha256": "161c7e5e03b146a25439db10364cdee262dc74f08509a8eedca397815c2bff64",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_28_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_28_Breaths.csv",
+      "bytes": 1752,
+      "sha256": "2f98c94c51808ec73980469c4f888b42773078f8db22dd47f4056b42f0a79f6b",
+      "upstream_sha256": "2f98c94c51808ec73980469c4f888b42773078f8db22dd47f4056b42f0a79f6b",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_28_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_28_Numerics.csv",
+      "bytes": 8070,
+      "sha256": "6a26b5947bb249b60570edf601a05d12d69282d131671ddb03d34c9ba79d051c",
+      "upstream_sha256": "6a26b5947bb249b60570edf601a05d12d69282d131671ddb03d34c9ba79d051c",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_28_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_28_Signals.csv",
+      "bytes": 2966334,
+      "sha256": "730883ded213bc9665978fac63a333c0fc309dc3092609740a961f750a00fa46",
+      "upstream_sha256": "730883ded213bc9665978fac63a333c0fc309dc3092609740a961f750a00fa46",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_29_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_29_Breaths.csv",
+      "bytes": 1819,
+      "sha256": "b487055d0d089ae57a24821df3665683021a8437af6c3a78d888efff632d6da0",
+      "upstream_sha256": "b487055d0d089ae57a24821df3665683021a8437af6c3a78d888efff632d6da0",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_29_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_29_Numerics.csv",
+      "bytes": 7619,
+      "sha256": "05d6eb6ad74bfde8af0bfffba3f0c81b5e5139589d376a693cb434fdc508250a",
+      "upstream_sha256": "05d6eb6ad74bfde8af0bfffba3f0c81b5e5139589d376a693cb434fdc508250a",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_29_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_29_Signals.csv",
+      "bytes": 3161136,
+      "sha256": "66261436c7fce120f7195b8da1779c08c68331889e6a0230c89593ec77d0c5c4",
+      "upstream_sha256": "66261436c7fce120f7195b8da1779c08c68331889e6a0230c89593ec77d0c5c4",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_30_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_30_Breaths.csv",
+      "bytes": 1801,
+      "sha256": "aadfedbfef61776a64fae6a89a5e788e08928a4040cafae47fb13e4b8672f91e",
+      "upstream_sha256": "aadfedbfef61776a64fae6a89a5e788e08928a4040cafae47fb13e4b8672f91e",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_30_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_30_Numerics.csv",
+      "bytes": 7618,
+      "sha256": "a4f6a00823b0053586f2deb91820a34bb06468efba74503b3d20574f2e495f79",
+      "upstream_sha256": "a4f6a00823b0053586f2deb91820a34bb06468efba74503b3d20574f2e495f79",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_30_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_30_Signals.csv",
+      "bytes": 2788894,
+      "sha256": "6f3707fccfca8c0d5563ff11ab92581bc6eaedae0710a715ceca921be751dd6c",
+      "upstream_sha256": "6f3707fccfca8c0d5563ff11ab92581bc6eaedae0710a715ceca921be751dd6c",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_31_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_31_Breaths.csv",
+      "bytes": 1736,
+      "sha256": "52860719713e260a152984ff5318c14493d268bec19f2b425b1720a669a5cbf8",
+      "upstream_sha256": "52860719713e260a152984ff5318c14493d268bec19f2b425b1720a669a5cbf8",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_31_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_31_Numerics.csv",
+      "bytes": 8100,
+      "sha256": "179f04948e1be00583cf6d6c73427bbd05cd23cca9891eb60f72b333e58cd971",
+      "upstream_sha256": "179f04948e1be00583cf6d6c73427bbd05cd23cca9891eb60f72b333e58cd971",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_31_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_31_Signals.csv",
+      "bytes": 2720869,
+      "sha256": "90087fd07a7bcb1a7cc552ac1d0a22f95cb451db19c4bb3d03cc336540df8197",
+      "upstream_sha256": "90087fd07a7bcb1a7cc552ac1d0a22f95cb451db19c4bb3d03cc336540df8197",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_32_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_32_Breaths.csv",
+      "bytes": 2351,
+      "sha256": "e44d12f68a1b03c13a518b7f4d7c06e1922cccb2e1faba22c3a8d64566d8ed8b",
+      "upstream_sha256": "e44d12f68a1b03c13a518b7f4d7c06e1922cccb2e1faba22c3a8d64566d8ed8b",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_32_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_32_Numerics.csv",
+      "bytes": 7619,
+      "sha256": "1a9bb8fdde296519c2a265a2e73fab2e6b74ad63080960cdf0afbbb5668fd232",
+      "upstream_sha256": "1a9bb8fdde296519c2a265a2e73fab2e6b74ad63080960cdf0afbbb5668fd232",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_32_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_32_Signals.csv",
+      "bytes": 2815227,
+      "sha256": "f153d924d1971546a5f85b0e28bd41ca8c9362c08c00c0b7894b65710829fd2f",
+      "upstream_sha256": "f153d924d1971546a5f85b0e28bd41ca8c9362c08c00c0b7894b65710829fd2f",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_33_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_33_Breaths.csv",
+      "bytes": 1305,
+      "sha256": "b5433da99cc56149afd2b1c5fe7e2e996bad46d4e55a5aba75ed6c7a4f6e9fd8",
+      "upstream_sha256": "b5433da99cc56149afd2b1c5fe7e2e996bad46d4e55a5aba75ed6c7a4f6e9fd8",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_33_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_33_Numerics.csv",
+      "bytes": 7619,
+      "sha256": "eb99b7cb224b2dc21931a4dbd358f19adb0507dd263c1bd653c9e4d5a9a45817",
+      "upstream_sha256": "eb99b7cb224b2dc21931a4dbd358f19adb0507dd263c1bd653c9e4d5a9a45817",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_33_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_33_Signals.csv",
+      "bytes": 2679772,
+      "sha256": "41d6e6bdfbadfa92cf2c82e032240752b5478b67d6e0f3f41c7dfeb40bdaa870",
+      "upstream_sha256": "41d6e6bdfbadfa92cf2c82e032240752b5478b67d6e0f3f41c7dfeb40bdaa870",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_34_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_34_Breaths.csv",
+      "bytes": 1695,
+      "sha256": "743b5fdb988a7db1163d6031ae5645217dd81481b711657c5f2d6c36fdb4b871",
+      "upstream_sha256": "743b5fdb988a7db1163d6031ae5645217dd81481b711657c5f2d6c36fdb4b871",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_34_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_34_Numerics.csv",
+      "bytes": 8099,
+      "sha256": "3cb5d0c349a1f480069dee797c5f51421c00cbd64ef271a228ab76f368720258",
+      "upstream_sha256": "3cb5d0c349a1f480069dee797c5f51421c00cbd64ef271a228ab76f368720258",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_34_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_34_Signals.csv",
+      "bytes": 2897467,
+      "sha256": "05c87d853d418719dca986f4a9d85d50f034c04caeaa843a063cca834ae570c8",
+      "upstream_sha256": "05c87d853d418719dca986f4a9d85d50f034c04caeaa843a063cca834ae570c8",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_35_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_35_Breaths.csv",
+      "bytes": 1712,
+      "sha256": "8812e202d49a41e4ddf89b1f8634428936fee1d594dd23363c026e9209029e9c",
+      "upstream_sha256": "8812e202d49a41e4ddf89b1f8634428936fee1d594dd23363c026e9209029e9c",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_35_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_35_Numerics.csv",
+      "bytes": 8323,
+      "sha256": "8c468f327a2cdc44abdc12bdf8acbe3fc1cea9caeb30d43968e48b62760c7e7d",
+      "upstream_sha256": "8c468f327a2cdc44abdc12bdf8acbe3fc1cea9caeb30d43968e48b62760c7e7d",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_35_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_35_Signals.csv",
+      "bytes": 2455080,
+      "sha256": "f7073289b8cacd266a607f5c9759612177b0d3215a255e2ed2808b004db5d096",
+      "upstream_sha256": "f7073289b8cacd266a607f5c9759612177b0d3215a255e2ed2808b004db5d096",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_36_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_36_Breaths.csv",
+      "bytes": 1786,
+      "sha256": "510e469ba0d132226a5fd0244f5a0ac9141a6e13a33ff8c73ba08be77530bebd",
+      "upstream_sha256": "510e469ba0d132226a5fd0244f5a0ac9141a6e13a33ff8c73ba08be77530bebd",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_36_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_36_Numerics.csv",
+      "bytes": 7619,
+      "sha256": "7c7b922e9d6067fc673e17625c31b5897aeeef93e993532c31f0006b62115219",
+      "upstream_sha256": "7c7b922e9d6067fc673e17625c31b5897aeeef93e993532c31f0006b62115219",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_36_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_36_Signals.csv",
+      "bytes": 2795341,
+      "sha256": "c70ee4544ecca539195a049726ad3e7e011cf62f3e54d7d1b2a177c8f0c24253",
+      "upstream_sha256": "c70ee4544ecca539195a049726ad3e7e011cf62f3e54d7d1b2a177c8f0c24253",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_37_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_37_Breaths.csv",
+      "bytes": 1797,
+      "sha256": "b09778166264cdb3a320d5e8cc2b591894b9152fbcc04e1720e78c611c468e19",
+      "upstream_sha256": "b09778166264cdb3a320d5e8cc2b591894b9152fbcc04e1720e78c611c468e19",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_37_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_37_Numerics.csv",
+      "bytes": 7874,
+      "sha256": "300fd4400debdf1842adeb51d44d9a253214e5253cbadbf73babf7612d5634d4",
+      "upstream_sha256": "300fd4400debdf1842adeb51d44d9a253214e5253cbadbf73babf7612d5634d4",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_37_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_37_Signals.csv",
+      "bytes": 2764697,
+      "sha256": "320fede399f3254c3ef3a723147ddcbe2048608d09b9ee8dd13e41037b0220c1",
+      "upstream_sha256": "320fede399f3254c3ef3a723147ddcbe2048608d09b9ee8dd13e41037b0220c1",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_38_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_38_Breaths.csv",
+      "bytes": 1545,
+      "sha256": "f6d36ac15f0aed02a273d3ce452df22a4b10a7157d276d233c9c23163a947f73",
+      "upstream_sha256": "f6d36ac15f0aed02a273d3ce452df22a4b10a7157d276d233c9c23163a947f73",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_38_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_38_Numerics.csv",
+      "bytes": 7618,
+      "sha256": "7e339a0c54c768da500f34641a650c0124cb920d923f04fb424f9b80b2951078",
+      "upstream_sha256": "7e339a0c54c768da500f34641a650c0124cb920d923f04fb424f9b80b2951078",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_38_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_38_Signals.csv",
+      "bytes": 2603770,
+      "sha256": "0f08d0cbe4acebc4eebd769f63a1ff7d12b9943133a3b5fb107c3f789cbfcdfe",
+      "upstream_sha256": "0f08d0cbe4acebc4eebd769f63a1ff7d12b9943133a3b5fb107c3f789cbfcdfe",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_39_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_39_Breaths.csv",
+      "bytes": 1389,
+      "sha256": "04b577564b0fe060d5a6290ee5ead77aa765ef0d6419bdcf1d6a83cb4945b20e",
+      "upstream_sha256": "04b577564b0fe060d5a6290ee5ead77aa765ef0d6419bdcf1d6a83cb4945b20e",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_39_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_39_Numerics.csv",
+      "bytes": 7619,
+      "sha256": "52341da9b65964c09acc12fc7230497340aab7bf32564d91b890d48d9ee53b4d",
+      "upstream_sha256": "52341da9b65964c09acc12fc7230497340aab7bf32564d91b890d48d9ee53b4d",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_39_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_39_Signals.csv",
+      "bytes": 2490623,
+      "sha256": "7cc409e295b4860356c981220bd61a16aedd8e21ad296df14afa92b24ec29274",
+      "upstream_sha256": "7cc409e295b4860356c981220bd61a16aedd8e21ad296df14afa92b24ec29274",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_40_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_40_Breaths.csv",
+      "bytes": 1587,
+      "sha256": "9771ef176907635f22e20ff17b76c92c99998e3c9b2a49e75b7d0bda52627f39",
+      "upstream_sha256": "9771ef176907635f22e20ff17b76c92c99998e3c9b2a49e75b7d0bda52627f39",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_40_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_40_Numerics.csv",
+      "bytes": 8588,
+      "sha256": "1bb3ae4e61696c243f722def012b1ad89fdf65a19073b1a20611a5e5626cb136",
+      "upstream_sha256": "1bb3ae4e61696c243f722def012b1ad89fdf65a19073b1a20611a5e5626cb136",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_40_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_40_Signals.csv",
+      "bytes": 2670661,
+      "sha256": "a9d2e881faf5d37489281a82cb0448e5f1f79085320d43f9299f5ab754f52b1e",
+      "upstream_sha256": "a9d2e881faf5d37489281a82cb0448e5f1f79085320d43f9299f5ab754f52b1e",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_41_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_41_Breaths.csv",
+      "bytes": 1333,
+      "sha256": "da5792fd440e690f4cac742ea29cec39f2ad9738bd4c5fc599225f0c15920a82",
+      "upstream_sha256": "da5792fd440e690f4cac742ea29cec39f2ad9738bd4c5fc599225f0c15920a82",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_41_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_41_Numerics.csv",
+      "bytes": 8100,
+      "sha256": "2933b16b9804b9d021a730a11e197818ef066a4042c85f6f62a08dc7d8d00ad6",
+      "upstream_sha256": "2933b16b9804b9d021a730a11e197818ef066a4042c85f6f62a08dc7d8d00ad6",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_41_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_41_Signals.csv",
+      "bytes": 3268645,
+      "sha256": "371e0c0341d64fe318d33168bdad69a59f8a4aee5c61ea7d113b977f90e7b501",
+      "upstream_sha256": "371e0c0341d64fe318d33168bdad69a59f8a4aee5c61ea7d113b977f90e7b501",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_42_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_42_Breaths.csv",
+      "bytes": 1671,
+      "sha256": "ac34c9cce28ec348983d5292524cbeaf40e67e8c7324844fd3b1f9f789deb4da",
+      "upstream_sha256": "ac34c9cce28ec348983d5292524cbeaf40e67e8c7324844fd3b1f9f789deb4da",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_42_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_42_Numerics.csv",
+      "bytes": 7619,
+      "sha256": "7b25f6bce576d13e358ab97adb9a074d9a6aec62f99cb8805b5b6458120a968c",
+      "upstream_sha256": "7b25f6bce576d13e358ab97adb9a074d9a6aec62f99cb8805b5b6458120a968c",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_42_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_42_Signals.csv",
+      "bytes": 2711876,
+      "sha256": "b3a34df149eb0ff6923717a4cb1b466b99f368ffa66dba67e0872d3180f5e593",
+      "upstream_sha256": "b3a34df149eb0ff6923717a4cb1b466b99f368ffa66dba67e0872d3180f5e593",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_43_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_43_Breaths.csv",
+      "bytes": 1695,
+      "sha256": "9801ec81e9bc1f01cd14e75126335e13917b1a729de737639c9c8abebe479592",
+      "upstream_sha256": "9801ec81e9bc1f01cd14e75126335e13917b1a729de737639c9c8abebe479592",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_43_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_43_Numerics.csv",
+      "bytes": 7619,
+      "sha256": "60e50a2511efc98320e072489494cbdfd20f6f46dbf8322f64c1729d1ae645d6",
+      "upstream_sha256": "60e50a2511efc98320e072489494cbdfd20f6f46dbf8322f64c1729d1ae645d6",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_43_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_43_Signals.csv",
+      "bytes": 2715666,
+      "sha256": "edc9396efbf3b52dcacbbceebea9decf0efaeca477f52155d74b28aff84f753f",
+      "upstream_sha256": "edc9396efbf3b52dcacbbceebea9decf0efaeca477f52155d74b28aff84f753f",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_44_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_44_Breaths.csv",
+      "bytes": 1601,
+      "sha256": "d4f1a314734c3485316866324d2daaa709d43de044c8fff66d786225c2935da3",
+      "upstream_sha256": "d4f1a314734c3485316866324d2daaa709d43de044c8fff66d786225c2935da3",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_44_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_44_Numerics.csv",
+      "bytes": 7643,
+      "sha256": "4338af6b68c4aadb8a950d11fcb96553e14f4fcf8f7294472d0cda7317c2baaa",
+      "upstream_sha256": "4338af6b68c4aadb8a950d11fcb96553e14f4fcf8f7294472d0cda7317c2baaa",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_44_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_44_Signals.csv",
+      "bytes": 3130226,
+      "sha256": "7410486868bd94173c2d1e9fd12b9b0f060233e48b283e2f56cc798eb12418a7",
+      "upstream_sha256": "7410486868bd94173c2d1e9fd12b9b0f060233e48b283e2f56cc798eb12418a7",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_45_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_45_Breaths.csv",
+      "bytes": 1557,
+      "sha256": "8eac77db699fadffe6e46a6a15d6fc54043654915caa00fd44ea2c8dd0e8646f",
+      "upstream_sha256": "8eac77db699fadffe6e46a6a15d6fc54043654915caa00fd44ea2c8dd0e8646f",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_45_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_45_Numerics.csv",
+      "bytes": 8099,
+      "sha256": "fadab2c4aba2b6b5bad3baafbfc8c4c0261eb51851d2a7df87964536436d5198",
+      "upstream_sha256": "fadab2c4aba2b6b5bad3baafbfc8c4c0261eb51851d2a7df87964536436d5198",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_45_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_45_Signals.csv",
+      "bytes": 2830759,
+      "sha256": "64930be88fe712d4d06e96e04c4e91bd8fe6e47aea09ba444af20b9ed8510ccd",
+      "upstream_sha256": "64930be88fe712d4d06e96e04c4e91bd8fe6e47aea09ba444af20b9ed8510ccd",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_46_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_46_Breaths.csv",
+      "bytes": 1456,
+      "sha256": "e235842945df87fd63b313b4156723e8803f8c5db97cffc4954cbe577db0f097",
+      "upstream_sha256": "e235842945df87fd63b313b4156723e8803f8c5db97cffc4954cbe577db0f097",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_46_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_46_Numerics.csv",
+      "bytes": 8580,
+      "sha256": "39cb0e82ce91802867654aaa5d78cf78a56038fd8c7f1824fdc01a79a2fdd633",
+      "upstream_sha256": "39cb0e82ce91802867654aaa5d78cf78a56038fd8c7f1824fdc01a79a2fdd633",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_46_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_46_Signals.csv",
+      "bytes": 2732009,
+      "sha256": "92e6901bc089185b302422db0c35a0a7c399cb5b171bfbb99524acfc18e80541",
+      "upstream_sha256": "92e6901bc089185b302422db0c35a0a7c399cb5b171bfbb99524acfc18e80541",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_47_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_47_Breaths.csv",
+      "bytes": 2130,
+      "sha256": "9f91286b0c1c499c95dc1beebfbce34d571e4465380b6d043204c681d7a60d96",
+      "upstream_sha256": "9f91286b0c1c499c95dc1beebfbce34d571e4465380b6d043204c681d7a60d96",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_47_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_47_Numerics.csv",
+      "bytes": 7625,
+      "sha256": "5516d2582992039d501e080428138976b3187cf1ec6e71e3209d9d24df4f3e30",
+      "upstream_sha256": "5516d2582992039d501e080428138976b3187cf1ec6e71e3209d9d24df4f3e30",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_47_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_47_Signals.csv",
+      "bytes": 3155717,
+      "sha256": "2d8033ad7b54b26c609781957c67a67f3d043253c33004bd3ed0470a98e4cc91",
+      "upstream_sha256": "2d8033ad7b54b26c609781957c67a67f3d043253c33004bd3ed0470a98e4cc91",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_48_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_48_Breaths.csv",
+      "bytes": 1710,
+      "sha256": "f2a6a9a95d3a54b9d5c68e13a01793c1a340bbdf192b23a923f9a8a5a39c2708",
+      "upstream_sha256": "f2a6a9a95d3a54b9d5c68e13a01793c1a340bbdf192b23a923f9a8a5a39c2708",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_48_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_48_Numerics.csv",
+      "bytes": 8239,
+      "sha256": "3f3adb58676f34650e16382f5041f5e965b8a7dae2ca7a34fcd74bc95a14aacf",
+      "upstream_sha256": "3f3adb58676f34650e16382f5041f5e965b8a7dae2ca7a34fcd74bc95a14aacf",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_48_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_48_Signals.csv",
+      "bytes": 2677958,
+      "sha256": "10b24b111b8e3db14f3854f7ceae37b00a44728ed391205c0871a0f1f3c1bb03",
+      "upstream_sha256": "10b24b111b8e3db14f3854f7ceae37b00a44728ed391205c0871a0f1f3c1bb03",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_49_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_49_Breaths.csv",
+      "bytes": 1685,
+      "sha256": "79a705f1eff0b0359f530eac75ea5d8ab290588456b507d0137c55351a927918",
+      "upstream_sha256": "79a705f1eff0b0359f530eac75ea5d8ab290588456b507d0137c55351a927918",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_49_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_49_Numerics.csv",
+      "bytes": 7619,
+      "sha256": "ff8a9e10d1d5bd359575f84e7165684f8ac13b814d5d4f78c38d061b70ee35f4",
+      "upstream_sha256": "ff8a9e10d1d5bd359575f84e7165684f8ac13b814d5d4f78c38d061b70ee35f4",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_49_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_49_Signals.csv",
+      "bytes": 2755348,
+      "sha256": "c48b1a023517c22a0e9619e506de8ec358934ef2aa742bccdf3e799d6eb68da4",
+      "upstream_sha256": "c48b1a023517c22a0e9619e506de8ec358934ef2aa742bccdf3e799d6eb68da4",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_50_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_50_Breaths.csv",
+      "bytes": 1437,
+      "sha256": "366ee1ee2ab7feceffe473afd541dbf27ca92c32fa47af59e0b81d7ad6e8de0d",
+      "upstream_sha256": "366ee1ee2ab7feceffe473afd541dbf27ca92c32fa47af59e0b81d7ad6e8de0d",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_50_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_50_Numerics.csv",
+      "bytes": 7643,
+      "sha256": "e3e42604187f4450e1c230a0c9d9ac5fe0da5b4d8f14262352e166e435dea8cf",
+      "upstream_sha256": "e3e42604187f4450e1c230a0c9d9ac5fe0da5b4d8f14262352e166e435dea8cf",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_50_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_50_Signals.csv",
+      "bytes": 2662099,
+      "sha256": "f2bc29f02cd866c63c8c20bfc5ecf87d6dc966f75217c87eefe3346a4bb37bec",
+      "upstream_sha256": "f2bc29f02cd866c63c8c20bfc5ecf87d6dc966f75217c87eefe3346a4bb37bec",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_51_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_51_Breaths.csv",
+      "bytes": 1773,
+      "sha256": "f49666ea0d0ea608e095d62284c3a180caee24eea9c498f293a6374db573a0b4",
+      "upstream_sha256": "f49666ea0d0ea608e095d62284c3a180caee24eea9c498f293a6374db573a0b4",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_51_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_51_Numerics.csv",
+      "bytes": 7619,
+      "sha256": "aa84390a77d24f848a50d25f6e5709b03db940ad81ffecf760251fdc33eec1e9",
+      "upstream_sha256": "aa84390a77d24f848a50d25f6e5709b03db940ad81ffecf760251fdc33eec1e9",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_51_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_51_Signals.csv",
+      "bytes": 2886330,
+      "sha256": "fceebaf5c8ed50f01f1e36ee93a80df1173be3521855b904d2ade05a85bc8fad",
+      "upstream_sha256": "fceebaf5c8ed50f01f1e36ee93a80df1173be3521855b904d2ade05a85bc8fad",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_52_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_52_Breaths.csv",
+      "bytes": 1783,
+      "sha256": "b56a100378a99cee3a26407035b00c9378830424b66997f80afc354ed1df745d",
+      "upstream_sha256": "b56a100378a99cee3a26407035b00c9378830424b66997f80afc354ed1df745d",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_52_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_52_Numerics.csv",
+      "bytes": 8580,
+      "sha256": "df0d8e8d99d06b9532f15883b15c0d5330352bb5b0998ec2544b82d9519f9ce6",
+      "upstream_sha256": "df0d8e8d99d06b9532f15883b15c0d5330352bb5b0998ec2544b82d9519f9ce6",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_52_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_52_Signals.csv",
+      "bytes": 2716556,
+      "sha256": "9f7b42a94b055d6debf94891c934188e962d6d112d73bbb1e0aca20da80d268f",
+      "upstream_sha256": "9f7b42a94b055d6debf94891c934188e962d6d112d73bbb1e0aca20da80d268f",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_53_Breaths.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_53_Breaths.csv",
+      "bytes": 1871,
+      "sha256": "880d82ff72875696bb84eb0385a38dfbce22ab7231e1340c84cf95feb73c4ea3",
+      "upstream_sha256": "880d82ff72875696bb84eb0385a38dfbce22ab7231e1340c84cf95feb73c4ea3",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_53_Numerics.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_53_Numerics.csv",
+      "bytes": 8192,
+      "sha256": "a5b24a09b0deaf5f88d214b5e3d5dfe8624d6641e8d9deeba3fab45fbb9c8eb7",
+      "upstream_sha256": "a5b24a09b0deaf5f88d214b5e3d5dfe8624d6641e8d9deeba3fab45fbb9c8eb7",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "bidmc_csv/bidmc_53_Signals.csv",
+      "url": "https://physionet.org/files/bidmc/1.0.0/bidmc_csv/bidmc_53_Signals.csv",
+      "bytes": 2710021,
+      "sha256": "136fd7a958cbc591e636605f438d05fcfd68f10489fdd98062e8c06267587f19",
+      "upstream_sha256": "136fd7a958cbc591e636605f438d05fcfd68f10489fdd98062e8c06267587f19",
+      "match": true,
+      "status": "downloaded-verified"
+    }
+  ],
+  "notes": "Pilot sample only. Raw files stay on this computer; never upload or deploy them."
+}

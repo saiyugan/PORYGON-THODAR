@@ -1,0 +1,39 @@
+{
+ "dataset": "pad_ufes_20",
+ "source": {
+  "publisher": "Universidade Federal do Espirito Santo (Mendeley Data)",
+  "url": "https://data.mendeley.com/datasets/zr7vgbcyr2/1",
+  "licence": "CC BY 4.0"
+ },
+ "local_root": "C:\\Users\\9a34s\\khacks-data\\imaging_raw\\pad_ufes_20",
+ "retrieved_utc": "2026-12-10T08:38:20Z",
+ "files_count": 4,
+ "total_bytes": 3592712972,
+ "integrity_failures": 0,
+ "files": [
+  {
+   "path": "_downloads/imgs_part_1.zip",
+   "bytes": 1245184680,
+   "sha256": "0ab44f60938bf57445e12f518a8878954cc734e6b0aec6d01194e2d26b4b2dca",
+   "check": "sha256-publisher-match"
+  },
+  {
+   "path": "_downloads/imgs_part_2.zip",
+   "bytes": 1126646990,
+   "sha256": "e2d9a3cbd58e823f5ae33163c48643e7d1b54ae3f9e145f01f8e9f16a363a60b",
+   "check": "sha256-publisher-match"
+  },
+  {
+   "path": "_downloads/imgs_part_3.zip",
+   "bytes": 1220565093,
+   "sha256": "ecc4ef10143a43e1d01cb736773148607a78b530417eb76f2c38ad24bf5d0d2c",
+   "check": "sha256-publisher-match"
+  },
+  {
+   "path": "_downloads/metadata.csv",
+   "bytes": 316209,
+   "sha256": "14d145235cedb022548257acb0d84dcd949e2c916f65d2baa7c38ed5339e9527",
+   "check": "sha256-publisher-match"
+  }
+ ]
+}

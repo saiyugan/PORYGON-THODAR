@@ -1,0 +1,110 @@
+{
+  "schema": "khacks-qc-aggregate/2",
+  "dataset_id": "mitbih_arrhythmia",
+  "generated_at_utc": "2026-12-10T01:00:41+00:00",
+  "manifest_check": {
+    "manifest": "data/manifests/mitbih_arrhythmia.json",
+    "files_count": 9,
+    "matched_count": 9,
+    "mismatched_or_missing_count": 0,
+    "all_hashes_match": true,
+    "official_checksum_files_count": 9,
+    "local_hash_only_files_count": 0,
+    "version": "1.0.0",
+    "licence": "ODC-By 1.0",
+    "licence_status": "see data/dataset_registry.json",
+    "total_bytes": 5862938
+  },
+  "qc": {
+    "kind": "wfdb",
+    "units_source": "WFDB header files",
+    "wfdb_summary": {
+      "records_checked_count": 3,
+      "sampling_rates_hz": [
+        360.0
+      ],
+      "signal_count_distribution": {
+        "min": 2,
+        "median": 2,
+        "max": 2
+      },
+      "duration_s": {
+        "min": 1805.556,
+        "median": 1805.556,
+        "max": 1805.556
+      },
+      "storage_formats": {
+        "format_212": 6
+      },
+      "declared_units": {},
+      "channels_without_declared_units_count": 6,
+      "dat_size_matches_header_count": 3,
+      "dat_files_checked_count": 3,
+      "signal_types": {
+        "MLII": {
+          "channels": 3,
+          "samples_total": 1950000,
+          "invalid_fraction": 0.0,
+          "physical_range": [
+            -3.175,
+            3.125
+          ],
+          "units": [
+            "not stated in header (WFDB default would be mV)"
+          ]
+        },
+        "V1": {
+          "channels": 1,
+          "samples_total": 650000,
+          "invalid_fraction": 0.0,
+          "physical_range": [
+            -0.565,
+            0.735
+          ],
+          "units": [
+            "not stated in header (WFDB default would be mV)"
+          ]
+        },
+        "V2": {
+          "channels": 1,
+          "samples_total": 650000,
+          "invalid_fraction": 0.0,
+          "physical_range": [
+            -5.12,
+            5.115
+          ],
+          "units": [
+            "not stated in header (WFDB default would be mV)"
+          ]
+        },
+        "V5": {
+          "channels": 1,
+          "samples_total": 650000,
+          "invalid_fraction": 0.0,
+          "physical_range": [
+            -2.465,
+            1.225
+          ],
+          "units": [
+            "not stated in header (WFDB default would be mV)"
+          ]
+        }
+      },
+      "annotations": {
+        "annotation_files_count": 3,
+        "annotations_total": 6239,
+        "by_label_total": {
+          "N": 6181,
+          "A": 38,
+          "~": 10,
+          "|": 4,
+          "+": 3,
+          "Q": 2,
+          "V": 1
+        },
+        "annotations_within_signal_length": true
+      }
+    }
+  },
+  "flags": []
+}

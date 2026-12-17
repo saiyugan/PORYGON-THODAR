@@ -1,0 +1,36 @@
+{
+  "generated": "2026-12-10 15:40",
+  "python": "3.12.10",
+  "colab": "NOT EXECUTED IN GOOGLE COLAB (no Colab access from this environment)",
+  "local_configuration": "SMOKE = True (1 epoch, 64 px, subset for the audit) on the laptop CPU",
+  "notebooks": {
+    "00_Medical_Imaging_Dataset_Audit.ipynb": {
+      "status": "EXECUTED LOCALLY WITHOUT ERRORS",
+      "seconds": 21,
+      "error": null,
+      "executed_copy": "~\\khacks-data\\notebook_runs\\executed_00_Medical_Imaging_Dataset_Audit.ipynb",
+      "cells": 28
+    },
+    "01_Medical_Imaging_Classification_Baseline.ipynb": {
+      "status": "EXECUTED LOCALLY WITHOUT ERRORS",
+      "seconds": 703,
+      "error": null,
+      "executed_copy": "~\\khacks-data\\notebook_runs\\executed_01_Medical_Imaging_Classification_Baseline.ipynb",
+      "cells": 28
+    },
+    "02_Medical_Imaging_Explainability.ipynb": {
+      "status": "EXECUTED LOCALLY WITHOUT ERRORS",
+      "seconds": 38,
+      "error": null,
+      "executed_copy": "~\\khacks-data\\notebook_runs\\executed_02_Medical_Imaging_Explainability.ipynb",
+      "cells": 24
+    },
+    "03_Medical_Imaging_Segmentation_Baseline.ipynb": {
+      "status": "EXECUTED LOCALLY WITHOUT ERRORS",
+      "seconds": 509,
+      "error": null,
+      "executed_copy": "~\\khacks-data\\notebook_runs\\executed_03_Medical_Imaging_Segmentation_Baseline.ipynb",
+      "cells": 27
+    }
+  }
+}

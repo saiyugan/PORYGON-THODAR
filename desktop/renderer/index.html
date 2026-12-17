@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-GB" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' ws://127.0.0.1:* ws://localhost:*; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>K! Hacks Monitor</title>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/app.css">
+</head>
+<body>
+  <div class="boot" id="boot" role="status" aria-live="polite">
+    <div class="boot-inner">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" rx="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 17h5l2.5-6 4 11 3-8 1.5 3H26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>Starting K! Hacks Monitor…</div>
+      <div class="boot-bar"></div>
+      <div class="boot-error" id="boot-error" hidden></div>
+    </div>
+  </div>
+
+  <div class="shell" id="shell" hidden>
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" rx="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 17h5l2.5-6 4 11 3-8 1.5 3H26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="brand-text"><span class="brand-name">K! Hacks Monitor</span><span class="brand-sub">Engineering demo · v0.4</span></div>
+      </div>
+      <nav class="nav" id="nav"></nav>
+      <div class="side-foot">
+        <div class="row" id="foot-engine"></div>
+        <div class="row" id="foot-ai"></div>
+        <div class="row"><svg class="icon sm" aria-hidden="true"><use href="#i-info"/></svg><span class="txt">Not a medical device</span></div>
+        <button class="btn ghost sm collapse-btn" id="collapse" type="button"></button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="title"><h1 id="page-title">Overview</h1><p id="page-sub"></p></div>
+        <div class="seg" id="stream-switch" role="group" aria-label="Data stream shown on monitoring pages"></div>
+      </header>
+      <main class="content" id="content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <script src="js/core/icons.js"></script>
+  <script src="js/core/dom.js"></script>
+  <script src="js/core/theme.js"></script>
+  <script src="js/shared/telemetry.js"></script>
+  <script src="js/shared/preview_sim.js"></script>
+  <script src="js/shared/ai_insights.js"></script>
+  <script src="js/core/streams.js"></script>
+  <script src="js/core/bus.js"></script>
+  <script src="js/core/ai.js"></script>
+  <script src="js/core/alerts.js"></script>
+  <script src="js/imaging/preprocess.js"></script>
+  <script src="js/ui/chart.js"></script>
+  <script src="js/visual/effects.js"></script>
+  <script src="js/pages/common.js"></script>
+  <script src="js/pages/overview.js"></script>
+  <script src="js/pages/live.js"></script>
+  <script src="js/pages/trends.js"></script>
+  <script src="js/pages/ai.js"></script>
+  <script src="js/pages/imaging.js"></script>
+  <script src="js/pages/wards.js"></script>
+  <script src="js/pages/replay.js"></script>
+  <script src="js/pages/datalab.js"></script>
+  <script src="js/pages/events.js"></script>
+  <script src="js/pages/unity.js"></script>
+  <script src="js/pages/appearance.js"></script>
+  <script src="js/pages/settings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

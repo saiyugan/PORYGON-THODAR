@@ -1,0 +1,67 @@
+{
+  "task": "Apnea-ECG per-minute apnea (A) vs normal (N) from ECG RR intervals",
+  "split": "5-fold GroupKFold by record (out-of-fold predictions; no record in both train and test)",
+  "records": 35,
+  "minutes": 17026,
+  "apnea_minutes": 6514,
+  "sensitivity": 0.6111452256677925,
+  "specificity": 0.8443683409436834,
+  "accuracy": 0.755139198872313,
+  "f1": 0.656335009479845,
+  "auroc": 0.8182148892281651,
+  "auprc": 0.7100197516372283,
+  "confusion_matrix": [
+    [
+      8876,
+      1636
+    ],
+    [
+      2533,
+      3981
+    ]
+  ],
+  "confusion_matrix_labels": [
+    "N",
+    "A"
+  ],
+  "threshold": 0.5,
+  "folds": [
+    {
+      "fold": 1,
+      "test_records": 7,
+      "test_minutes": 3416,
+      "auroc": 0.8399753513166626
+    },
+    {
+      "fold": 2,
+      "test_records": 7,
+      "test_minutes": 3404,
+      "auroc": 0.8560885608856088
+    },
+    {
+      "fold": 3,
+      "test_records": 7,
+      "test_minutes": 3402,
+      "auroc": 0.8379434286607284
+    },
+    {
+      "fold": 4,
+      "test_records": 7,
+      "test_minutes": 3404,
+      "auroc": 0.854647065847518
+    },
+    {
+      "fold": 5,
+      "test_records": 7,
+      "test_minutes": 3400,
+      "auroc": 0.7735944419598454
+    }
+  ],
+  "model": "sklearn HistGradientBoostingClassifier (200 iterations, lr 0.06)",
+  "features": "RR mean, SD, RMSSD, pNN50, P90-P10, min, max, beat count (3-minute context) + RR-tachogram band powers 0.01-0.05 Hz (cyclic variation of heart rate), 0.05-0.15 Hz, 0.15-0.40 Hz and ratios (5-minute window), detected R peaks",
+  "limitations": "Per-minute labels only; minutes of the same record are correlated; no SpO2 used; single public database (35 records); not validated for clinical use. AHI-level (per-record) screening is not evaluated here.",
+  "generated": "2026-12-10 14:22",
+  "python": "3.12.10",
+  "sklearn": "1.10.0",
+  "seed": 2026
+}

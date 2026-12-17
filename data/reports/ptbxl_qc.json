@@ -1,0 +1,265 @@
+{
+  "schema": "khacks-qc-aggregate/2",
+  "dataset_id": "ptbxl",
+  "generated_at_utc": "2026-12-10T01:00:42+00:00",
+  "manifest_check": {
+    "manifest": "data/manifests/ptbxl.json",
+    "files_count": 9,
+    "matched_count": 9,
+    "mismatched_or_missing_count": 0,
+    "all_hashes_match": true,
+    "official_checksum_files_count": 9,
+    "local_hash_only_files_count": 0,
+    "version": "1.0.3",
+    "licence": "CC BY 4.0",
+    "licence_status": "see data/dataset_registry.json",
+    "total_bytes": 6693237
+  },
+  "qc": {
+    "kind": "csv+wfdb",
+    "units_source": "WFDB header files; CSV metadata as published",
+    "database_csv": {
+      "rows_count": 21799,
+      "unique_patients": 18869,
+      "columns_count": 28,
+      "identifier_columns_count": 2,
+      "strat_folds": [
+        [
+          1,
+          2175
+        ],
+        [
+          2,
+          2181
+        ],
+        [
+          3,
+          2192
+        ],
+        [
+          4,
+          2174
+        ],
+        [
+          5,
+          2174
+        ],
+        [
+          6,
+          2173
+        ],
+        [
+          7,
+          2176
+        ],
+        [
+          8,
+          2173
+        ],
+        [
+          9,
+          2183
+        ],
+        [
+          10,
+          2198
+        ]
+      ],
+      "missing_fraction": {
+        "age": 0.0,
+        "sex": 0.0,
+        "height": 0.6801,
+        "weight": 0.5678,
+        "nurse": 0.0676,
+        "site": 0.0008,
+        "heart_axis": 0.3885,
+        "infarction_stadium1": 0.7426,
+        "baseline_drift": 0.9267,
+        "static_noise": 0.8505,
+        "burst_noise": 0.9719,
+        "electrodes_problems": 0.9986,
+        "extra_beats": 0.9106,
+        "pacemaker": 0.9867
+      },
+      "age_range": [
+        2.0,
+        300.0
+      ]
+    },
+    "scp_statements_count": 71,
+    "sample_records_100hz": {
+      "records_checked_count": 3,
+      "sampling_rates_hz": [
+        100.0
+      ],
+      "signal_count_distribution": {
+        "min": 12,
+        "median": 12,
+        "max": 12
+      },
+      "duration_s": {
+        "min": 10.0,
+        "median": 10.0,
+        "max": 10.0
+      },
+      "storage_formats": {
+        "format_16": 36
+      },
+      "declared_units": {
+        "mV": 36
+      },
+      "channels_without_declared_units_count": 0,
+      "dat_size_matches_header_count": 3,
+      "dat_files_checked_count": 3,
+      "signal_types": {
+        "AVF": {
+          "channels": 3,
+          "samples_total": 3000,
+          "invalid_fraction": 0.0,
+          "physical_range": [
+            -0.385,
+            1.197
+          ],
+          "units": [
+            "mV"
+          ]
+        },
+        "AVL": {
+          "channels": 3,
+          "samples_total": 3000,
+          "invalid_fraction": 0.0,
+          "physical_range": [
+            -0.366,
+            0.539
+          ],
+          "units": [
+            "mV"
+          ]
+        },
+        "AVR": {
+          "channels": 3,
+          "samples_total": 3000,
+          "invalid_fraction": 0.0,
+          "physical_range": [
+            -1.097,
+            0.291
+          ],
+          "units": [
+            "mV"
+          ]
+        },
+        "I": {
+          "channels": 3,
+          "samples_total": 3000,
+          "invalid_fraction": 0.0,
+          "physical_range": [
+            -0.349,
+            0.827
+          ],
+          "units": [
+            "mV"
+          ]
+        },
+        "II": {
+          "channels": 3,
+          "samples_total": 3000,
+          "invalid_fraction": 0.0,
+          "physical_range": [
+            -0.419,
+            1.529
+          ],
+          "units": [
+            "mV"
+          ]
+        },
+        "III": {
+          "channels": 3,
+          "samples_total": 3000,
+          "invalid_fraction": 0.0,
+          "physical_range": [
+            -0.4,
+            0.88
+          ],
+          "units": [
+            "mV"
+          ]
+        },
+        "V1": {
+          "channels": 3,
+          "samples_total": 3000,
+          "invalid_fraction": 0.0,
+          "physical_range": [
+            -1.799,
+            0.336
+          ],
+          "units": [
+            "mV"
+          ]
+        },
+        "V2": {
+          "channels": 3,
+          "samples_total": 3000,
+          "invalid_fraction": 0.0,
+          "physical_range": [
+            -3.228,
+            0.96
+          ],
+          "units": [
+            "mV"
+          ]
+        },
+        "V3": {
+          "channels": 3,
+          "samples_total": 3000,
+          "invalid_fraction": 0.0,
+          "physical_range": [
+            -2.249,
+            1.018
+          ],
+          "units": [
+            "mV"
+          ]
+        },
+        "V4": {
+          "channels": 3,
+          "samples_total": 3000,
+          "invalid_fraction": 0.0,
+          "physical_range": [
+            -1.065,
+            2.188
+          ],
+          "units": [
+            "mV"
+          ]
+        },
+        "V5": {
+          "channels": 3,
+          "samples_total": 3000,
+          "invalid_fraction": 0.0,
+          "physical_range": [
+            -0.492,
+            1.839
+          ],
+          "units": [
+            "mV"
+          ]
+        },
+        "V6": {
+          "channels": 3,
+          "samples_total": 3000,
+          "invalid_fraction": 0.0,
+          "physical_range": [
+            -0.204,
+            1.394
+          ],
+          "units": [
+            "mV"
+          ]
+        }
+      }
+    }
+  },
+  "flags": [
+    "age has values above 120 (e.g. 300): a de-identification code for very old patients, not a real age. Treat as '>89' (check PTB-XL documentation)."
+  ]
+}

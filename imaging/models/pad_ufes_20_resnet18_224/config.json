@@ -1,0 +1,28 @@
+{
+  "model": "pad_ufes_20_resnet18_224",
+  "architecture": "torchvision resnet18, ImageNet weights, new linear head",
+  "dataset": "pad_ufes_20",
+  "size": 224,
+  "mode": "RGB",
+  "epochs_max": 15,
+  "batch": 32,
+  "lr": 0.0003,
+  "optimizer": "AdamW wd 1e-4, cosine schedule",
+  "loss": "class-weighted cross-entropy",
+  "class_weights": [
+    0.5246320962905884,
+    0.4525386393070221,
+    7.387387275695801,
+    1.5708812475204468,
+    1.995133876800537,
+    1.6367264986038208
+  ],
+  "augmentation": "Compose(\n      RandomHorizontalFlip(p=0.5)\n      RandomVerticalFlip(p=0.5)\n      RandomAffine(degrees=[-30.0, 30.0], scale=(0.85, 1.15), interpolation=nearest, fill=0)\n      ColorJitter(brightness=(0.85, 1.15), contrast=(0.85, 1.15), saturation=(0.9, 1.1), hue=(-0.02, 0.02))\n)",
+  "seed": 2026,
+  "device": "cpu",
+  "torch": "2.15.0+cpu",
+  "python": "3.12.10",
+  "threads": 10,
+  "train_minutes": 21.1,
+  "weights_local_path": "~\\khacks-data\\imaging_processed\\models\\pad_ufes_20_resnet18_224"
+}

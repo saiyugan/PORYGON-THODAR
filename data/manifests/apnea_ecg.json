@@ -1,0 +1,78 @@
+{
+  "dataset_id": "apnea_ecg",
+  "source": "https://physionet.org/files/apnea-ecg/1.0.0/",
+  "version": "1.0.0",
+  "licence": "ODC-By 1.0",
+  "retrieved_at_utc": "2026-12-10T03:03:11+00:00",
+  "checksum_source": "https://physionet.org/files/apnea-ecg/1.0.0/SHA256SUMS.txt",
+  "checksum_file_sha256": "970d643ec848af6bbc2bda148d1f8e165d439514948b23e5df76e962ba7a5b61",
+  "local_folder": "~/khacks-data/raw/apnea_ecg",
+  "file_count": 7,
+  "total_bytes": 29580695,
+  "files": [
+    {
+      "path": "a01.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a01.hea",
+      "bytes": 55,
+      "sha256": "3df82d6715ec61e9a3d1a8a514e11012a5c42ab4de6a441e37745c5d1067cee7",
+      "upstream_sha256": "3df82d6715ec61e9a3d1a8a514e11012a5c42ab4de6a441e37745c5d1067cee7",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a01.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a01.dat",
+      "bytes": 5914000,
+      "sha256": "0cf9b8181e240136067f5e7fcbc3a16750e793350935fa473ca9becb5b71a9fc",
+      "upstream_sha256": "0cf9b8181e240136067f5e7fcbc3a16750e793350935fa473ca9becb5b71a9fc",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a01.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a01.apn",
+      "bytes": 3908,
+      "sha256": "b7404271c576572ce8c99af1fe455cae2954dce1c18caf21a61a25bf1c00f803",
+      "upstream_sha256": "b7404271c576572ce8c99af1fe455cae2954dce1c18caf21a61a25bf1c00f803",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a01r.hea",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a01r.hea",
+      "bytes": 193,
+      "sha256": "9cb44adf30f78742cdc34027e59dd8b316a079938f2b8c0ae2d703582bd18571",
+      "upstream_sha256": "9cb44adf30f78742cdc34027e59dd8b316a079938f2b8c0ae2d703582bd18571",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a01r.dat",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a01r.dat",
+      "bytes": 23654368,
+      "sha256": "368612afa4c755a240e6e66c77ec9957a07ac98c9f4560784d999c64d8302d0d",
+      "upstream_sha256": "368612afa4c755a240e6e66c77ec9957a07ac98c9f4560784d999c64d8302d0d",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "additional-information.txt",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/additional-information.txt",
+      "bytes": 4263,
+      "sha256": "25c86153fc254cff961541ee414d8174c9b5f29e3ec989cebc1103edd02b8ec9",
+      "upstream_sha256": "25c86153fc254cff961541ee414d8174c9b5f29e3ec989cebc1103edd02b8ec9",
+      "match": true,
+      "status": "downloaded-verified"
+    },
+    {
+      "path": "a01r.apn",
+      "url": "https://physionet.org/files/apnea-ecg/1.0.0/a01r.apn",
+      "bytes": 3908,
+      "sha256": "b7404271c576572ce8c99af1fe455cae2954dce1c18caf21a61a25bf1c00f803",
+      "upstream_sha256": "b7404271c576572ce8c99af1fe455cae2954dce1c18caf21a61a25bf1c00f803",
+      "match": true,
+      "status": "downloaded-verified"
+    }
+  ],
+  "notes": "Pilot sample only. Raw files stay on this computer; never upload or deploy them."
+}
