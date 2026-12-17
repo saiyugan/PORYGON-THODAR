@@ -1,0 +1,10 @@
+{
+	"autodeskProduct":	"Fusion",
+	"type":	"script",
+	"author":	"THODAR v2",
+	"description":	{
+		"":	"Toggle the labelled THODAR exploded view (run again to reassemble)"
+	},
+	"supportedOS":	"windows|mac",
+	"editEnabled":	true
+}
